@@ -22,6 +22,7 @@ func _ready() -> void:
 	band.party = party
 	camera.set_level_rect(level.pixel_rect())
 	camera.snap()
+	$Hud.setup(party)
 	block_fx.setup(level)
 	debris.setup(level)
 	explosions.setup(level, [bahlan, gvozdev], block_fx)

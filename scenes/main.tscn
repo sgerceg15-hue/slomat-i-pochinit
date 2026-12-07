@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/Main.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/LevelLoader.gd" id="2"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/world/BlockFx.gd" id="8"]
 [ext_resource type="Script" path="res://scripts/world/DebrisSystem.gd" id="9"]
 [ext_resource type="Script" path="res://scripts/world/ExplosionSystem.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/ui/Hud.gd" id="hud"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1")
@@ -39,3 +40,6 @@ script = ExtResource("5")
 
 [node name="Camera" type="Camera2D" parent="."]
 script = ExtResource("6")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("hud")

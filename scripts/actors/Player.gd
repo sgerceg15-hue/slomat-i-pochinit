@@ -11,6 +11,9 @@ signal knocked(v: Vector2)
 @export_group("Управление")
 ## Префикс действий InputMap: "p1" → p1_left, p1_right, p1_jump, p1_down.
 @export var input_prefix := "p1"
+## Запасной набор кнопок (в игре одному активным героем можно управлять
+## и WASD, и стрелками: alt_prefix = "p2"). Пусто — запасного нет.
+var alt_prefix := ""
 
 ## Кто управляет героем: игрок (кнопки InputMap с input_prefix)
 ## или «мозг» напарника-хвоста (CompanionBrain), который только ходит и прыгает.
@@ -79,6 +82,9 @@ func _physics_process(delta: float) -> void:
 		Ctrl.PLAYER:
 			axis = Input.get_axis(input_prefix + "_left", input_prefix + "_right")
 			jump_held = Input.is_action_pressed(input_prefix + "_jump")
+			if alt_prefix != "":
+				axis = clampf(axis + Input.get_axis(alt_prefix + "_left", alt_prefix + "_right"), -1.0, 1.0)
+				jump_held = jump_held or Input.is_action_pressed(alt_prefix + "_jump")
 		Ctrl.COMPANION:
 			if brain != null:
 				var cmd: Array = brain.think(self, delta)
@@ -162,7 +168,12 @@ func _use_tools(_delta: float) -> void:
 
 ## Кнопка инструмента (например, "dig" → p1_dig) зажата игроком.
 func tool_held(action: String) -> bool:
-	return control == Ctrl.PLAYER and Input.is_action_pressed(input_prefix + "_" + action)
+	if control != Ctrl.PLAYER:
+		return false
+	if Input.is_action_pressed(input_prefix + "_" + action):
+		return true
+	return alt_prefix != "" and InputMap.has_action(alt_prefix + "_" + action) \
+		and Input.is_action_pressed(alt_prefix + "_" + action)
 
 ## Кнопку инструмента только что нажали.
 func tool_pressed(action: String) -> bool:
