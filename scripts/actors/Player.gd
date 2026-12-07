@@ -11,6 +11,13 @@ signal landed
 ## Префикс действий InputMap: "p1" → p1_left, p1_right, p1_jump, p1_down.
 @export var input_prefix := "p1"
 
+## Кто управляет героем: игрок (кнопки InputMap с input_prefix)
+## или «мозг» напарника-хвоста (CompanionBrain), который только ходит и прыгает.
+enum Ctrl { PLAYER, COMPANION, NONE }
+var control := Ctrl.PLAYER
+## «Мозг» напарника: объект с методом think(hero, delta) -> [ось, прыжок зажат].
+var brain: Object = null
+
 @export_group("Бег (пиксели/сек)")
 @export var max_speed := 190.0
 @export var ground_accel := 1900.0
@@ -59,8 +66,17 @@ func _recalc_jump() -> void:
 	jump_velocity = -2.0 * h / time_to_apex
 
 func _physics_process(delta: float) -> void:
-	var axis := Input.get_axis(input_prefix + "_left", input_prefix + "_right")
-	var jump_held := Input.is_action_pressed(input_prefix + "_jump")
+	var axis := 0.0
+	var jump_held := false
+	match control:
+		Ctrl.PLAYER:
+			axis = Input.get_axis(input_prefix + "_left", input_prefix + "_right")
+			jump_held = Input.is_action_pressed(input_prefix + "_jump")
+		Ctrl.COMPANION:
+			if brain != null:
+				var cmd: Array = brain.think(self, delta)
+				axis = cmd[0]
+				jump_held = cmd[1]
 	# «Только что нажал» считаем сами: так нажатие не теряется между кадрами.
 	var jump_pressed := jump_held and not _jump_held_prev
 	_jump_held_prev = jump_held
@@ -149,3 +165,4 @@ func teleport(feet_pos: Vector2) -> void:
 	_coyote = 0.0
 	_buffer = 0.0
 	_is_jumping = false
+	_air_time = 0.0

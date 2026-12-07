@@ -21,11 +21,13 @@
 ```
 godot --headless --path . --import
 godot --headless --path . res://tests/test_stage1.tscn
+godot --headless --path . res://tests/test_stage2.tscn
 ```
-В конце должно быть «ЭТАП 1: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ».
+В конце должно быть «ЭТАП 1: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» и «ЭТАП 2: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ».
 
 ## Что где лежит
-- `scenes/main.tscn` — тестовая сцена, `scenes/bahlan.tscn` — герой.
+- `scenes/main.tscn` — тестовая сцена, `scenes/bahlan.tscn` и `scenes/gvozdev.tscn` — герои.
+- `scripts/game/Party.gd` — команда: переключение героя, кооператив, «резинка»; `CompanionBrain.gd` — напарник-«хвост»; `SharedCamera.gd` — общая камера.
 - `levels/*.txt` — уровни в виде текста (легенда в docs/GDD.md, раздел 8), рядом `.json` с метаданными.
 - `scripts/world/LevelLoader.gd` — загрузчик уровней, `scripts/actors/Player.gd` — управление героем.
 - `art/palette.gd` — цвета заглушек, `data/hero_sprites.json` — какие кадры у какой анимации героя.

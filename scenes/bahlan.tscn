@@ -7,6 +7,7 @@
 size = Vector2(20, 54)
 
 [node name="Bahlan" type="CharacterBody2D"]
+collision_layer = 2
 floor_snap_length = 4.0
 script = ExtResource("1")
 
@@ -16,3 +17,4 @@ shape = SubResource("body")
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("2")
+placeholder_prop = "pickaxe"

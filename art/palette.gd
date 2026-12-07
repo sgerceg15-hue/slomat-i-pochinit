@@ -20,6 +20,15 @@ const EXIT := Color("e8c547")        # E: выход из комнаты (пок
 # Герои-заглушки
 const DEMOLISHER_BODY := Color("8a4fb3")    # Подрывник: фиолетовая жилетка
 const DEMOLISHER_HELMET := Color("d23c32")  # красная каска
-const BUILDER_BODY := Color("3f8fd0")       # Строитель (этап 2)
+const BUILDER_BODY := Color("3f8fd0")       # Строитель: синий комбинезон
 const BUILDER_HELMET := Color("f0c419")
+const BLUEPRINT := Color("cfe3f5")          # чертёж Гвоздева
+
+# Метки над героями (этап 2): цвет игрока 1 и игрока 2, знак «стой».
+const PLAYER1_MARK := Color("ff7a45")
+const PLAYER2_MARK := Color("45c8ff")
+const STAY_MARK := Color("e0463c")
+const WHITE := Color("f4efe6")
+const RUBBER_BAND := Color("e86a9a")        # «корпоративная резинка» между героями
+const DUST := Color("c9b79c")
 const OUTLINE := Color("0d0b0f")

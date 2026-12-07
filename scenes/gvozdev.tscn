@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/Builder.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/art/HeroVisual.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(18, 54)
+
+[node name="Gvozdev" type="CharacterBody2D"]
+collision_layer = 2
+floor_snap_length = 4.0
+script = ExtResource("1")
+input_prefix = "p2"
+max_speed = 155.0
+ground_accel = 1500.0
+ground_decel = 2100.0
+air_accel = 1100.0
+air_decel = 800.0
+jump_height_tiles = 2.7
+time_to_apex = 0.38
+fall_gravity_mult = 1.6
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -27)
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2")
+hero_id = "gvozdev"
+placeholder_body = Color(0.247059, 0.560784, 0.815686, 1)
+placeholder_helmet = Color(0.941176, 0.768627, 0.0980392, 1)
+placeholder_size = Vector2(16, 58)
+placeholder_helmet_overhang = 7.0
+placeholder_helmet_height = 13.0
+placeholder_prop = "hammer"

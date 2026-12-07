@@ -11,6 +11,11 @@ const SPRITES_JSON := "res://data/hero_sprites.json"
 @export var placeholder_body := Palette.DEMOLISHER_BODY
 @export var placeholder_helmet := Palette.DEMOLISHER_HELMET
 @export var placeholder_size := Vector2(22, 56)
+## Насколько каска шире тела с каждой стороны (у Гвоздева каска «не по размеру»).
+@export var placeholder_helmet_overhang := 2.0
+@export var placeholder_helmet_height := 10.0
+## Что держит заглушка: "" ничего, "pickaxe" кирка, "hammer" молоток и чертёж.
+@export var placeholder_prop := ""
 
 var facing := 1
 var current := ""
@@ -114,6 +119,28 @@ func _draw() -> void:
 	var body := Rect2(-w / 2.0, -h, w, h)
 	draw_rect(body.grow(1), Palette.OUTLINE)
 	draw_rect(body, placeholder_body)
-	var helmet := Rect2(-w / 2.0 - 2, -h - 2, w + 4, 10)
+	var o := placeholder_helmet_overhang
+	var hh := placeholder_helmet_height
+	var helmet := Rect2(-w / 2.0 - o, -h - 2, w + o * 2.0, hh)
+	draw_rect(helmet.grow(1), Palette.OUTLINE)
 	draw_rect(helmet, placeholder_helmet)
-	draw_rect(Rect2(facing * (w / 4.0) - 2, -h + 12, 4, 4), Palette.OUTLINE)
+	# Козырёк каски смотрит вперёд.
+	draw_rect(Rect2(facing * (w / 2.0 + o) - (4 if facing < 0 else 0), -h + hh - 4, 4, 2), placeholder_helmet.darkened(0.3))
+	draw_rect(Rect2(facing * (w / 4.0) - 2, -h + hh + 2, 4, 4), Palette.OUTLINE)
+	_draw_prop(w, h)
+
+# Предмет в руке заглушки, чтобы героев было легко различить по силуэту.
+func _draw_prop(w: float, h: float) -> void:
+	var hand := Vector2(facing * (w / 2.0 + 2), -h * 0.45)
+	match placeholder_prop:
+		"pickaxe":
+			# Рукоять и железный клюв.
+			draw_line(hand + Vector2(0, 8), hand + Vector2(facing * 6, -14), Palette.WOOD_DARK, 3)
+			draw_line(hand + Vector2(facing * 0, -16), hand + Vector2(facing * 12, -12), Palette.STONE, 3)
+		"hammer":
+			# Молоток вперёд, свёрнутый чертёж за спиной.
+			draw_line(hand + Vector2(0, 6), hand + Vector2(facing * 8, -8), Palette.WOOD_DARK, 2)
+			draw_rect(Rect2(hand + Vector2(facing * 8 - 4, -12), Vector2(8, 5)), Palette.STONE)
+			var back := Vector2(-facing * (w / 2.0 + 3), -h * 0.6)
+			draw_rect(Rect2(back - Vector2(3, 8), Vector2(6, 16)).grow(1), Palette.OUTLINE)
+			draw_rect(Rect2(back - Vector2(3, 8), Vector2(6, 16)), Palette.BLUEPRINT)
