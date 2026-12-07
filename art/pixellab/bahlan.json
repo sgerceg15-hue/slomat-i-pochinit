@@ -38,7 +38,7 @@
   "animations": {
     "direction": "east",
     "folder": "art/pixellab/bahlan/v3/animations/",
-    "cost_generations": 7,
+    "cost_generations": 11,
     "date": "2026-12-07",
     "status": "ожидает",
     "items": {
@@ -49,6 +49,21 @@
       "hurt": "template taking-punch (6)",
       "throw_dynamite": "template throw-object (7)",
       "pickaxe_swing": "v3, 8 frames +1, canvas 88x88: \"raises the pickaxe high overhead with both hands, then swings it down hard in front of him to strike the ground, then recovers to the ready stance\""
-    }
+    },
+    "redo_2026-12-07": {
+      "idle_v2": "v3 8+1, \"standing idle, calm breathing: chest gently rises and falls, slight head bob, holding the pickaxe lowered in one hand the whole time, feet planted; a seamless loop\"",
+      "jump_v2": "v3 8+1, \"jumping straight up: crouches to gather strength, springs up with knees tucked, hangs in the air, lands and absorbs the impact with bent knees; holds the pickaxe in one hand the whole time\"",
+      "hurt_v2": "v3 8+1, \"getting hit from the front: jolts and recoils backward, head snaps back, staggers one small step back, then recovers to the standing pose; holds the pickaxe in one hand the whole time\"",
+      "throw_dynamite_v2": "v3 8+1, \"throwing a single red dynamite stick forward: pulls one red stick from the belt with the free hand, winds up the arm behind the head, throws it overhand forward and lets go, follows through and returns to standing; the other hand keeps holding the pickaxe the whole time\""
+    },
+    "recommended_set": [
+      "idle_v2",
+      "walk",
+      "run",
+      "jump_v2",
+      "hurt_v2",
+      "pickaxe_swing",
+      "throw_dynamite_v2"
+    ]
   }
 }

@@ -28,6 +28,19 @@
           "south-west": "Idle/rotations/south-west.png"
         },
         "animations": {
+          "idle_v2": {
+            "east": [
+              "Idle/animations/idle_v2/east/frame_000.png",
+              "Idle/animations/idle_v2/east/frame_001.png",
+              "Idle/animations/idle_v2/east/frame_002.png",
+              "Idle/animations/idle_v2/east/frame_003.png",
+              "Idle/animations/idle_v2/east/frame_004.png",
+              "Idle/animations/idle_v2/east/frame_005.png",
+              "Idle/animations/idle_v2/east/frame_006.png",
+              "Idle/animations/idle_v2/east/frame_007.png",
+              "Idle/animations/idle_v2/east/frame_008.png"
+            ]
+          },
           "walk": {
             "east": [
               "Idle/animations/walk/east/frame_000.png",
@@ -36,6 +49,19 @@
               "Idle/animations/walk/east/frame_003.png",
               "Idle/animations/walk/east/frame_004.png",
               "Idle/animations/walk/east/frame_005.png"
+            ]
+          },
+          "throw_dynamite_v2": {
+            "east": [
+              "Idle/animations/throw_dynamite_v2/east/frame_000.png",
+              "Idle/animations/throw_dynamite_v2/east/frame_001.png",
+              "Idle/animations/throw_dynamite_v2/east/frame_002.png",
+              "Idle/animations/throw_dynamite_v2/east/frame_003.png",
+              "Idle/animations/throw_dynamite_v2/east/frame_004.png",
+              "Idle/animations/throw_dynamite_v2/east/frame_005.png",
+              "Idle/animations/throw_dynamite_v2/east/frame_006.png",
+              "Idle/animations/throw_dynamite_v2/east/frame_007.png",
+              "Idle/animations/throw_dynamite_v2/east/frame_008.png"
             ]
           },
           "throw_dynamite": {
@@ -57,6 +83,19 @@
               "Idle/animations/idle/east/frame_003.png"
             ]
           },
+          "jump_v2": {
+            "east": [
+              "Idle/animations/jump_v2/east/frame_000.png",
+              "Idle/animations/jump_v2/east/frame_001.png",
+              "Idle/animations/jump_v2/east/frame_002.png",
+              "Idle/animations/jump_v2/east/frame_003.png",
+              "Idle/animations/jump_v2/east/frame_004.png",
+              "Idle/animations/jump_v2/east/frame_005.png",
+              "Idle/animations/jump_v2/east/frame_006.png",
+              "Idle/animations/jump_v2/east/frame_007.png",
+              "Idle/animations/jump_v2/east/frame_008.png"
+            ]
+          },
           "run": {
             "east": [
               "Idle/animations/run/east/frame_000.png",
@@ -75,6 +114,19 @@
               "Idle/animations/hurt/east/frame_003.png",
               "Idle/animations/hurt/east/frame_004.png",
               "Idle/animations/hurt/east/frame_005.png"
+            ]
+          },
+          "hurt_v2": {
+            "east": [
+              "Idle/animations/hurt_v2/east/frame_000.png",
+              "Idle/animations/hurt_v2/east/frame_001.png",
+              "Idle/animations/hurt_v2/east/frame_002.png",
+              "Idle/animations/hurt_v2/east/frame_003.png",
+              "Idle/animations/hurt_v2/east/frame_004.png",
+              "Idle/animations/hurt_v2/east/frame_005.png",
+              "Idle/animations/hurt_v2/east/frame_006.png",
+              "Idle/animations/hurt_v2/east/frame_007.png",
+              "Idle/animations/hurt_v2/east/frame_008.png"
             ]
           },
           "jump": {
@@ -108,5 +160,5 @@
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-12-07T14:40:08.637428"
+  "export_date": "2026-12-07T14:46:03.732098"
 }
