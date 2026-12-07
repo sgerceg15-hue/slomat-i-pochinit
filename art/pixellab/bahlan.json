@@ -40,7 +40,7 @@
     "folder": "art/pixellab/bahlan/v3/animations/",
     "cost_generations": 11,
     "date": "2026-12-07",
-    "status": "ожидает",
+    "status": "принят",
     "items": {
       "idle": "template breathing-idle (4)",
       "walk": "template walking (6)",
@@ -64,6 +64,7 @@
       "hurt_v2",
       "pickaxe_swing",
       "throw_dynamite_v2"
-    ]
+    ],
+    "accepted_by": "Spark"
   }
 }
