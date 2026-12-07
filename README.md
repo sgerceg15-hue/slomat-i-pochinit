@@ -22,12 +22,14 @@
 godot --headless --path . --import
 godot --headless --path . res://tests/test_stage1.tscn
 godot --headless --path . res://tests/test_stage2.tscn
+godot --headless --path . res://tests/test_stage4.tscn
 ```
-В конце должно быть «ЭТАП 1: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» и «ЭТАП 2: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ».
+В конце каждого должно быть «ЭТАП N: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» (тест этапа 4 идёт около полутора минут: он сам прорывает завал).
 
 ## Что где лежит
 - `scenes/main.tscn` — тестовая сцена, `scenes/bahlan.tscn` и `scenes/gvozdev.tscn` — герои.
 - `scripts/game/Party.gd` — команда: переключение героя, кооператив, «резинка»; `CompanionBrain.gd` — напарник-«хвост»; `SharedCamera.gd` — общая камера.
 - `levels/*.txt` — уровни в виде текста (легенда в docs/GDD.md, раздел 8), рядом `.json` с метаданными.
 - `scripts/world/LevelLoader.gd` — загрузчик уровней, `scripts/actors/Player.gd` — управление героем.
+- Этап 4: `scripts/world/Blocks.gd` — прочность и вес блоков; `BlockFx.gd` — трещины, искры, звуки ударов; `DebrisSystem.gd` и `Debris.gd` — обломки (не больше 150); `Dynamite.gd` — шашка; `ExplosionSystem.gd` — взрывы; `scripts/actors/Demolisher.gd` — кирка и динамит Бахлана.
 - `art/palette.gd` — цвета заглушек, `data/hero_sprites.json` — какие кадры у какой анимации героя.

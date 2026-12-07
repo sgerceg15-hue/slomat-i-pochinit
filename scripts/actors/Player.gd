@@ -6,6 +6,7 @@ extends CharacterBody2D
 
 signal jumped
 signal landed
+signal knocked(v: Vector2)
 
 @export_group("Управление")
 ## Префикс действий InputMap: "p1" → p1_left, p1_right, p1_jump, p1_down.
@@ -52,6 +53,12 @@ var _jump_held_prev := false
 var _is_jumping := false   # прыжок ещё «в силе» (можно срезать высоту)
 var _air_time := 0.0
 var _land_timer := 0.0
+## Взрыв отбросил героя: пока таймер идёт, управление почти не гасит скорость.
+var _knock_time := 0.0
+## Анимация действия (удар киркой, бросок) поверх ходьбы: имя и сколько ещё играть.
+var _action_anim := ""
+var _action_time := 0.0
+var _tool_prev := {}
 
 @onready var visual: HeroVisual = $Visual
 
@@ -102,6 +109,10 @@ func _physics_process(delta: float) -> void:
 	# Разворот на месте не должен «буксовать»: тормозим с полной силой.
 	if signf(target) != 0.0 and signf(target) != signf(velocity.x):
 		accel = maxf(accel, ground_decel)
+	if _knock_time > 0.0:
+		# Отброшен взрывом: летим, почти не управляя.
+		_knock_time -= delta
+		accel = air_decel * 0.25
 	velocity.x = move_toward(velocity.x, target, accel * delta)
 	if axis != 0.0:
 		facing = 1 if axis > 0.0 else -1
@@ -140,12 +151,53 @@ func _physics_process(delta: float) -> void:
 	else:
 		_air_time += delta
 	_land_timer = maxf(_land_timer - delta, 0.0)
+	_action_time = maxf(_action_time - delta, 0.0)
+	if control == Ctrl.PLAYER:
+		_use_tools(delta)
 	_update_animation()
+
+## Инструменты героя (кирка, динамит...). Переопределяют наследники.
+func _use_tools(_delta: float) -> void:
+	pass
+
+## Кнопка инструмента (например, "dig" → p1_dig) зажата игроком.
+func tool_held(action: String) -> bool:
+	return control == Ctrl.PLAYER and Input.is_action_pressed(input_prefix + "_" + action)
+
+## Кнопку инструмента только что нажали.
+func tool_pressed(action: String) -> bool:
+	var held := tool_held(action)
+	var was: bool = _tool_prev.get(action, false)
+	_tool_prev[action] = held
+	return held and not was
+
+## Показать анимацию действия на seconds секунд (ходить при этом можно).
+func play_action(anim: String, seconds: float, speed: float = 1.0) -> void:
+	_action_anim = anim
+	_action_time = seconds
+	if visual != null:
+		visual.play(anim, true)  # перезапустить, даже если та же анимация
+		visual.set_speed_scale(speed)
+
+## Отбросить героя (взрыв).
+func knockback(v: Vector2) -> void:
+	velocity = v
+	_knock_time = 0.35
+	_is_jumping = false
+	_coyote = 0.0
+	knocked.emit(v)
+	play_action("hurt", 0.4, 2.0)
+	if has_node("Badge"):
+		get_node("Badge").exclaim()
 
 func _update_animation() -> void:
 	if visual == null:
 		return
 	visual.set_facing(facing)
+	if _action_time > 0.0:
+		visual.play(_action_anim)
+		return
+	visual.set_speed_scale(1.0)
 	var speed := absf(velocity.x)
 	if not is_on_floor():
 		visual.play("jump" if velocity.y < 0.0 else "fall")
@@ -166,3 +218,5 @@ func teleport(feet_pos: Vector2) -> void:
 	_buffer = 0.0
 	_is_jumping = false
 	_air_time = 0.0
+	_knock_time = 0.0
+	_action_time = 0.0

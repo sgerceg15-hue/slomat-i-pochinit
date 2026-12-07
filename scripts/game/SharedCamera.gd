@@ -14,6 +14,8 @@ extends Camera2D
 @export var look_offset := Vector2(0, -32)
 
 var party: Party
+## Тряска (этап 4, взрывы): сила в пикселях, быстро затухает.
+var _shake := 0.0
 
 func _ready() -> void:
 	position_smoothing_enabled = true
@@ -47,6 +49,12 @@ func _physics_process(delta: float) -> void:
 	if drag_horizontal_enabled == coop:
 		_set_drag(not coop)
 	global_position = _target()
+	if _shake > 0.1:
+		offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake
+		_shake = move_toward(_shake, 0.0, delta * 40.0) * exp(-6.0 * delta)
+	elif offset != Vector2.ZERO:
+		offset = Vector2.ZERO
+		_shake = 0.0
 	var z := lerpf(zoom.x, _wanted_zoom(), 1.0 - exp(-zoom_speed * delta))
 	zoom = Vector2(z, z)
 
@@ -64,6 +72,10 @@ func _wanted_zoom() -> float:
 	var d := (party.heroes[0].global_position - party.heroes[1].global_position).abs()
 	var need := d + margin * 2.0 + Vector2(0, 64)
 	return clampf(minf(view.x / need.x, view.y / need.y), min_zoom, 1.0)
+
+## Тряхнуть камеру (сила складывается, но не больше 12 px).
+func shake(amount: float) -> void:
+	_shake = minf(_shake + amount, 12.0)
 
 ## Прямоугольник мира, который сейчас видно (для проверок).
 func visible_rect() -> Rect2:
