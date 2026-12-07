@@ -23,3 +23,11 @@ Thumbs.db
 
 # .forge/ (журнал расходов Codex) НЕ игнорируется, он хранится в git
 !.forge/
+
+# Черновики Codex (агент sprite-forge) и служебные файлы журнала
+art/generated/bahlan/*/
+art/generated/bahlan/*.json
+art/generated/bahlan/*.py
+art/generated/bahlan/palette_32
+.forge/cli-runs/
+.forge/ledger.lock

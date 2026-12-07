@@ -1,0 +1,18 @@
+{
+  "schema": "generate2dmedia.route_proofs.v1",
+  "proofs": [
+    {
+      "route": "codex-cli",
+      "tool": "image_gen",
+      "version": "0.173.0",
+      "versionText": "codex-cli 0.173.0",
+      "recipe": "codex-exec-imagegen/1",
+      "level": "VERIFIED",
+      "verifiedAt": "2026-12-07T11:39:07.401Z",
+      "runId": "2f79b5a7994e445aaafecb48532dde0e",
+      "method": "cli_media.py run: native tool output adopted from the CLI's own run folder with scoped checks",
+      "jobDir": "art/generated/bahlan/runs/20261207-133825/take_redraw_1",
+      "artifactSha256": "871decf89d9639368f74204426d701bd63d424fa69e02f7f29e6e951e9611280"
+    }
+  ]
+}

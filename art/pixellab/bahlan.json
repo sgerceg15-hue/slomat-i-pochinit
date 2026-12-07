@@ -1,0 +1,38 @@
+{
+  "asset": "bahlan",
+  "tool": "pixellab create_character",
+  "date": "2026-12-07",
+  "common_params": {
+    "mode": "v3",
+    "view": "side",
+    "size": 64,
+    "detail": "high detail",
+    "outline": "single color black outline"
+  },
+  "cost_each_generations": 2,
+  "variants": [
+    {
+      "label": "v2 (толстяк с усами)",
+      "character_id": "8e372014-9fc4-4b92-8735-3974a5547184",
+      "description": "Bahlan the Demolitionist, a short, very stout cheerful coal miner with a big round belly, thick dark mustache, rosy nose and a smug half-lidded grin. Tan dented miner helmet with a small square headlamp, teal work shirt with rolled sleeves, rust-orange overalls with brass buckles, dark brown belt with a bundle of three red dynamite sticks with fuses, dark gloves, brown boots. Holds an iron pickaxe resting on his shoulder. Cartoon, friendly, comedic."
+    },
+    {
+      "label": "v3 (красная каска, приключенец)",
+      "character_id": "7d4f575a-d40c-46ec-812f-55c8ac43a6a9",
+      "description": "Bahlan the Demolitionist, a stocky cheerful young miner with a confident toothy grin, soot smudges on cheeks, messy brown hair. Battered red miner helmet with brass goggles on the brim and a round yellow headlamp, purple padded vest over a grey shirt with rolled sleeves, olive cargo trousers, brown leather belt with a pouch and a bundle of red dynamite sticks tied with rope, brown gloves, dark boots. Holds an iron pickaxe in front of him. Cartoon, friendly, adventurous."
+    },
+    {
+      "label": "v4 (свободный вариант)",
+      "character_id": "be7a6f87-d801-422e-95c0-ec8d5e3aad4b",
+      "description": "Bahlan the Demolitionist, a stocky, clumsy but self-satisfied cartoon coal miner with a wide chin, big nose and bushy eyebrows. Yellow hard hat with a bright headlamp, dirty blue work overalls over a striped shirt, a bandolier of red dynamite sticks across his chest, big work gloves, heavy boots. Carries a short pickaxe in one hand. Soot on face, a small bandage on the forehead. Cartoon, friendly, comedic loser hero."
+    }
+  ],
+  "accepted": {
+    "label": "v3 (красная каска, приключенец)",
+    "character_id": "7d4f575a-d40c-46ec-812f-55c8ac43a6a9",
+    "folder": "art/pixellab/bahlan/v3/",
+    "game_direction": "east",
+    "accepted_by": "Spark",
+    "date": "2026-12-07"
+  }
+}
