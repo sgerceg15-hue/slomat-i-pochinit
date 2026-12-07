@@ -1,0 +1,25 @@
+# Godot 4
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+*.translation
+mono_crash.*.json
+.mono/
+data_*/
+
+# Сборки
+builds/
+*.exe
+*.pck
+*.zip
+
+# Система / редакторы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp
+
+# .forge/ (журнал расходов Codex) НЕ игнорируется, он хранится в git
+!.forge/
