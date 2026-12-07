@@ -88,6 +88,10 @@ func _open(path: String) -> void:
 	main = load("res://scenes/main.tscn").instantiate()
 	main.get_node("Level").level_path = path
 	add_child(main)
+	# Этап 6: в искусственной комнате блоки висят в воздухе нарочно —
+	# устойчивость здесь выключена (её проверяет tests/test_stage6.gd).
+	if path.begins_with("user://"):
+		main.get_node("Stability").enabled = false
 	level = main.get_node("Level")
 	bahlan = main.get_node("Bahlan")
 	gvozdev = main.get_node("Gvozdev")
@@ -218,18 +222,22 @@ func _test_pickaxe_down_and_up() -> void:
 	check(not level.is_solid(c), "если впереди пусто, кирка бьёт над головой")
 
 func _test_builder_has_no_pickaxe() -> void:
-	print("Гвоздев без кирки (его инструменты — этап 6):")
+	# Этап 6: у Гвоздева теперь слабая кирка и слабый динамит (подробно — в test_stage6).
+	print("Гвоздев: кирка медленная, камень не берёт:")
 	await tap("switch_hero")
 	check(party.active_hero() == gvozdev, "управляем Гвоздевым")
-	gvozdev.teleport(Vector2(8.5 * T, FLOOR_Y))
-	level.cells[Vector2i(10, 11)] = "dirt"
-	level.tile_layer.set_cell(Vector2i(10, 11), 0, Vector2i(0, 0))
+	gvozdev.teleport(Vector2(9.5 * T, FLOOR_Y))
+	level.set_block(Vector2i(10, 11), "stone")
 	gvozdev.facing = 1
 	await frames(5)
+	await hold("p1_dig", 70)
+	check(level.block_hp(Vector2i(10, 11)) == 5, "камень цел — Гвоздев камень не ломает")
+	await frames(40)   # последний взмах долетает уже после отпускания кнопки
+	level.set_block(Vector2i(10, 11), "dirt")
+	await frames(2)
 	await hold("p1_dig", 40)
-	await hold("p1_throw", 4)
-	check(level.block_hp(Vector2i(10, 11)) == 2, "блок цел — Гвоздев не копает")
-	check(get_tree().get_nodes_in_group("dynamite").is_empty(), "и не бросает динамит")
+	check(level.block_hp(Vector2i(10, 11)) == 1, "по земле — один удар за 0,67 с, у Бахлана два (hp %d)" % level.block_hp(Vector2i(10, 11)))
+	level.set_block(Vector2i(10, 11), "dirt")
 	await tap("switch_hero")
 	check(party.active_hero() == bahlan, "снова Бахлан")
 

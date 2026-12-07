@@ -24,7 +24,9 @@ const SOLID_TILES := {
 
 ## Символы, которые понадобятся на следующих этапах. Пока их просто пропускаем
 ## (без предупреждений), чтобы уровни можно было рисовать заранее.
-const FUTURE_SYMBOLS := "BTCEKASP=^GRM"
+## Крепи «^», мосты «=» и лестницы «H» тоже попадают в markers: их строит
+## scripts/world/Supports.gd (этап 6).
+const FUTURE_SYMBOLS := "BTCEKASP=^GRMH"
 
 @export_file("*.txt") var level_path := "res://levels/test_r00.txt"
 
@@ -39,6 +41,9 @@ var damage_hp := {}
 ## Прочие метки (выход, чекпоинты и т. д.): символ → массив клеток.
 var markers := {}
 var meta := {}
+## Счётчик изменений блоков: растёт при каждом разрушении или установке блока.
+## По нему StabilitySystem понимает, что пора пересчитать устойчивость.
+var revision := 0
 
 var _atlas_index := {}
 
@@ -164,8 +169,20 @@ func remove_cell(cell: Vector2i) -> void:
 	cells.erase(cell)
 	damage_hp.erase(cell)
 	tile_layer.erase_cell(cell)
+	revision += 1
+
+## Ставит целый блок типа type_name (например, "dirt") в клетку.
+func set_block(cell: Vector2i, type_name: String) -> void:
+	var ch: String = Blocks.def(type_name).get("symbol", "")
+	if not _atlas_index.has(ch):
+		return
+	cells[cell] = type_name
+	damage_hp.erase(cell)
+	tile_layer.set_cell(cell, 0, Vector2i(_atlas_index[ch], 0))
+	revision += 1
 
 func _clear() -> void:
+	revision += 1
 	damage_hp.clear()
 	cells.clear()
 	spawns.clear()

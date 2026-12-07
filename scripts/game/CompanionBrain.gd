@@ -144,6 +144,12 @@ func think(hero: Player, delta: float) -> Array:
 			_jump_hold = 0.0
 			jump_held = false
 
+	# Лестница: если цель выше, лезем вверх (держим «прыжок»), не сворачивая.
+	if (hero.climbing or hero.on_ladder()) and target.y < pos.y - 6.0 and absf(dx) < TILE * 1.5:
+		jump_held = true
+		if hero.climbing:
+			axis = 0.0
+
 	_check_stuck(hero, path, delta)
 	return [axis, jump_held]
 

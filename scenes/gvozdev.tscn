@@ -19,6 +19,11 @@ air_decel = 800.0
 jump_height_tiles = 2.7
 time_to_apex = 0.38
 fall_gravity_mult = 1.6
+swing_time = 0.55
+hit_delay = 0.2
+pick_breaks_stone = false
+max_sticks = 1
+stick_radius_tiles = 1.5
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(0, -27)

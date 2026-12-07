@@ -11,6 +11,10 @@ signal knocked(v: Vector2)
 @export_group("Управление")
 ## Префикс действий InputMap: "p1" → p1_left, p1_right, p1_jump, p1_down.
 @export var input_prefix := "p1"
+## Мир (нужен для лестниц и инструментов; задаётся из Main через setup_tools).
+var level: LevelLoader
+var supports: Supports
+
 ## Запасной набор кнопок (в игре одному активным героем можно управлять
 ## и WASD, и стрелками: alt_prefix = "p2"). Пусто — запасного нет.
 var alt_prefix := ""
@@ -21,6 +25,12 @@ enum Ctrl { PLAYER, COMPANION, NONE }
 var control := Ctrl.PLAYER
 ## «Мозг» напарника: объект с методом think(hero, delta) -> [ось, прыжок зажат].
 var brain: Object = null
+
+@export_group("Лестница")
+## Скорость подъёма и спуска по лестнице.
+@export var climb_speed := 140.0
+## Лезет по лестнице прямо сейчас.
+var climbing := false
 
 @export_group("Бег (пиксели/сек)")
 @export var max_speed := 190.0
@@ -94,6 +104,9 @@ func _physics_process(delta: float) -> void:
 	var jump_pressed := jump_held and not _jump_held_prev
 	_jump_held_prev = jump_held
 
+	if _ladder_step(axis, jump_held, _down_held(), delta):
+		return
+
 	# Таймеры койота и буфера.
 	if is_on_floor():
 		_coyote = coyote_time
@@ -162,6 +175,74 @@ func _physics_process(delta: float) -> void:
 		_use_tools(delta)
 	_update_animation()
 
+# --- Лестницы (этап 6) -----------------------------------------------------------
+# Прыжок (W / ↑) на лестнице — лезть вверх, «вниз» — вниз, влево/вправо — сойти.
+# Пока лезем, «полки» (мосты и верх лестниц, слой Supports.LAYER_BIT) не мешают.
+
+func _down_held() -> bool:
+	if control != Ctrl.PLAYER:
+		return false
+	if Input.is_action_pressed(input_prefix + "_down"):
+		return true
+	return alt_prefix != "" and Input.is_action_pressed(alt_prefix + "_down")
+
+func _ladder_at(p: Vector2) -> bool:
+	return supports != null and level != null and supports.is_ladder(level.world_to_cell(p))
+
+## Герой в столбце лестницы (ноги или пояс на лестнице).
+func on_ladder() -> bool:
+	return _ladder_at(global_position + Vector2(0, -2)) or _ladder_at(global_position + Vector2(0, -30))
+
+## Прямо под ногами лестница (стоим на её верхушке).
+func ladder_below() -> bool:
+	return _ladder_at(global_position + Vector2(0, 4))
+
+## Возвращает true, если в этом кадре герой лез по лестнице (обычная физика пропускается).
+func _ladder_step(axis: float, jump_held: bool, down_held: bool, delta: float) -> bool:
+	if supports == null:
+		return false
+	if not climbing:
+		if (jump_held and on_ladder()) or (down_held and ladder_below()):
+			climbing = true
+			_is_jumping = false
+			_coyote = 0.0
+			_buffer = 0.0
+		else:
+			collision_mask |= Supports.LAYER_BIT
+			return false
+	collision_mask &= ~Supports.LAYER_BIT
+	var vy := 0.0
+	if jump_held:
+		vy = -climb_speed
+	elif down_held:
+		vy = climb_speed
+	velocity = Vector2(axis * max_speed * 0.5, vy)
+	if axis != 0.0:
+		facing = 1 if axis > 0.0 else -1
+	move_and_slide()
+	if not on_ladder() and not ladder_below():
+		# Сошли с лестницы вбок или упали с неё.
+		climbing = false
+		collision_mask |= Supports.LAYER_BIT
+	elif not on_ladder() and vy < 0.0:
+		# Долезли до верха: встаём на верхушку лестницы.
+		var top := level.world_to_cell(global_position + Vector2(0, 4))
+		global_position.y = top.y * Palette.TILE
+		velocity = Vector2.ZERO
+		climbing = false
+		collision_mask |= Supports.LAYER_BIT
+	elif is_on_floor() and vy >= 0.0 and not jump_held:
+		# Спустились до пола.
+		climbing = false
+		collision_mask |= Supports.LAYER_BIT
+	_action_time = maxf(_action_time - delta, 0.0)
+	if control == Ctrl.PLAYER:
+		_use_tools(delta)
+	if visual != null:
+		visual.set_facing(facing)
+		visual.play("jump" if vy < 0.0 else ("fall" if vy > 0.0 else "idle"))
+	return true
+
 ## Инструменты героя (кирка, динамит...). Переопределяют наследники.
 func _use_tools(_delta: float) -> void:
 	pass
@@ -192,6 +273,7 @@ func play_action(anim: String, seconds: float, speed: float = 1.0) -> void:
 
 ## Отбросить героя (взрыв).
 func knockback(v: Vector2) -> void:
+	climbing = false
 	velocity = v
 	_knock_time = 0.35
 	_is_jumping = false
@@ -231,3 +313,5 @@ func teleport(feet_pos: Vector2) -> void:
 	_air_time = 0.0
 	_knock_time = 0.0
 	_action_time = 0.0
+	climbing = false
+	collision_mask |= Supports.LAYER_BIT
