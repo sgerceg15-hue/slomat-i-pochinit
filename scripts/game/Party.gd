@@ -140,7 +140,7 @@ func _physics_process(delta: float) -> void:
 	_boing_cooldown = maxf(_boing_cooldown - delta, 0.0)
 	if _pressed("coop_toggle"):
 		set_coop(not is_coop())
-	elif not is_coop() and _any_pressed(["p2_left", "p2_right", "p2_jump", "p2_down"]):
+	elif not is_coop() and _any_pressed(["p2_left", "p2_right", "p2_jump", "p2_down", "p2_dig", "p2_throw"]):
 		set_coop(true)
 	if _pressed("switch_hero"):
 		switch_hero()

@@ -6,9 +6,15 @@ class_name LevelLoader
 extends Node2D
 
 signal level_loaded
+## Блок получил урон, но устоял (hp_left > 0).
+signal block_damaged(cell: Vector2i, type_name: String, hp_left: int)
+## Блок разрушен. cause: "pickaxe" или "explosion"; from — откуда пришёл удар (для обломков).
+signal block_broken(cell: Vector2i, type_name: String, cause: String, from: Vector2)
+## Удар по неразрушимому блоку (коренная порода).
+signal block_resisted(cell: Vector2i, type_name: String)
 
-## Типы блоков: символ → [имя, цвет, тёмный цвет, твёрдый ли].
-## Прочность и «вес» блоков появятся на этапе 4.
+## Типы блоков: символ → [имя, цвет, тёмный цвет].
+## Прочность и «вес» — в scripts/world/Blocks.gd.
 const SOLID_TILES := {
 	"d": ["dirt", Palette.DIRT, Palette.DIRT_DARK],
 	"#": ["stone", Palette.STONE, Palette.STONE_DARK],
@@ -26,8 +32,10 @@ var tile_layer: TileMapLayer
 var size_tiles := Vector2i.ZERO
 ## Стартовые точки в пикселях (точка у ног героя, на полу клетки).
 var spawns := {}
-## Тип блока в каждой клетке: Vector2i → имя типа. Пригодится для разрушений.
+## Тип блока в каждой клетке: Vector2i → имя типа.
 var cells := {}
+## Оставшаяся прочность повреждённых блоков: Vector2i → hp (целые блоки не хранятся).
+var damage_hp := {}
 ## Прочие метки (выход, чекпоинты и т. д.): символ → массив клеток.
 var markers := {}
 var meta := {}
@@ -69,7 +77,16 @@ func load_from_text(text: String) -> void:
 		for x in line.length():
 			_place(line[x], Vector2i(x, y))
 	size_tiles = Vector2i(width, rows.size())
+	queue_redraw()
 	level_loaded.emit()
+
+## Выход «E» пока рисуется простой жёлтой рамкой-проёмом (арт появится позже).
+func _draw() -> void:
+	var T := float(Palette.TILE)
+	for cell in markers.get("E", []):
+		var r := Rect2(Vector2(cell) * T + Vector2(4, -T + 4), Vector2(T - 8, T * 2 - 4))
+		draw_rect(r, Palette.EXIT.darkened(0.6))
+		draw_rect(r, Palette.EXIT, false, 3.0)
 
 ## Размер уровня в пикселях.
 func pixel_rect() -> Rect2:
@@ -100,7 +117,56 @@ func _place(ch: String, cell: Vector2i) -> void:
 		return
 	push_warning("Неизвестный символ «%s» в уровне, клетка %s" % [ch, cell])
 
+# --- Разрушение блоков (этап 4) ----------------------------------------------
+
+## Клетка, в которой лежит точка мира.
+func world_to_cell(p: Vector2) -> Vector2i:
+	return Vector2i(floori(p.x / Palette.TILE), floori(p.y / Palette.TILE))
+
+## Центр клетки в координатах мира.
+func cell_center(cell: Vector2i) -> Vector2:
+	return (Vector2(cell) + Vector2(0.5, 0.5)) * Palette.TILE
+
+func is_solid(cell: Vector2i) -> bool:
+	return cells.has(cell)
+
+func block_type(cell: Vector2i) -> String:
+	return cells.get(cell, "")
+
+## Текущая прочность блока (-1 — неразрушимый, 0 — пусто).
+func block_hp(cell: Vector2i) -> int:
+	if not cells.has(cell):
+		return 0
+	var t: String = cells[cell]
+	if not Blocks.is_breakable(t):
+		return -1
+	return damage_hp.get(cell, Blocks.max_hp(t))
+
+## Наносит блоку урон. Возвращает true, если блок разрушен.
+func damage_cell(cell: Vector2i, amount: int, cause: String = "pickaxe", from: Vector2 = Vector2.INF) -> bool:
+	if not cells.has(cell) or amount <= 0:
+		return false
+	var t: String = cells[cell]
+	if not Blocks.is_breakable(t):
+		block_resisted.emit(cell, t)
+		return false
+	var hp := block_hp(cell) - amount
+	if hp > 0:
+		damage_hp[cell] = hp
+		block_damaged.emit(cell, t, hp)
+		return false
+	remove_cell(cell)
+	block_broken.emit(cell, t, cause, cell_center(cell) if from == Vector2.INF else from)
+	return true
+
+## Убирает блок без эффектов (сам сигнал не шлёт).
+func remove_cell(cell: Vector2i) -> void:
+	cells.erase(cell)
+	damage_hp.erase(cell)
+	tile_layer.erase_cell(cell)
+
 func _clear() -> void:
+	damage_hp.clear()
 	cells.clear()
 	spawns.clear()
 	markers.clear()
@@ -139,6 +205,7 @@ func _build_layer() -> void:
 	tile_layer.tile_set = ts
 	tile_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(tile_layer)
+	move_child(tile_layer, 0)  # трещины и прочие слои уровня рисуются поверх
 
 func _load_meta(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):

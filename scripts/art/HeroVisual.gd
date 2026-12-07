@@ -24,16 +24,20 @@ var using_art := false
 var _sprite: AnimatedSprite2D
 var _anim_canvas := {}   # имя анимации → {feet, scale}
 var _squash := 1.0       # сплющивание заглушки при приземлении
+var _action_t := 0.0     # сколько идёт текущая анимация (для взмаха кирки у заглушки)
 
 func _ready() -> void:
 	using_art = _build_sprite()
 
 ## Включает анимацию по имени (idle, walk, run, jump, fall, land, hurt...).
-func play(anim: String) -> void:
-	if anim == current:
+func play(anim: String, restart: bool = false) -> void:
+	if anim == current and not restart:
 		return
 	current = anim
+	_action_t = 0.0
 	if using_art and _sprite.sprite_frames.has_animation(anim):
+		if restart:
+			_sprite.stop()
 		_sprite.play(anim)
 		_apply_transform()
 	elif anim == "land":
@@ -55,6 +59,9 @@ func set_speed_scale(s: float) -> void:
 		_sprite.speed_scale = s
 
 func _process(delta: float) -> void:
+	_action_t += delta
+	if not using_art and (current == "pickaxe" or current == "throw"):
+		queue_redraw()
 	if not using_art and _squash != 1.0:
 		_squash = move_toward(_squash, 1.0, delta * 2.0)
 		queue_redraw()
@@ -134,9 +141,14 @@ func _draw_prop(w: float, h: float) -> void:
 	var hand := Vector2(facing * (w / 2.0 + 2), -h * 0.45)
 	match placeholder_prop:
 		"pickaxe":
-			# Рукоять и железный клюв.
-			draw_line(hand + Vector2(0, 8), hand + Vector2(facing * 6, -14), Palette.WOOD_DARK, 3)
-			draw_line(hand + Vector2(facing * 0, -16), hand + Vector2(facing * 12, -12), Palette.STONE, 3)
+			# Рукоять и железный клюв; при ударе кирка поворачивается вперёд-вниз.
+			var swing := 0.0
+			if current == "pickaxe":
+				swing = sin(clampf(_action_t / 0.3, 0.0, 1.0) * PI) * 1.4 * facing
+			draw_set_transform(hand, swing)
+			draw_line(Vector2(0, 8), Vector2(facing * 6, -14), Palette.WOOD_DARK, 3)
+			draw_line(Vector2(facing * 0, -16), Vector2(facing * 12, -12), Palette.STONE, 3)
+			draw_set_transform(Vector2.ZERO)
 		"hammer":
 			# Молоток вперёд, свёрнутый чертёж за спиной.
 			draw_line(hand + Vector2(0, 6), hand + Vector2(facing * 8, -8), Palette.WOOD_DARK, 2)
