@@ -1,0 +1,112 @@
+{
+  "group_id": "8fa55057-43ba-462a-a665-a7c1e5c2bdb0",
+  "states": [
+    {
+      "character": {
+        "id": "7d4f575a-d40c-46ec-812f-55c8ac43a6a9",
+        "name": "Idle",
+        "prompt": "Bahlan the Demolitionist, a stocky cheerful young miner with a confident toothy grin, soot smudges on cheeks, messy brown hair. Battered red miner helmet with brass goggles on the brim and a round yellow headlamp, purple padded vest over a grey shirt with rolled sleeves, olive cargo trousers, brown leather belt with a pouch and a bundle of red dynamite sticks tied with rope, brown gloves, dark boots. Holds an iron pickaxe in front of him. Cartoon, friendly, adventurous.",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-07T13:56:21.107067+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "walk": {
+            "east": [
+              "Idle/animations/walk/east/frame_000.png",
+              "Idle/animations/walk/east/frame_001.png",
+              "Idle/animations/walk/east/frame_002.png",
+              "Idle/animations/walk/east/frame_003.png",
+              "Idle/animations/walk/east/frame_004.png",
+              "Idle/animations/walk/east/frame_005.png"
+            ]
+          },
+          "throw_dynamite": {
+            "east": [
+              "Idle/animations/throw_dynamite/east/frame_000.png",
+              "Idle/animations/throw_dynamite/east/frame_001.png",
+              "Idle/animations/throw_dynamite/east/frame_002.png",
+              "Idle/animations/throw_dynamite/east/frame_003.png",
+              "Idle/animations/throw_dynamite/east/frame_004.png",
+              "Idle/animations/throw_dynamite/east/frame_005.png",
+              "Idle/animations/throw_dynamite/east/frame_006.png"
+            ]
+          },
+          "idle": {
+            "east": [
+              "Idle/animations/idle/east/frame_000.png",
+              "Idle/animations/idle/east/frame_001.png",
+              "Idle/animations/idle/east/frame_002.png",
+              "Idle/animations/idle/east/frame_003.png"
+            ]
+          },
+          "run": {
+            "east": [
+              "Idle/animations/run/east/frame_000.png",
+              "Idle/animations/run/east/frame_001.png",
+              "Idle/animations/run/east/frame_002.png",
+              "Idle/animations/run/east/frame_003.png",
+              "Idle/animations/run/east/frame_004.png",
+              "Idle/animations/run/east/frame_005.png"
+            ]
+          },
+          "hurt": {
+            "east": [
+              "Idle/animations/hurt/east/frame_000.png",
+              "Idle/animations/hurt/east/frame_001.png",
+              "Idle/animations/hurt/east/frame_002.png",
+              "Idle/animations/hurt/east/frame_003.png",
+              "Idle/animations/hurt/east/frame_004.png",
+              "Idle/animations/hurt/east/frame_005.png"
+            ]
+          },
+          "jump": {
+            "east": [
+              "Idle/animations/jump/east/frame_000.png",
+              "Idle/animations/jump/east/frame_001.png",
+              "Idle/animations/jump/east/frame_002.png",
+              "Idle/animations/jump/east/frame_003.png",
+              "Idle/animations/jump/east/frame_004.png",
+              "Idle/animations/jump/east/frame_005.png",
+              "Idle/animations/jump/east/frame_006.png",
+              "Idle/animations/jump/east/frame_007.png",
+              "Idle/animations/jump/east/frame_008.png"
+            ]
+          },
+          "pickaxe_swing": {
+            "east": [
+              "Idle/animations/pickaxe_swing/east/frame_000.png",
+              "Idle/animations/pickaxe_swing/east/frame_001.png",
+              "Idle/animations/pickaxe_swing/east/frame_002.png",
+              "Idle/animations/pickaxe_swing/east/frame_003.png",
+              "Idle/animations/pickaxe_swing/east/frame_004.png",
+              "Idle/animations/pickaxe_swing/east/frame_005.png",
+              "Idle/animations/pickaxe_swing/east/frame_006.png",
+              "Idle/animations/pickaxe_swing/east/frame_007.png",
+              "Idle/animations/pickaxe_swing/east/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-07T14:40:08.637428"
+}

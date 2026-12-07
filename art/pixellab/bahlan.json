@@ -34,5 +34,21 @@
     "game_direction": "east",
     "accepted_by": "Spark",
     "date": "2026-12-07"
+  },
+  "animations": {
+    "direction": "east",
+    "folder": "art/pixellab/bahlan/v3/animations/",
+    "cost_generations": 7,
+    "date": "2026-12-07",
+    "status": "ожидает",
+    "items": {
+      "idle": "template breathing-idle (4)",
+      "walk": "template walking (6)",
+      "run": "template running-6-frames (6)",
+      "jump": "template jumping-1 (9)",
+      "hurt": "template taking-punch (6)",
+      "throw_dynamite": "template throw-object (7)",
+      "pickaxe_swing": "v3, 8 frames +1, canvas 88x88: \"raises the pickaxe high overhead with both hands, then swings it down hard in front of him to strike the ground, then recovers to the ready stance\""
+    }
   }
 }
