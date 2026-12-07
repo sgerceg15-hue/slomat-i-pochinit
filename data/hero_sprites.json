@@ -1,0 +1,22 @@
+{
+	"_comment": "Анимации героев. canvas: размер холста кадра; feet: точка у ног в кадре (x, y); scale: масштаб, чтобы герой был одного роста во всех анимациях. pick: какие кадры исходника взять (если не все).",
+	"bahlan": {
+		"folder": "res://art/pixellab/bahlan/v3/animations/",
+		"fps": 12.5,
+		"canvases": {
+			"64": { "feet": [32, 60], "scale": 1.1 },
+			"88": { "feet": [44, 76], "scale": 1.0 }
+		},
+		"anims": {
+			"idle":    { "src": "idle_v2",           "frames": 9, "canvas": "88", "loop": true },
+			"walk":    { "src": "walk",              "frames": 6, "canvas": "64", "loop": true },
+			"run":     { "src": "run",               "frames": 6, "canvas": "64", "loop": true },
+			"jump":    { "src": "jump_v2",           "pick": [4, 5], "canvas": "88", "loop": false },
+			"fall":    { "src": "jump_v2",           "pick": [6],    "canvas": "88", "loop": false },
+			"land":    { "src": "jump_v2",           "pick": [7, 8], "canvas": "88", "loop": false },
+			"hurt":    { "src": "hurt_v2",           "frames": 9, "canvas": "88", "loop": false },
+			"pickaxe": { "src": "pickaxe_swing",     "frames": 9, "canvas": "88", "loop": false },
+			"throw":   { "src": "throw_dynamite_v2", "frames": 9, "canvas": "88", "loop": false }
+		}
+	}
+}
