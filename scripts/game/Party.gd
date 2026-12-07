@@ -1,8 +1,8 @@
 ## Команда из двух героев (docs/GDD.md, раздел 2).
 ## Режим одного игрока: управляешь одним героем, Tab / Y переключает героя,
 ## второй идёт следом (напарник-«хвост»), F / LB — «стой здесь» / «за мной».
-## Кооператив: второй игрок подключается, нажав любую свою кнопку (стрелки
-## или второй геймпад); F2 / Back включает и выключает кооператив вручную.
+## Одному можно играть и WASD, и стрелками. Кооператив включается кнопкой
+## F2 / Back или любой кнопкой второго геймпада; F2 / Back выключает его.
 ## В кооперативе героев связывает «корпоративная резинка»: дальше
 ## max_separation_x разойтись нельзя, убегающего мягко тянет назад.
 class_name Party
@@ -12,6 +12,7 @@ signal mode_changed(coop: bool)
 signal active_changed(hero: Player)
 signal companion_teleported(hero: Player)
 signal band_stretched(hero: Player)
+signal stay_changed(staying: bool)
 
 enum Mode { SINGLE, COOP }
 
@@ -32,6 +33,7 @@ var staying := false
 var brain := CompanionBrain.new()
 var level: LevelLoader
 
+var _pad2_pressed := false  # нажата кнопка второго геймпада (он подключает игрока 2)
 var _prev := {}            # действие → было ли зажато в прошлом кадре
 var _vertical_time := 0.0
 var _boing_cooldown := 0.0
@@ -89,6 +91,7 @@ func toggle_stay() -> void:
 			brain.reset_trail()
 	_play("click")
 	_update_badges()
+	stay_changed.emit(staying)
 
 func set_coop(on: bool) -> void:
 	var m := Mode.COOP if on else Mode.SINGLE
@@ -107,13 +110,16 @@ func _apply_mode() -> void:
 		active_hero().input_prefix = "p1"
 		companion().input_prefix = "p2"
 		for h in heroes:
+			h.alt_prefix = ""
 			h.control = Player.Ctrl.PLAYER
 			h.brain = null
 	else:
 		var a := active_hero()
 		var c := companion()
 		a.input_prefix = "p1"
+		a.alt_prefix = "p2"
 		a.control = Player.Ctrl.PLAYER
+		c.alt_prefix = ""
 		a.brain = null
 		c.control = Player.Ctrl.COMPANION
 		c.brain = brain
@@ -140,8 +146,9 @@ func _physics_process(delta: float) -> void:
 	_boing_cooldown = maxf(_boing_cooldown - delta, 0.0)
 	if _pressed("coop_toggle"):
 		set_coop(not is_coop())
-	elif not is_coop() and _any_pressed(["p2_left", "p2_right", "p2_jump", "p2_down", "p2_dig", "p2_throw"]):
+	elif not is_coop() and _pad2_pressed:
 		set_coop(true)
+	_pad2_pressed = false
 	if _pressed("switch_hero"):
 		switch_hero()
 	if _pressed("companion_toggle"):
@@ -154,19 +161,16 @@ func _physics_process(delta: float) -> void:
 		brain.record()
 	_fall_check()
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton and event.pressed and event.device == 1:
+		_pad2_pressed = true
+
 ## «Только что нажато» считаем сами, как в Player: так нажатие не теряется.
 func _pressed(action: String) -> bool:
 	var held := Input.is_action_pressed(action)
 	var was: bool = _prev.get(action, false)
 	_prev[action] = held
 	return held and not was
-
-func _any_pressed(actions: Array) -> bool:
-	var any := false
-	for a in actions:
-		if _pressed(a):
-			any = true
-	return any
 
 # --- Резинка (кооператив) ---------------------------------------------------
 
