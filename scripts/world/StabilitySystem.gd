@@ -217,8 +217,14 @@ func _tick_props(delta: float) -> void:
 			supports.break_prop(p)
 			_spawn_prop_debris(p)
 
+## Причина текущего обрушения (видна обработчикам сигнала collapsed): "" — блок
+## потерял опору (виноваты герои), "cave_in" — обвал по таймеру в туннеле (этап 12б),
+## "boss" — потолок обрушил босс (этап 13). Штраф «обрушение» — только за "".
+var collapse_cause := ""
+
 ## Блок обрушивается: исчезает из сетки и падает вниз.
-func collapse(c: Vector2i) -> void:
+## cause — кто виноват (см. collapse_cause).
+func collapse(c: Vector2i, cause: String = "") -> void:
 	var t := level.block_type(c)
 	if t == "":
 		return
@@ -230,7 +236,9 @@ func collapse(c: Vector2i) -> void:
 	if debris != null:
 		debris.release_above(c)
 	falling.append({"type": t, "pos": Vector2(c) * Palette.TILE, "vy": 0.0, "hit": [], "yield": gives})
+	collapse_cause = cause
 	collapsed.emit(c, t)
+	collapse_cause = ""
 
 # --- Падающие блоки ----------------------------------------------------------------
 

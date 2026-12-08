@@ -221,10 +221,16 @@ func _draw_card() -> void:
 		var total := 0
 		for s in run_stars:
 			total += int(s)
+		# Этап 12б: комнат много — звёзды рядами по 5 (по порядку прохождения).
+		var per_row := 5
 		for i in run_stars.size():
-			_draw_stars(c + Vector2(0, -10 + i * 22), int(run_stars[i]), 0.8 * pop)
-		_draw_star(c + Vector2(-20, 70), 10.0 * pop, true)
-		_card.draw_string(ThemeDB.fallback_font, c + Vector2(-4, 76), "%d/%d" % [total, run_stars.size() * 3],
+			var row := i / per_row
+			var in_row := mini(per_row, run_stars.size() - row * per_row)
+			var x := (i % per_row - (in_row - 1) / 2.0) * 78.0
+			_draw_stars(c + Vector2(x, -10 + row * 22), int(run_stars[i]), 0.8 * pop)
+		var below := -10.0 + ceili(run_stars.size() / float(per_row)) * 22.0 + 24.0
+		_draw_star(c + Vector2(-20, below), 10.0 * pop, true)
+		_card.draw_string(ThemeDB.fallback_font, c + Vector2(-4, below + 6), "%d/%d" % [total, run_stars.size() * 3],
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Palette.WHITE)
 		return
 	_draw_stars(c + Vector2(0, -30), stars, 1.3 * pop)

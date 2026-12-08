@@ -1,0 +1,31 @@
+{
+	"_comment": "Этап 12в. Настройки зоны 3 «Подземные офисы» (scripts/world/Offices.gd, логика — scripts/logic/DoorLogic, ChairLogic, ThroneLogic, TrapLogic). Меняйте числа здесь — код трогать не нужно. Время в секундах, скорость в пикселях в секунду, расстояния: у дверей и капканов — в клетках (32 px), whack_reach — в пикселях.",
+	"doors": {
+		"open_time": 1.2,
+		"smack_reach": 1.4,
+		"smack_morale": 5
+	},
+	"chairs": {
+		"friction": 220.0,
+		"bounce": 0.55,
+		"kick": 1.25,
+		"bowl_speed": 150.0,
+		"push": 520.0,
+		"push_reach": 1.7,
+		"break_k": 0.6,
+		"max_speed": 560.0,
+		"bowl_morale": 6
+	},
+	"thrones": {
+		"sit_time": 1.2,
+		"cooldown": 2.5,
+		"coins": 3
+	},
+	"traps": {
+		"hold": 6.0,
+		"respawn": 4.0,
+		"max": 2,
+		"reach": 1,
+		"whack_reach": 44
+	}
+}

@@ -6,6 +6,13 @@
 переносятся в свойство карты notes, метаданные .json — в свойства карты:
 name, zone, start_dynamite/start_wood/start_stone, need_dynamite/need_wood/need_stone,
 earn_first (через запятую) и прочие как есть.
+
+Этап 12б: в .json можно задать и объекты, которые в ASCII не помещаются:
+  "_props": {"x,y": {"length": 7, "dir": "right"}} — свойства объекта в клетке x,y;
+  "_extra": [{"sym": "s", "x": 34, "y": 8}, {"sym": "j", "x": 3, "y": 13, "w": 30, "h": 1}, ...]
+    — дополнительные объекты (поверх блоков или вторым объектом в клетке); с w и h —
+    прямоугольник на несколько клеток (класс — как у тайла, например fuse);
+    "props": {...} — свойства этого объекта.
 """
 import json
 import os
@@ -38,6 +45,8 @@ def meta_props(meta, notes):
         props.append({"name": name, "type": t, "value": value})
 
     for k, v in meta.items():
+        if k.startswith("_"):
+            continue
         if k in ("start_resources", "required_budget") and isinstance(v, dict):
             pre = "start_" if k == "start_resources" else "need_"
             for kind, n in v.items():
@@ -51,6 +60,15 @@ def meta_props(meta, notes):
     if notes:
         add("notes", notes)
     return props
+
+
+def typed_props(d):
+    out = []
+    for name, value in d.items():
+        t = "int" if isinstance(value, int) and not isinstance(value, bool) else (
+            "bool" if isinstance(value, bool) else ("float" if isinstance(value, float) else "string"))
+        out.append({"name": name, "type": t, "value": value})
+    return out
 
 
 def convert(txt_path, out_path=None):
@@ -86,10 +104,27 @@ def convert(txt_path, out_path=None):
             elif kind == "build":
                 build[y * w + x] = gid(ch)
             else:
-                objects.append({"id": oid, "gid": gid(ch), "name": "", "type": BY_SYMBOL[ch][1],
-                                "x": x * T, "y": (y + 1) * T, "width": T, "height": T,
-                                "rotation": 0, "visible": True})
+                obj = {"id": oid, "gid": gid(ch), "name": "", "type": BY_SYMBOL[ch][1],
+                       "x": x * T, "y": (y + 1) * T, "width": T, "height": T,
+                       "rotation": 0, "visible": True}
+                cell_props = meta.get("_props", {}).get("%d,%d" % (x, y))
+                if cell_props:
+                    obj["properties"] = typed_props(cell_props)
+                objects.append(obj)
                 oid += 1
+    for ex in meta.get("_extra", []):
+        sym = ex["sym"]
+        if "w" in ex:
+            obj = {"id": oid, "name": "", "type": BY_SYMBOL[sym][1], "x": ex["x"] * T, "y": ex["y"] * T,
+                   "width": ex["w"] * T, "height": ex.get("h", 1) * T, "rotation": 0, "visible": True}
+        else:
+            obj = {"id": oid, "gid": gid(sym), "name": "", "type": BY_SYMBOL[sym][1],
+                   "x": ex["x"] * T, "y": (ex["y"] + 1) * T, "width": T, "height": T,
+                   "rotation": 0, "visible": True}
+        if ex.get("props"):
+            obj["properties"] = typed_props(ex["props"])
+        objects.append(obj)
+        oid += 1
     tmj = {
         "type": "map", "version": "1.10", "tiledversion": "1.11.0",
         "orientation": "orthogonal", "renderorder": "right-down", "infinite": False,

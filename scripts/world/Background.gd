@@ -71,7 +71,7 @@ func _add_layer(ld: Dictionary) -> void:
 		drawer.bg = self
 		px.add_child(drawer)
 		px.repeat_size = Vector2(drawer.pattern_width(), 0)
-		if drawer.style == "mid":
+		if drawer.style in ["mid", "cave_far", "office_mid"]:
 			_mid = drawer
 	layers.append(px)
 	add_child(px)
@@ -91,8 +91,8 @@ class _Drawer extends Node2D:
 
 	func pattern_width() -> float:
 		match style:
-			"far": return 640.0
-			"mid": return 512.0
+			"far", "cave_far", "office_far": return 640.0
+			"mid", "cave_mid", "office_mid": return 512.0
 		return 768.0
 
 	func _draw() -> void:
@@ -156,6 +156,59 @@ class _Drawer extends Node2D:
 				draw_line(Vector2(0, floor_y - 2), Vector2(w, floor_y - 2), Palette.BG_MID.lightened(0.08), 2.0)
 				for k in 16:
 					draw_rect(Rect2(k * 32.0 + 6, floor_y, 18, 3), Palette.BG_MID_WOOD.darkened(0.2))
+			"cave_far":
+				# Этап 12б, грибные пещеры: тёмный свод, пятна породы и светящиеся грибочки.
+				draw_rect(Rect2(0, top, w, bottom - top), Palette.BG_CAVE)
+				for i in 36:
+					var p := Vector2(rng.randf_range(0, w), rng.randf_range(top, bottom))
+					draw_circle(p, rng.randf_range(10, 30), Palette.BG_CAVE_ROCK)
+				var t := bg._time if bg != null else 0.0
+				for i in 14:
+					var p := Vector2(rng.randf_range(0, w), rng.randf_range(height * 0.2, height))
+					var glow := 0.10 + 0.05 * sin(t * 1.5 + i)
+					draw_circle(p, 9.0, Color(Palette.BG_GLOW, glow))
+					draw_circle(p, 2.0, Palette.BG_GLOW.darkened(0.2))
+			"cave_mid":
+				# Огромные грибы-силуэты на дальнем плане.
+				for i in 3:
+					var x := 60.0 + i * 170.0 + rng.randf_range(-20, 20)
+					var base := height - T * rng.randf_range(1.0, 3.0)
+					var hgt := rng.randf_range(90, 170)
+					draw_rect(Rect2(x - 7, base - hgt, 14, hgt), Palette.BG_MID)
+					var cap := PackedVector2Array()
+					for k in 13:
+						var a := PI + PI * k / 12.0
+						cap.append(Vector2(x + cos(a) * 46.0, base - hgt + sin(a) * 24.0))
+					draw_colored_polygon(cap, Palette.BG_MID.lightened(0.04))
+					for k in 4:
+						draw_circle(Vector2(x - 30 + k * 18, base - hgt - 8 - (k % 2) * 6), 2.5, Color(Palette.BG_GLOW, 0.35))
+			"office_far":
+				# Этап 12в, подземные офисы: стена в панелях и ряды тёмных окон-кабинетов.
+				draw_rect(Rect2(0, top, w, bottom - top), Palette.BG_OFFICE)
+				for k in int((bottom - top) / 96.0) + 1:
+					var y := top + k * 96.0
+					draw_rect(Rect2(0, y, w, 4), Palette.BG_OFFICE_WALL)
+					for i in 5:
+						var x := 24.0 + i * 128.0
+						draw_rect(Rect2(x, y + 22, 80, 46), Palette.BG_OFFICE_WALL)
+						if rng.randf() < 0.3:
+							draw_rect(Rect2(x + 4, y + 26, 72, 38), Color(Palette.BG_OFFICE_LIGHT, 0.5))
+			"office_mid":
+				# Лампы дневного света (одна мигает) и шкафы с папками.
+				var t := bg._time if bg != null else 0.0
+				var floor_y := height - T * 2.0
+				for i in 2:
+					var x := 60.0 + i * 256.0
+					var on := i == 0 or fmod(t * 2.3, 3.0) > 0.4
+					draw_rect(Rect2(x, floor_y - T * 7.0, 120, 6), Palette.BG_OFFICE_LIGHT if on else Palette.BG_OFFICE_WALL)
+					if on:
+						draw_rect(Rect2(x - 10, floor_y - T * 7.0 + 6, 140, 40), Color(Palette.BG_OFFICE_LIGHT, 0.08))
+					# Шкаф: корпус и корешки папок.
+					var cx := x + 150.0
+					draw_rect(Rect2(cx, floor_y - T * 3.0, 50, T * 3.0), Palette.BG_OFFICE_WALL.lightened(0.05))
+					for r in 3:
+						for k in 6:
+							draw_rect(Rect2(cx + 4 + k * 7, floor_y - T * 3.0 + 6 + r * 26, 5, 18), Palette.BG_OFFICE_WALL.lightened(0.12 + 0.04 * (k % 2)))
 			_:
 				# Ближний слой: сталактиты сверху, сталагмиты-столбы и цепи.
 				for i in 7:

@@ -16,6 +16,9 @@
 ##     Стоит любому герою встать на доску — мост трещит ROTTEN_DELAY секунды
 ##     и осыпается доска за доской от того места, где наступили (ROTTEN_STEP
 ##     между досками). Дерева не даёт (труха), штрафа нет — он и так гнилой.
+##   Грибной мост (mushroom, этап 12б) — шляпки, которые выросли из грибницы от воды
+##     (scripts/logic/WaterLogic.gd, scripts/world/Caves.gd). Площадка, как мост;
+##     ломается взрывом и падающим блоком, дерева не даёт, штрафа нет — дорастёт.
 ## Все заглушки рисуются кодом.
 class_name Supports
 extends Node2D
@@ -47,6 +50,7 @@ const TILE_LADDER := Vector2i(1, 0)
 const TILE_LADDER_TOP := Vector2i(2, 0)
 const TILE_FRAGILE := Vector2i(3, 0)
 const TILE_ROTTEN := Vector2i(4, 0)
+const TILE_MUSHROOM := Vector2i(5, 0)
 
 var level: LevelLoader
 ## Счётчик изменений (для StabilitySystem).
@@ -87,7 +91,8 @@ func is_ladder(cell: Vector2i) -> bool:
 ## На эту клетку можно встать сверху (мост, хрупкая доска, верх лестницы).
 func is_platform(cell: Vector2i) -> bool:
 	var k: String = kind_at.get(cell, "")
-	return k == "bridge" or k == "fragile" or k == "rotten" or (k == "ladder" and not is_ladder(cell + Vector2i.UP))
+	return k == "bridge" or k == "fragile" or k == "rotten" or k == "mushroom" \
+		or (k == "ladder" and not is_ladder(cell + Vector2i.UP))
 
 ## Свободная клетка: нет ни блока, ни опоры.
 func is_free(cell: Vector2i) -> bool:
@@ -165,6 +170,16 @@ func add_bridge(cell: Vector2i) -> void:
 	layer.set_cell(cell, 0, TILE_BRIDGE)
 	_changed()
 	built.emit("bridge", [cell])
+
+## Этап 12б: шляпка грибного моста (её выращивает Caves.gd, когда грибница намокла).
+func add_mushroom(cell: Vector2i) -> bool:
+	if not is_free(cell):
+		return false
+	kind_at[cell] = "mushroom"
+	layer.set_cell(cell, 0, TILE_MUSHROOM)
+	_changed()
+	built.emit("mushroom", [cell])
+	return true
 
 ## Клетки лестницы в столбце col, низ — ряд bottom_row (там, где ноги героя).
 ## Лестница растёт вверх до уступа со стороны facing (верх лестницы встаёт
@@ -333,13 +348,14 @@ func _tick_rotten(delta: float) -> void:
 
 func _build_layer() -> void:
 	var T := Palette.TILE
-	var img := Image.create(T * 5, T, false, Image.FORMAT_RGBA8)
+	var img := Image.create(T * 6, T, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	_paint_plank(img, 0, Palette.WOOD, Palette.WOOD_DARK)
 	_paint_ladder(img, T, false)
 	_paint_ladder(img, T * 2, true)
 	_paint_plank(img, T * 3, Palette.WOOD.lightened(0.25), Palette.WOOD)
 	_paint_rotten(img, T * 4)
+	_paint_mushroom(img, T * 5)
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(T, T)
 	ts.add_physics_layer()
@@ -351,7 +367,7 @@ func _build_layer() -> void:
 	var h := T / 2.0
 	# «Полка»: тонкая площадка сверху клетки, пропускает снизу.
 	var shelf := PackedVector2Array([Vector2(-h, -h), Vector2(h, -h), Vector2(h, -h + 6), Vector2(-h, -h + 6)])
-	for i in 5:
+	for i in 6:
 		var coords := Vector2i(i, 0)
 		src.create_tile(coords)
 		if coords == TILE_LADDER:
@@ -404,6 +420,24 @@ static func _paint_rotten(img: Image, x0: int) -> void:
 	# Подкос остался только один, и тот надломлен.
 	for i in 4:
 		img.set_pixel(x0 + 3 + i, 7 + i, dark)
+
+## Этап 12б: шляпка гриба — бирюзовая, в светлых пятнышках, снизу пластинки.
+static func _paint_mushroom(img: Image, x0: int) -> void:
+	var T := Palette.TILE
+	for x in T:
+		# Шляпка чуть выпуклая: по краям тоньше.
+		var edge := 1 if x < 3 or x > T - 4 else 0
+		for y in range(edge, 8 - edge):
+			var c := Palette.MUSHROOM_CAP
+			if y <= edge:
+				c = Palette.MUSHROOM_CAP.lightened(0.25)
+			elif y >= 6 - edge:
+				c = Palette.MUSHROOM_GILLS
+			img.set_pixel(x0 + x, y, c)
+		if x % 4 == 1 and x > 2 and x < T - 3:
+			img.set_pixel(x0 + x, 8 - edge, Palette.MUSHROOM_GILLS.darkened(0.2))
+	for p in [Vector2i(5, 2), Vector2i(6, 2), Vector2i(15, 3), Vector2i(24, 2), Vector2i(25, 2), Vector2i(19, 1)]:
+		img.set_pixel(x0 + p.x, p.y, Palette.MUSHROOM_SPOT)
 
 static func _paint_ladder(img: Image, x0: int, top: bool) -> void:
 	var T := Palette.TILE

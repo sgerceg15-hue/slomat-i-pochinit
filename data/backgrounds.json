@@ -1,10 +1,60 @@
 {
-	"_comment": "Этап 10. Параллакс-фоны (scripts/world/Background.gd). У комнаты фон задаётся свойством карты background (по умолчанию upper_adits). Слой: scroll — насколько он движется за камерой (0 — стоит, 1 — как стены), image — картинка принятого арта (если файла нет, слой рисуется кодом-заглушкой), style — какая заглушка. Картинку повторяем по горизонтали.",
+	"_comment": "Этап 10. Параллакс-фоны (scripts/world/Background.gd). У комнаты фон задаётся свойством карты background (по умолчанию upper_adits). Слой: scroll — насколько он движется за камерой (0 — стоит, 1 — как стены), image — картинка принятого арта (если файла нет, слой рисуется кодом-заглушкой), style — какая заглушка. Картинку повторяем по горизонтали. Этап 12б: фон зоны 2 mushroom_caves (заглушки cave_far — тёмный свод со светящимися грибами, cave_mid — огромные грибы-силуэты). Этап 12в: фон зоны 3 offices (заглушки office_far — стена в панелях с окнами кабинетов, office_mid — лампы дневного света и шкафы с папками).",
 	"upper_adits": {
 		"layers": [
-			{"scroll": 0.15, "style": "far", "image": "res://art/generated/bg_upper_adits/layer_far.png"},
-			{"scroll": 0.4, "style": "mid", "image": "res://art/generated/bg_upper_adits/layer_mid.png"},
-			{"scroll": 0.7, "style": "near", "image": "res://art/generated/bg_upper_adits/layer_near.png"}
+			{
+				"scroll": 0.15,
+				"style": "far",
+				"image": "res://art/generated/bg_upper_adits/layer_far.png"
+			},
+			{
+				"scroll": 0.4,
+				"style": "mid",
+				"image": "res://art/generated/bg_upper_adits/layer_mid.png"
+			},
+			{
+				"scroll": 0.7,
+				"style": "near",
+				"image": "res://art/generated/bg_upper_adits/layer_near.png"
+			}
+		]
+	},
+	"mushroom_caves": {
+		"layers": [
+			{
+				"scroll": 0.15,
+				"style": "cave_far",
+				"image": "res://art/generated/bg_mushroom_caves/layer_far.png"
+			},
+			{
+				"scroll": 0.4,
+				"style": "cave_mid",
+				"image": "res://art/generated/bg_mushroom_caves/layer_mid.png"
+			},
+			{
+				"scroll": 0.7,
+				"style": "near",
+				"image": "res://art/generated/bg_mushroom_caves/layer_near.png"
+			}
+		]
+	},
+	"offices": {
+		"layers": [
+			{
+				"scroll": 0.15,
+				"style": "office_far",
+				"image": "res://art/generated/bg_offices/layer_far.png"
+			},
+			{
+				"scroll": 0.4,
+				"style": "office_mid",
+				"image": "res://art/generated/bg_offices/layer_mid.png"
+			},
+			{
+				"scroll": 0.7,
+				"style": "near",
+				"image": "res://art/generated/bg_offices/layer_near.png"
+			}
 		]
 	}
 }

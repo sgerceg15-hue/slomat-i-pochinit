@@ -106,3 +106,43 @@ const BG_MID := Color("2a222c")
 const BG_MID_WOOD := Color("3a2c26")
 const BG_NEAR := Color("15111a")
 const BG_LAMP := Color("8a6a3a")
+
+# --- Этап 12в: зона 3 «Подземные офисы» (scripts/world/Offices.gd) ---
+const PARTITION := Color("a8a294")           # I: офисная перегородка (гипсокартон)
+const PARTITION_DARK := Color("7d786c")
+const TABLE := Color("5b3a26")               # -: стол переговоров (полированное дерево)
+const TABLE_DARK := Color("3b2418")
+const DOOR := Color("8a6a4a")                # дверь кабинета
+const CHAIR := Color("2f3542")               # кресло на колёсиках
+const CHAIR_SEAT := Color("4b5568")
+const PORCELAIN := Color("eef2f5")           # унитаз-трон
+const GOLD := Color("f2c14e")
+const TRAP := Color("8d939c")                # капкан Гвоздева
+const TRAP_DARK := Color("5a5f68")
+const BG_OFFICE := Color("1d1c24")           # фон офисов
+const BG_OFFICE_WALL := Color("26252f")
+const BG_OFFICE_LIGHT := Color("4a4a3a")
+
+# --- Этап 12б: зона 2 «Грибные пещеры» (scripts/world/Caves.gd) ---
+const WATER_POCKET := Color("3c5f78")        # o: водяной карман (мокрая порода)
+const WATER_POCKET_DARK := Color("27405a")
+const WATER := Color("5fb4e8")               # струя и лужа
+const WATER_LIGHT := Color("bfe6ff")
+const MUSHROOM_CAP := Color("3fb7a6")        # грибной мост: шляпка
+const MUSHROOM_GILLS := Color("e8dcc0")      # пластинки под шляпкой
+const MUSHROOM_SPOT := Color("eafff8")
+const MUSHROOM_STEM := Color("d9cfb4")
+const SPORE := Color("c9a3e8")               # гроздь спор
+const SPORE_HOT := Color("ff8a3c")           # раздулась от тепла
+const FUSE := Color("8a6a3a")                # бикфордов шнур
+const FUSE_BURNT := Color("2a2226")
+const SPARK := Color("ffe08a")
+const PLUNGER := Color("b8452e")             # взрывная машинка
+const BG_CAVE := Color("17141f")             # фон пещер
+const BG_CAVE_ROCK := Color("1f1a2a")
+const BG_GLOW := Color("3fb7a6")             # светящиеся грибы на фоне
+# Этап 13: босс Крот-Прораб.
+const BOSS_FUR := Color("7a5a44")
+const BOSS_NOSE := Color("e48aa0")
+const BOSS_HELMET := Color("e8a33a")
+const BOSS_CLIPBOARD := Color("8a6a3a")

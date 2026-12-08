@@ -21,7 +21,7 @@ signal coin_taken(hero: Node, at: Vector2)
 ## Этап 11: "foreman" — бланк крота-прораба, "audit" — сломанные счёты аудитора
 ## (сумму обычно задаёт сам враг, свойство fine в Tiled).
 ## Этап 12: "form" — неудачная «Форма 27-Б» (бланк сгорел или самолётиком прорабу в лицо).
-const FINE_COST := {"collapse": 1, "property": 2, "fired": 3, "foreman": 2, "audit": 3, "form": 1}
+const FINE_COST := {"collapse": 1, "property": 2, "fired": 3, "foreman": 2, "audit": 3, "form": 1, "remodel": 1}
 ## Монета на полу подбирается, если герой ближе этого.
 const PICK_RADIUS := 24.0
 
