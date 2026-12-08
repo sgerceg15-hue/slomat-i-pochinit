@@ -59,6 +59,10 @@ const EVENTS := {
 	"wall_gone": "этап 10: стену, на которую показывал знак «выход», сломали",
 	"lever_hit": "этап 10: герой ударил киркой по рычагу «не вскрывать» (actor)",
 	"secret": "этап 10: герой нашёл секрет (actor)",
+	"foreman_fine": "этап 11: крот-прораб сунул бланк герою в лицо (actor — оштрафованный, pages — листов)",
+	"abacus_broken": "этап 11: у аудитора сломались счёты (actor — ближайший герой)",
+	"auditor_bonk": "этап 11: аудитор упал герою на голову (actor)",
+	"enemy_blasted": "этап 11: взрыв попал по врагу (actor — кто взорвал, enemy: foreman, auditor; cancelled — штраф отменён)",
 }
 ## Кто реагирует (поле "a"), кроме видов предметов из Props.REACTIONS.
 const HERO_SUBJECTS := ["actor", "other", "companion", "bahlan", "gvozdev", "hero", "spot"]

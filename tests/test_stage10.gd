@@ -276,7 +276,9 @@ func _test_order() -> void:
 			for k in st.get_node_property_count(i):
 				if st.get_node_property_name(i, k) == "level_path":
 					scene_level = st.get_node_property_value(i, k)
-	check(scene_level == R1 and MainScript.ROOMS[0] == R1, "игра открывается комнатой 1 «Вводный инструктаж» (и она первая в F4)")
+	# Этап 11: первой открывается витрина врагов «Бухгалтерия», а сразу за ней — комната 1.
+	check(scene_level == MainScript.SHOWCASE and MainScript.ROOMS[0] == MainScript.SHOWCASE and MainScript.ROOMS[1] == R1,
+		"игра открывается витриной этапа 11, за ней комната 1 «Вводный инструктаж» (и так же в F4)")
 	check(MainScript.ZONE1 == [R1, R2, "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj"], "зона 1: комната 1, потом «Завал», мост, бочки")
 	await _open(R1)
 	main._on_room_finished()
