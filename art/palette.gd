@@ -78,3 +78,26 @@ const STAMP_HANDLE := Color("6b4a2f")
 const PAPER := Color("f4efe6")               # бумажный самолётик
 const FOLDER := Color("e0b04a")              # папка «личное дело» (приём на работу)
 const FOLDER_DARK := Color("a87a24")
+
+# Этап 10: секреты, знаки-пиктограммы и фон.
+const CRACKED := Color("857a6e")             # q: трещиноватая стена (секрет)
+const CRACKED_DARK := Color("5e554c")
+const SECRET_DOOR := Color("343039")         # O: дверь тайника (чуть светлее коренной породы)
+const CRACK_LINE := Color("1d181f")          # подсказка: трещины
+const SECRET_GLINT := Color("e86a9a")        # блик-подсказка и значок «секрет найден»
+const NO_BLAST := Color("e0463c")            # знак «не взрывать»: красный круг
+const EXIT_SIGN := Color("4caf50")           # знак «выход»: зелёный
+const SMOKE_SIGN := Color("6cc3ff")          # знак «перекур»
+const GNOME := Color("6f9a5a")               # гномы-статисты
+const GNOME_HAT := Color("d23c32")
+const MUG := Color("f4efe6")
+const LEVER := Color("9aa3ad")
+const SAFETY := Color("3f8fd0")              # плакат «охрана труда»
+const PILLOW := Color("cfd8e3")              # подушка спящего крота
+# Параллакс-фон верхних штолен (тёмные и приглушённые, чтобы герои не сливались).
+const BG_FAR := Color("1c1720")
+const BG_FAR_ROCK := Color("231d28")
+const BG_MID := Color("2a222c")
+const BG_MID_WOOD := Color("3a2c26")
+const BG_NEAR := Color("15111a")
+const BG_LAMP := Color("8a6a3a")

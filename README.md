@@ -37,13 +37,14 @@ godot --headless --path . res://tests/test_stage6c.tscn
 godot --headless --path . res://tests/test_stage8.tscn
 godot --headless --path . res://tests/test_stage8b.tscn
 godot --headless --path . res://tests/test_stage9.tscn
+godot --headless --path . res://tests/test_stage10.tscn
 ```
-В конце каждого должно быть «ЭТАП N: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» (тесты этапов 4, 6, 6б, 6в, 8, 8б и 9 идут по паре минут: они сами копают, взрывают, обрушивают потолки и ждут, пока герои заскучают).
+В конце каждого должно быть «ЭТАП N: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» (тесты этапов 4, 6, 6б, 6в, 8, 8б, 9 и 10 идут по паре минут: они сами копают, взрывают, обрушивают потолки и ждут, пока герои заскучают).
 
 ## Что где лежит
 - `scenes/main.tscn` — тестовая сцена, `scenes/bahlan.tscn` и `scenes/gvozdev.tscn` — герои.
 - `scripts/game/Party.gd` — команда: переключение героя, кооператив, «резинка»; `CompanionBrain.gd` — напарник-«хвост»; `SharedCamera.gd` — общая камера.
-- `levels/*.txt` — уровни в виде текста (легенда в docs/GDD.md, раздел 8), рядом `.json` с метаданными.
+- `levels/*.tmj` — комнаты в формате **Tiled** (этап 10): открывайте и правьте в Tiled, инструкция — [docs/TILED.md](docs/TILED.md). Наборы тайлов — `levels/tilesets/`, инструменты — `tools/tiled/` (наборы тайлов и перевод старых текстовых уровней).
 - `scripts/world/LevelLoader.gd` — загрузчик уровней, `scripts/actors/Player.gd` — управление героем.
 - Этап 4: `scripts/world/Blocks.gd` — прочность и вес блоков; `BlockFx.gd` — трещины, искры, звуки ударов; `DebrisSystem.gd` и `Debris.gd` — обломки (не больше 150); `Dynamite.gd` — шашка; `ExplosionSystem.gd` — взрывы; `scripts/actors/Demolisher.gd` — кирка и динамит Бахлана.
 - Этап 6: `scripts/world/StabilitySystem.gd` — устойчивость и обрушение; `Supports.gd` — крепи, мосты, лестницы, хрупкая доска; `ResourceDrops.gd` — ресурсы из обломков; `scripts/game/Stock.gd` — общий запас; `scripts/actors/Miner.gd` — кирка, динамит и кнопка «строить» обоих героев, `Builder.gd` — стройка Гвоздева. Комната «Подпорки» — `levels/test_r02.txt` (её открывает игра; F4 — другие комнаты).
@@ -53,3 +54,4 @@ godot --headless --path . res://tests/test_stage9.tscn
 - Этап 8: `scripts/world/Explosives.gd` — бочки «B», ящики с динамитом «D» и газ «G» в комнате (толкание, кирка, испуг, обвал); `ExplosiveBody.gd` — сама бочка или ящик; `GasPocket.gd` — клетка газа; `scripts/world/ExplosionSystem.gd` считает цепочки (звенья через 0,15 с, пик); `scripts/fx/ChainReaction.gd` — номера звеньев, тряска, замедление на пике, вспышка, пыль, конфетти и фанфары от 5 звеньев. Комната-витрина «Склад "Не взрывать"» — `levels/test_r05.txt` (открывается первой).
 - Этап 8б (контрольная точка): прототип из трёх комнат — `levels/z1_r02.txt` «Завал», `z1_r03.txt` «Гнилой мост», `z1_r04.txt` «Бочковая развязка» (игра начинается с «Завала»). `scripts/game/RoomFlow.gd` — флажки-чекпоинты «C», выход «E» и отчёт между комнатами; `scripts/world/Hatches.gd` — люк-ловушка «_»; гнилой мост «~» — в `Supports.gd`. "earn_first" в .json комнаты — что добывать самим (ящик не выдаёт, пока есть в комнате).
 - Этап 9: `scripts/game/Morale.gd` — «моральное состояние», «увольнение» и «приём на работу» у флажка; `data/firing.json` — реестр анимаций увольнения (сюда подключается принятый арт); `scripts/fx/FiringFx.gd` — сами анимации (заглушки кодом); шкалы с лицами — в `scripts/ui/Hud.gd`. Комната-витрина «Пункт охраны труда» — `levels/test_r06.txt` (открывается первой, выход ведёт в прототип). F5 — «уволить» активного героя.
+- Этап 10: комнаты — карты Tiled (`levels/*.tmj`, [docs/TILED.md](docs/TILED.md)); загрузчик — `scripts/world/LevelLoader.gd`. Новая комната 1 «Вводный инструктаж» — `levels/z1_r01.tmj` (игра начинается с неё, дальше «Завал» и остальные комнаты зоны 1). Знаки-пиктограммы, реагирующие на события («не взрывать», «выход», «перекур» с гномами, рычаг «не вскрывать», плакат «охрана труда», спящий крот) — в `scripts/world/Props.gd`, реакции — в `data/gags.json`; секреты (трещиноватая стена, дверь тайника, «S») — `scripts/world/Secrets.gd`; параллакс-фон — `scripts/world/Background.gd` и `data/backgrounds.json` (туда подключается принятый арт фона).

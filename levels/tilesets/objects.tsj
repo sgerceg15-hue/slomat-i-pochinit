@@ -1,0 +1,433 @@
+{
+ "type": "tileset",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "name": "Объекты",
+ "image": "objects.png",
+ "imagewidth": 832,
+ "imageheight": 32,
+ "tilewidth": 32,
+ "tileheight": 32,
+ "tilecount": 26,
+ "columns": 26,
+ "margin": 0,
+ "spacing": 0,
+ "tiles": [
+  {
+   "id": 0,
+   "type": "hero_bahlan",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "@"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Старт Бахлана (игрок 1)"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "type": "hero_gvozdev",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "&"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Старт Гвоздева (игрок 2)"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "checkpoint",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "C"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Флажок-чекпоинт"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "exit",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "E"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Выход из комнаты"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "supply_crate",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "R"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Аварийный ящик снабжения"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "coin",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "$"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Отчётная монета"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "lamp",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "L"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Лампа на проводе"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "sign_falling",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "T"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Табличка «осторожно, падает»"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "sign_no_blast",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "n"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Знак «не взрывать» (вешать над бочкой)"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "sign_exit",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "e"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Знак «выход» со стрелкой (свойство dir: left/right)"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "sign_smoke",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "k"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Знак «перекур» с гномами"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "lever",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "v"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Рычаг «не вскрывать» (открывает дверь тайника)"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "poster_safety",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "u"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Плакат «охрана труда» (каска прыгает на крепь)"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "type": "poster",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "p"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Плакат «человечек на вершине»"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "type": "helmet",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "h"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Запасная каска"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "type": "cactus",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "c"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Кактус в горшке"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "type": "bat",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "b"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Летучая мышь"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "type": "mole_hole",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "m"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Норка крота"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "type": "sleeping_mole",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "z"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Спящий крот (гэг тайника)"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "type": "secret",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "S"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Секрет: место, где он считается найденным (можно прямоугольником)"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "type": "barrel",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "B"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Взрывная бочка"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "type": "dynamite_crate",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "D"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Ящик с динамитом"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "type": "gas",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "G"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Газовый карман"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "type": "mole_foreman",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "K"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Крот-прораб (этап 11)"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "type": "auditor",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "A"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Летучий аудитор (этап 11)"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "type": "supply_box",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "P"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Ящик снабжения"
+    }
+   ]
+  }
+ ]
+}

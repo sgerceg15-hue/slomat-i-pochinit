@@ -9,6 +9,19 @@
 ##   c — кактус в горшке (колется, от взрыва летит и приземляется стоя);
 ##   b — летучая мышь (спит под потолком, просыпается от шума);
 ##   m — норка крота в полу (крот выглядывает в тишине, прячется от шума).
+## Этап 10, знаки-пиктограммы (GDD, раздел 7B), тоже без слов:
+##   n — «не взрывать» над бочкой: бочка зашипела — знак дёргается и падает
+##       на голову ближайшему герою;
+##   e — «выход» со стрелкой на столбике: стрелка показывает на стену (или куда
+##       велит свойство dir в Tiled). Стену сломали — стрелка разворачивается
+##       и знак обиженно уходит на ножках за кадр;
+##   k — «перекур» с кружкой: рядом сидят два гнома-статиста с кружками, от
+##       грохота разбегаются и потом возвращаются, в тишине чокаются;
+##   v — рычаг «не вскрывать»: ударь по нему киркой — рычаг застревает, герой
+##       дёргает, рычаг отрывается, и открывается дверь тайника «O» (Secrets);
+##   u — плакат «охрана труда» с крепью в каске: поставили крепь рядом — каска
+##       спрыгивает с плаката на крепь (на плакате вырастает новая);
+##   z — спящий крот на подушке (гэг тайника): тронешь — ворчит и переворачивается.
 ## Какие реакции когда играть, решает GagSystem по data/gags.json: этот файл
 ## только умеет их показывать (react) и сообщает о касаниях героев (touched).
 class_name Props
@@ -17,11 +30,14 @@ extends Node2D
 ## Герой коснулся предмета (подошёл вплотную) или встал под табличкой («under»),
 ## или предмет ударил героя по голове («bonk»).
 signal touched(event: String, item: Dictionary, hero: Player)
+## Этап 10: рычаг «не вскрывать» оторвался — пора открыть тайник (Secrets.open_door).
+signal lever_pulled(item: Dictionary)
 
 ## Символ уровня → вид предмета.
-const SYMBOLS := {"L": "lamp", "T": "sign", "p": "poster", "h": "helmet", "c": "cactus", "b": "bat", "m": "mole"}
-const HANGING := ["lamp", "sign", "bat"]
-const STANDING := ["helmet", "cactus"]
+const SYMBOLS := {"L": "lamp", "T": "sign", "p": "poster", "h": "helmet", "c": "cactus", "b": "bat", "m": "mole",
+	"n": "noblast", "e": "exitsign", "k": "smoke", "v": "lever", "u": "safety", "z": "sleeper"}
+const HANGING := ["lamp", "sign", "bat", "noblast"]
+const STANDING := ["helmet", "cactus", "sleeper"]
 ## Что умеет каждый вид (проверяется и в GagSystem.validate).
 const REACTIONS := {
 	"lamp": ["swing", "flicker", "pop", "spider"],
@@ -31,11 +47,25 @@ const REACTIONS := {
 	"cactus": ["wobble", "fly", "bloom"],
 	"bat": ["wake"],
 	"mole": ["peek", "hide", "faint"],
+	"noblast": ["twitch", "fall"],
+	"exitsign": ["sulk", "wiggle"],
+	"smoke": ["scatter", "clink"],
+	"lever": ["pull", "jiggle"],
+	"safety": ["gift"],
+	"sleeper": ["grumble", "snore"],
 }
+## Знак «выход» ищет стену, на которую показывает, не дальше стольких клеток.
+const EXIT_WALL_REACH := 6
+## Гномы «перекура» возвращаются через столько секунд.
+const GNOMES_BACK := 6.0
 const TOUCH_DIST := Vector2(16, 40)
 
 var level: LevelLoader
 var heroes: Array = []
+## Этап 10: крепи (для касок с плаката «охрана труда»); ставит Main.
+var supports: Supports
+## Каски на крепях: [{cell (низ крепи), pos}].
+var hats: Array = []
 ## Предметы: {kind, cell, pos, state, t, ang, angv, v, anchor, near (кого касается)}.
 var items: Array[Dictionary] = []
 var _rev := -1
@@ -47,13 +77,17 @@ func setup(lvl: LevelLoader, hero_list: Array) -> void:
 	level = lvl
 	heroes = hero_list
 	z_index = 1
-	_sfx = SfxBank.new().setup(["pop", "ding", "squeak", "slide", "thud", "creak"], -9.0)
+	_sfx = SfxBank.new().setup(["pop", "ding", "squeak", "slide", "thud", "creak", "boing"], -9.0)
 	add_child(_sfx)
 	items.clear()
 	for sym in SYMBOLS:
 		for cell in level.markers.get(sym, []):
 			add_item(SYMBOLS[sym], cell)
 	_rev = level.revision
+	# Этап 10: рычаг «не вскрывать» дёргают киркой.
+	for h in heroes:
+		if h is Miner:
+			h.pickaxe_hit.connect(func(_c, _hit): _on_swing(h))
 
 ## Поставить предмет в клетку (так же делает загрузчик уровня).
 func add_item(kind: String, cell: Vector2i) -> Dictionary:
@@ -74,10 +108,28 @@ func add_item(kind: String, cell: Vector2i) -> Dictionary:
 		_:
 			it.anchor = null
 			it.pos = level.cell_center(cell)
+	match kind:
+		"noblast":
+			it.anchor = _find_solid(cell, -1)
+			it.pos = Vector2((cell.x + 0.5) * T, cell.y * T + 12.0)
+		"exitsign", "smoke", "lever":
+			it.anchor = _find_solid(cell, 1)
+			it.pos = Vector2((cell.x + 0.5) * T, (cell.y + 1) * T)
+		"sleeper":
+			it.anchor = cell + Vector2i(0, 1)
+			it.pos = Vector2((cell.x + 0.5) * T, (cell.y + 1) * T)
 	if kind == "lamp":
 		it.state = "on"
-	elif kind == "sign":
+	elif kind == "sign" or kind == "noblast":
 		it.state = "hang"
+	elif kind == "exitsign":
+		_setup_exit_sign(it)
+	elif kind == "smoke":
+		it.state = "sit"
+	elif kind == "safety":
+		it.state = "full"
+	elif kind == "sleeper":
+		it.state = "sleep"
 	elif kind == "bat":
 		it.state = "sleep"
 	items.append(it)
@@ -116,13 +168,55 @@ func can_react(it: Dictionary, action: String) -> bool:
 			if action == "peek" or action == "faint":
 				return it.state == "hidden"
 			return it.state == "up"
+		"noblast":
+			return it.state == "hang"
+		"exitsign":
+			return it.state == "point"
+		"smoke":
+			return it.state == "sit"
+		"lever":
+			return it.state == "idle"
+		"safety":
+			return it.state == "full"
+		"sleeper":
+			return it.state == "sleep"
 	return true
 
-## Показать реакцию предмета. dir — откуда пришёл толчок (-1 слева, 1 справа).
-func react(it: Dictionary, action: String, dir: float = 0.0) -> bool:
+## Показать реакцию предмета. dir — откуда пришёл толчок (-1 слева, 1 справа),
+## at — где случилось событие (для каски с плаката — где поставили крепь).
+func react(it: Dictionary, action: String, dir: float = 0.0, at: Vector2 = Vector2.INF) -> bool:
 	if not can_react(it, action):
 		return false
 	match action:
+		"twitch":
+			it.angv += (dir if dir != 0.0 else 1.0) * 9.0
+			it.hop = 0.25
+			_sfx.play("creak", 1.4)
+		"sulk":
+			it.state = "sulk"
+			it.t = 0.0
+			_sfx.play("squeak", 0.8)
+		"wiggle", "jiggle":
+			it.angv += (1.0 if randf() < 0.5 else -1.0) * 5.0
+		"scatter":
+			it.state = "scatter"
+			it.t = 0.0
+			_sfx.play("squeak", 1.5)
+		"clink":
+			it.clink = 0.0
+			_sfx.play("ding", 1.6)
+		"pull":
+			it.state = "stuck"
+			it.t = 0.0
+			_sfx.play("creak", 0.8)
+		"gift":
+			return _gift_helmet(it, at)
+		"grumble":
+			it.state = "grumble"
+			it.t = 0.0
+			_sfx.play("squeak", 0.6)
+		"snore":
+			it.snore = 0.0
 		"swing", "wobble":
 			it.angv += (dir if dir != 0.0 else (1.0 if randf() < 0.5 else -1.0)) * 4.5
 		"tilt":
@@ -141,6 +235,8 @@ func react(it: Dictionary, action: String, dir: float = 0.0) -> bool:
 		"fall":
 			it.state = "falling"
 			it.v = Vector2(0, 120)
+			if it.kind == "noblast" and not is_instance_valid(it.get("target")):
+				it.target = _nearest_hero(it.pos, 260.0)
 			_sfx.play("slide")
 		"crumble":
 			it.state = "crumbled"
@@ -184,17 +280,22 @@ func _physics_process(delta: float) -> void:
 	for it in items:
 		_tick(it, delta)
 	_check_touch()
+	_check_hats()
 	_tick_shards(delta)
 	queue_redraw()
 
 # Опору (потолок над лампой, пол под кактусом) выбили — предмет падает.
 func _check_anchors() -> void:
 	for it in items:
+		# Знак «выход»: стену, на которую он показывал, сломали — он обижается.
+		if it.kind == "exitsign" and it.state == "point" and it.get("wall") != null and not level.is_solid(it.wall):
+			it.wall = null
+			touched.emit("wall_gone", it, _nearest_hero(it.pos, 1.0e9))
 		if it.state == "gone" or it.anchor == null or level.is_solid(it.anchor):
 			continue
 		match it.kind:
-			"lamp", "sign", "helmet", "cactus":
-				if it.state != "falling":
+			"lamp", "sign", "helmet", "cactus", "noblast":
+				if it.state != "falling" and it.state != "down":
 					it.state = "falling"
 					it.v = Vector2.ZERO
 			"bat":
@@ -207,6 +308,14 @@ func _check_anchors() -> void:
 
 func _tick(it: Dictionary, delta: float) -> void:
 	it.t += delta
+	if it.has("hop"):
+		it.hop = maxf(float(it.hop) - delta, 0.0)
+	if it.has("clink"):
+		it.clink += delta
+	if it.has("snore"):
+		it.snore += delta
+	if it.has("fly"):
+		_tick_fly(it, delta)
 	# Качание: затухающая пружинка.
 	if it.kind != "poster":
 		it.angv += -it.ang * 40.0 * delta
@@ -260,6 +369,38 @@ func _tick(it: Dictionary, delta: float) -> void:
 		"up":
 			if it.t > (1.6 if not it.get("faint", false) else 1.4):
 				it.state = "hidden"
+		"sulk":
+			# Стрелка разворачивается (0,6 с), знак вздыхает и уходит в другую сторону.
+			if it.t > 0.9:
+				it.dir = -it.dir
+				it.state = "leaving"
+				it.t = 0.0
+		"leaving":
+			it.pos.x += it.dir * 70.0 * delta
+			if it.t > 5.0 or it.pos.x < -40.0 or it.pos.x > level.pixel_rect().end.x + 40.0:
+				it.state = "gone"
+		"scatter":
+			if it.t > GNOMES_BACK:
+				it.state = "back"
+				it.t = 0.0
+		"back":
+			if it.t > 1.5:
+				it.state = "sit"
+		"stuck":
+			# Рычаг застрял: дёргается всё сильнее и отрывается.
+			it.ang = sin(it.t * 30.0) * 0.25 * minf(it.t, 1.0)
+			if it.t > 1.2:
+				it.state = "off"
+				it.ang = 0.0
+				_spawn_shards(it.pos + Vector2(0, -20), Palette.LEVER)
+				_sfx.play("pop", 0.7)
+				lever_pulled.emit(it)
+		"grumble":
+			if it.t > 1.6:
+				it.state = "sleep"
+		"empty":
+			if it.t > 4.0:
+				it.state = "full"
 
 func _fall(it: Dictionary, delta: float) -> void:
 	it.v.y = minf(it.v.y + 900.0 * delta, 600.0)
@@ -268,9 +409,10 @@ func _fall(it: Dictionary, delta: float) -> void:
 	# Табличка бьёт по голове того, кто под ней (один раз), и отскакивает вбок.
 	# Как в мультфильме, она «догоняет» того, кто под неё встал.
 	var target = it.get("target")
-	if it.kind == "sign" and not it.get("bonked", false) and is_instance_valid(target):
+	var falls_on_heads: bool = it.kind == "sign" or it.kind == "noblast"
+	if falls_on_heads and not it.get("bonked", false) and is_instance_valid(target):
 		it.pos.x = move_toward(it.pos.x, target.global_position.x, 420.0 * delta)
-	if it.kind == "sign" and not it.get("bonked", false):
+	if falls_on_heads and not it.get("bonked", false):
 		for h in heroes:
 			if is_instance_valid(h) and absf(h.global_position.x - it.pos.x) < 16.0 \
 					and it.pos.y > h.global_position.y - 64.0 and it.pos.y < h.global_position.y - 20.0:
@@ -287,7 +429,7 @@ func _fall(it: Dictionary, delta: float) -> void:
 				it.state = "gone"
 				_spawn_shards(it.pos, Palette.LAMP_GLOW)
 				_sfx.play("pop")
-			"sign":
+			"sign", "noblast":
 				it.state = "down"
 				it.ang = 0.35
 				_sfx.play("thud")
@@ -315,7 +457,7 @@ func _check_touch() -> void:
 				hit = hit and absf(h.global_position.x - it.pos.x) < 14.0 and dy > 40.0 and dy < 5.0 * Palette.TILE
 			elif it.kind in STANDING:
 				var d: Vector2 = (h.global_position - it.pos).abs()
-				hit = (it.state == "idle" or it.state == "bloom") and d.x < TOUCH_DIST.x and d.y < 12.0
+				hit = (it.state == "idle" or it.state == "bloom" or it.state == "sleep") and d.x < TOUCH_DIST.x and d.y < 12.0
 			if hit and not it.near.has(key):
 				it.near[key] = true
 				if ev == "under":
@@ -352,6 +494,13 @@ func _draw() -> void:
 			"cactus": _draw_cactus(it)
 			"bat": _draw_bat(it)
 			"mole": _draw_mole(it)
+			"noblast": _draw_noblast(it)
+			"exitsign": _draw_exitsign(it)
+			"smoke": _draw_smoke(it)
+			"lever": _draw_lever(it)
+			"safety": _draw_safety(it)
+			"sleeper": _draw_sleeper(it)
+	_draw_hats()
 	for s in _shards:
 		var c: Color = s.c
 		c.a = 1.0 - s.t / 0.8
@@ -523,3 +672,294 @@ func _draw_mole(it: Dictionary) -> void:
 	draw_set_transform(Vector2.ZERO)
 	# Пол поверх, чтобы крот «выглядывал» из норки.
 	draw_rect(Rect2(p + Vector2(-9, 2), Vector2(18, 6)), Palette.DIRT_DARK)
+
+# --- Этап 10: знаки-пиктограммы -------------------------------------------------
+
+func _nearest_hero(at: Vector2, max_dist: float) -> Player:
+	var best: Player = null
+	var bd := max_dist
+	for h in heroes:
+		if is_instance_valid(h) and not h.fired:
+			var d: float = h.global_position.distance_to(at)
+			if d < bd:
+				bd = d
+				best = h
+	return best
+
+## Знак «выход»: куда смотрит стрелка (свойство dir из Tiled, иначе — к выходу «E»)
+## и на какую стену она показывает (первый блок в ту сторону на уровне героя).
+func _setup_exit_sign(it: Dictionary) -> void:
+	it.state = "point"
+	var cell: Vector2i = it.cell
+	var dir := 0
+	var p: Dictionary = level.object_props.get(cell, {})
+	match String(p.get("dir", "")).to_lower():
+		"left", "влево", "<":
+			dir = -1
+		"right", "вправо", ">":
+			dir = 1
+	if dir == 0:
+		var exits: Array = level.markers.get("E", [])
+		dir = 1 if exits.is_empty() or exits[0].x >= cell.x else -1
+	it.dir = dir
+	it.wall = null
+	for i in range(1, EXIT_WALL_REACH + 1):
+		for dy in [0, -1]:
+			var c := cell + Vector2i(dir * i, dy)
+			if level.is_solid(c) and Blocks.is_breakable(level.block_type(c)):
+				it.wall = c
+				return
+		if level.is_solid(cell + Vector2i(dir * i, 0)):
+			return   # неразрушимая стена: обижаться не на что
+
+## Взмах кирки рядом с рычагом «не вскрывать» — это и есть «вскрыть».
+func _on_swing(h: Player) -> void:
+	for it in items:
+		if it.kind != "lever" or it.state != "idle":
+			continue
+		var d: Vector2 = it.pos - h.global_position
+		if absf(d.y) < 24.0 and absf(d.x) < 36.0 and (signf(d.x) == float(h.facing) or absf(d.x) < 8.0):
+			touched.emit("lever_hit", it, h)
+			return
+
+## Каска с плаката «охрана труда» летит на только что поставленную крепь.
+func _gift_helmet(it: Dictionary, at: Vector2) -> bool:
+	if supports == null or at == Vector2.INF:
+		return false
+	var p := supports.prop_at(level.world_to_cell(at))
+	if p.is_empty():
+		for c in [Vector2i(0, 1), Vector2i(0, -1), Vector2i(0, 2), Vector2i(0, -2)]:
+			p = supports.prop_at(level.world_to_cell(at) + c)
+			if not p.is_empty():
+				break
+	if p.is_empty():
+		return false
+	var bottom: Vector2i = p.cells[0]
+	for h in hats:
+		if h.cell == bottom:
+			return false   # у этой крепи каска уже есть
+	var to := Vector2((bottom.x + 0.5) * Palette.TILE, (bottom.y + 1) * Palette.TILE - minf(46.0, p.cells.size() * Palette.TILE - 10.0))
+	it.state = "empty"
+	it.t = 0.0
+	it.fly = {"from": it.pos + Vector2(0, -6), "to": to, "t": 0.0, "cell": bottom}
+	_sfx.play("boing", 1.2)
+	return true
+
+func _tick_fly(it: Dictionary, delta: float) -> void:
+	var f: Dictionary = it.fly
+	f.t += delta / 0.7
+	if f.t >= 1.0:
+		hats.append({"cell": f.cell, "pos": f.to, "t": 0.0})
+		it.erase("fly")
+		_sfx.play("ding", 1.4)
+
+func _check_hats() -> void:
+	if hats.is_empty() or supports == null:
+		return
+	var keep: Array = []
+	for h in hats:
+		h.t += get_physics_process_delta_time()
+		if supports.kind(h.cell) == "prop":
+			keep.append(h)
+		else:
+			_spawn_shards(h.pos, Palette.BUILDER_HELMET)
+	hats = keep
+
+func _draw_mini_helmet(at: Vector2, s: float = 1.0) -> void:
+	var pts := PackedVector2Array()
+	for i in 9:
+		var a := PI + PI * i / 8.0
+		pts.append(at + Vector2(cos(a) * 6.0, sin(a) * 5.0) * s)
+	draw_colored_polygon(pts, Palette.BUILDER_HELMET)
+	pts.append(pts[0])
+	draw_polyline(pts, Palette.OUTLINE, 1.0)
+	draw_rect(Rect2(at + Vector2(-8, -1) * s, Vector2(16, 2) * s), Palette.BUILDER_HELMET.darkened(0.3))
+
+func _draw_hats() -> void:
+	for h in hats:
+		# Крепь «потягивается»: каска чуть подпрыгивает первые полсекунды.
+		var bounce := -absf(sin(minf(h.t, 0.6) * TAU * 1.6)) * 4.0 * (1.0 - minf(h.t / 0.6, 1.0))
+		_draw_mini_helmet(h.pos + Vector2(0, bounce))
+	for it in items:
+		if it.has("fly"):
+			var f: Dictionary = it.fly
+			var k := clampf(f.t, 0.0, 1.0)
+			var p: Vector2 = f.from.lerp(f.to, k) + Vector2(0, -sin(k * PI) * 50.0)
+			draw_set_transform(p, k * TAU)
+			_draw_mini_helmet(Vector2.ZERO)
+			draw_set_transform(Vector2.ZERO)
+
+func _board(r: Rect2, fill: Color) -> void:
+	draw_rect(r.grow(1), Palette.OUTLINE)
+	draw_rect(r, fill)
+
+func _no_circle(c: Vector2, r: float) -> void:
+	draw_arc(c, r, 0, TAU, 20, Palette.NO_BLAST, 2.0)
+	draw_line(c + Vector2(-r, -r) * 0.7, c + Vector2(r, r) * 0.7, Palette.NO_BLAST, 2.0)
+
+func _draw_noblast(it: Dictionary) -> void:
+	var p: Vector2 = it.pos + Vector2(0, -6.0 * sin(float(it.get("hop", 0.0)) * 4.0 * PI))
+	if it.state == "hang":
+		var top := _top_of(it)
+		p = top + (p - top).rotated(it.ang)
+		draw_line(top + Vector2(-6, 0), p + Vector2(-6, -9), Palette.LAMP_WIRE, 1.0)
+		draw_line(top + Vector2(6, 0), p + Vector2(6, -9), Palette.LAMP_WIRE, 1.0)
+	elif it.state == "down":
+		p += Vector2(0, -7)
+	draw_set_transform(p, it.ang)
+	# Белая табличка: бочка с искрой, перечёркнутая красным кругом.
+	_board(Rect2(-12, -10, 24, 20), Palette.WHITE)
+	draw_rect(Rect2(-4, -5, 8, 10), Palette.BARREL)
+	draw_line(Vector2(-4, -1), Vector2(4, -1), Palette.BARREL_RING, 1.0)
+	draw_line(Vector2(-4, 2), Vector2(4, 2), Palette.BARREL_RING, 1.0)
+	draw_circle(Vector2(3, -7), 1.5, Palette.LAMP_GLOW)
+	_no_circle(Vector2.ZERO, 8.5)
+	draw_set_transform(Vector2.ZERO)
+
+func _draw_post(base: Vector2, h: float) -> void:
+	draw_rect(Rect2(base + Vector2(-2, -h), Vector2(4, h)).grow(1), Palette.OUTLINE)
+	draw_rect(Rect2(base + Vector2(-2, -h), Vector2(4, h)), Palette.WOOD_DARK)
+
+func _draw_exitsign(it: Dictionary) -> void:
+	var base: Vector2 = it.pos
+	var dir: float = it.dir
+	var walking: bool = it.state == "leaving"
+	if walking:
+		# Ножки: знак уходит, подпрыгивая.
+		var step := sin(it.t * 14.0)
+		base.y -= absf(step) * 3.0
+		draw_line(base + Vector2(-1, -8), base + Vector2(-4 + step * 3.0, 0), Palette.OUTLINE, 2.0)
+		draw_line(base + Vector2(1, -8), base + Vector2(4 - step * 3.0, 0), Palette.OUTLINE, 2.0)
+		base.y -= 8.0
+	_draw_post(base, 22.0)
+	var c := base + Vector2(0, -30)
+	var flip := dir
+	if it.state == "sulk":
+		flip = dir * cos(minf(it.t / 0.6, 1.0) * PI)   # стрелка поворачивается
+	draw_set_transform(c, it.ang)
+	_board(Rect2(-13, -8, 26, 16), Palette.EXIT_SIGN)
+	# Бегущий человечек и стрелка.
+	var sx := flip
+	draw_circle(Vector2(-6 * sx, -3), 1.8, Palette.WHITE)
+	draw_line(Vector2(-6 * sx, -1), Vector2(-7 * sx, 3), Palette.WHITE, 1.5)
+	draw_line(Vector2(-7 * sx, 3), Vector2(-4 * sx, 6), Palette.WHITE, 1.0)
+	draw_line(Vector2(-7 * sx, 3), Vector2(-10 * sx, 6), Palette.WHITE, 1.0)
+	draw_line(Vector2(0, 0), Vector2(9 * sx, 0), Palette.WHITE, 2.0)
+	draw_colored_polygon(PackedVector2Array([Vector2(11 * sx, 0), Vector2(6 * sx, -4), Vector2(6 * sx, 4)]), Palette.WHITE)
+	if it.state == "leaving" or it.state == "sulk":
+		# Обиженная мордочка: брови домиком.
+		draw_line(Vector2(-3, -7), Vector2(-1, -6), Palette.OUTLINE, 1.0)
+		draw_line(Vector2(3, -7), Vector2(1, -6), Palette.OUTLINE, 1.0)
+	draw_set_transform(Vector2.ZERO)
+
+func _draw_gnome(at: Vector2, face: float, mug_up: bool) -> void:
+	draw_rect(Rect2(at + Vector2(-4, -10), Vector2(8, 10)).grow(1), Palette.OUTLINE)
+	draw_rect(Rect2(at + Vector2(-4, -10), Vector2(8, 10)), Palette.GNOME)
+	draw_circle(at + Vector2(0, -13), 3.5, Palette.SKIN)
+	draw_colored_polygon(PackedVector2Array([at + Vector2(-4, -15), at + Vector2(4, -15), at + Vector2(face * 2.0, -24)]), Palette.GNOME_HAT)
+	draw_rect(Rect2(at + Vector2(-3, -12), Vector2(6, 3)), Palette.WHITE)   # борода
+	var m := at + Vector2(face * 6.0, -9.0 if mug_up else -5.0)
+	draw_rect(Rect2(m + Vector2(-2, -2), Vector2(4, 4)), Palette.MUG)
+
+func _draw_smoke(it: Dictionary) -> void:
+	var base: Vector2 = it.pos
+	_draw_post(base, 30.0)
+	var c := base + Vector2(0, -38)
+	_board(Rect2(c + Vector2(-11, -9), Vector2(22, 18)), Palette.SMOKE_SIGN)
+	# Кружка с паром.
+	draw_rect(Rect2(c + Vector2(-5, -3), Vector2(8, 8)), Palette.MUG)
+	draw_arc(c + Vector2(4, 1), 3.0, -PI / 2, PI / 2, 6, Palette.MUG, 1.5)
+	for i in 2:
+		var w := sin(_time * 3.0 + i) * 1.5
+		draw_line(c + Vector2(-3 + i * 4 + w, -5), c + Vector2(-3 + i * 4 - w, -8), Palette.WHITE, 1.0)
+	# Гномы: сидят по бокам; разбегаются и возвращаются.
+	var spread := 0.0
+	match it.state:
+		"scatter":
+			spread = minf(it.t * 140.0, 260.0)
+		"back":
+			spread = 260.0 * (1.0 - it.t / 1.5)
+	var clink := float(it.get("clink", 9.0))
+	var mug_up := clink < 0.6
+	for s in [-1.0, 1.0]:
+		var gx: float = s * (14.0 + spread)
+		if spread >= 250.0:
+			continue
+		var face: float = -s if spread == 0.0 else s * (1.0 if it.state == "scatter" else -1.0)
+		var bob := absf(sin(_time * 18.0)) * 3.0 if spread > 0.0 else 0.0
+		_draw_gnome(base + Vector2(gx, -bob), face, mug_up)
+	if mug_up:
+		var k := clink / 0.6
+		draw_circle(base + Vector2(0, -16 - k * 6.0), 2.0 * (1.0 - k), Palette.LAMP_GLOW)
+
+func _draw_lever(it: Dictionary) -> void:
+	var base: Vector2 = it.pos
+	# Табличка «не вскрывать» на столбике: рука, перечёркнутая кругом.
+	var sp := base + Vector2(-12, 0)
+	_draw_post(sp, 26.0)
+	var c := sp + Vector2(0, -32)
+	_board(Rect2(c + Vector2(-10, -9), Vector2(20, 18)), Palette.WHITE)
+	draw_rect(Rect2(c + Vector2(-3, -3), Vector2(6, 7)), Palette.SKIN)
+	for i in 3:
+		draw_rect(Rect2(c + Vector2(-3 + i * 2, -6), Vector2(1.5, 4)), Palette.SKIN)
+	_no_circle(c, 8.0)
+	# Сам рычаг: основание на полу и ручка (оторвалась — торчит обломок).
+	var pivot := base + Vector2(4, -4)
+	draw_rect(Rect2(base + Vector2(-2, -6), Vector2(12, 6)).grow(1), Palette.OUTLINE)
+	draw_rect(Rect2(base + Vector2(-2, -6), Vector2(12, 6)), Palette.MECHANISM)
+	var length := 18.0 if it.state != "off" else 5.0
+	var a: float = -0.5 + it.ang
+	var tip := pivot + Vector2(sin(a), -cos(a)) * length
+	draw_line(pivot, tip, Palette.OUTLINE, 4.0)
+	draw_line(pivot, tip, Palette.LEVER, 2.0)
+	if it.state != "off":
+		draw_circle(tip, 3.5, Palette.OUTLINE)
+		draw_circle(tip, 2.5, Palette.STAY_MARK)
+
+func _draw_safety(it: Dictionary) -> void:
+	var p: Vector2 = it.pos
+	var r := Rect2(p + Vector2(-13, -15), Vector2(26, 30))
+	draw_rect(r.grow(1), Palette.OUTLINE)
+	draw_rect(r, Palette.POSTER)
+	draw_rect(Rect2(r.position, Vector2(r.size.x, 4)), Palette.SAFETY)
+	# Пиктограмма: потолок, под ним крепь в каске, человечек рядом доволен.
+	draw_rect(Rect2(p + Vector2(-11, -9), Vector2(22, 3)), Palette.STONE)
+	draw_rect(Rect2(p + Vector2(-3, -6), Vector2(4, 18)), Palette.WOOD)
+	draw_rect(Rect2(p + Vector2(-6, -6), Vector2(10, 2)), Palette.WOOD_DARK)
+	if it.state == "full" and not it.has("fly"):
+		_draw_mini_helmet(p + Vector2(-1, 1), 0.7)
+	else:
+		draw_arc(p + Vector2(-1, 1), 4.0, PI, TAU, 6, Palette.OUTLINE, 1.0)
+	draw_circle(p + Vector2(7, 3), 1.8, Palette.OUTLINE)
+	draw_line(p + Vector2(7, 5), p + Vector2(7, 10), Palette.OUTLINE, 1.0)
+	draw_line(p + Vector2(4, 6), p + Vector2(10, 6), Palette.OUTLINE, 1.0)
+
+func _draw_sleeper(it: Dictionary) -> void:
+	var p: Vector2 = it.pos
+	draw_rect(Rect2(p + Vector2(-14, -5), Vector2(10, 5)).grow(1), Palette.OUTLINE)
+	draw_rect(Rect2(p + Vector2(-14, -5), Vector2(10, 5)), Palette.PILLOW)
+	var turn := 1.0
+	if it.state == "grumble":
+		turn = -1.0 if it.t > 0.8 else 1.0
+	# Тело — овал, голова на подушке.
+	draw_circle(p + Vector2(2, -6), 7.0, Palette.OUTLINE)
+	draw_circle(p + Vector2(2, -6), 6.0, Palette.MOLE)
+	draw_circle(p + Vector2(-8, -8), 4.5, Palette.OUTLINE)
+	draw_circle(p + Vector2(-8, -8), 3.8, Palette.MOLE)
+	draw_circle(p + Vector2(-11.5, -8), 1.3, Palette.RUBBER_BAND)
+	if it.state == "grumble" and it.t < 0.8:
+		draw_circle(p + Vector2(-8, -9), 1.4, Palette.WHITE)   # приоткрыл глаз
+		draw_line(p + Vector2(-10, -12), p + Vector2(-6, -11), Palette.OUTLINE, 1.0)
+	else:
+		draw_line(p + Vector2(-9.5, -9), p + Vector2(-7, -9), Palette.OUTLINE, 1.0)
+	draw_rect(Rect2(p + Vector2(-5 * turn - 3, -14), Vector2(8, 3)), Palette.BUILDER_HELMET)   # каска набок
+	# «z» поднимаются (храп — большой пузырь).
+	var z := fmod(_time * 0.5, 1.0)
+	var col := Palette.WHITE
+	col.a = 1.0 - z
+	if it.state == "sleep":
+		draw_string(ThemeDB.fallback_font, p + Vector2(-4 + z * 8, -16 - z * 14), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, col)
+	var sn := float(it.get("snore", 9.0))
+	if sn < 2.0:
+		var rr := 2.0 + sin(minf(sn / 2.0, 1.0) * PI) * 5.0
+		draw_arc(p + Vector2(-14, -10), rr, 0, TAU, 12, Color(Palette.TEAR, 0.8), 1.0)

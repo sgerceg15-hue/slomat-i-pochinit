@@ -12,7 +12,7 @@
 extends Node
 
 const T := Palette.TILE
-const ROOM := "res://levels/test_r04.txt"
+const ROOM := "res://levels/test_r04.tmj"
 const EXTRA := "user://gags_extra.json"
 const FLOOR_Y := 9 * T   # пол «Курилки» — ряд 9
 
@@ -49,7 +49,7 @@ func _ready() -> void:
 	await _test_density("«Курилка»")
 	await _close()
 	_reset_statics()
-	await _open("res://levels/test_r02.txt")
+	await _open("res://levels/test_r02.tmj")
 	await _test_density("«Подпорки» (без предметов)")
 	await _close()
 	await _test_new_gag_from_data()

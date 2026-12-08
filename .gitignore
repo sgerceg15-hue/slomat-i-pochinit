@@ -31,3 +31,4 @@ art/generated/bahlan/*.py
 art/generated/bahlan/palette_32
 .forge/cli-runs/
 .forge/ledger.lock
+__pycache__/

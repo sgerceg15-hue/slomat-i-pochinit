@@ -18,17 +18,24 @@
 ## мораль, на нуле герой «увольняется» (анимация из data/firing.json) и через 3 с
 ## «принимается на работу» у последнего флажка. Две шкалы морали с лицами в HUD.
 ## Комната-витрина «Пункт охраны труда» (levels/test_r06) открывается первой.
+## Этап 10: комнаты — карты Tiled (levels/*.tmj, docs/TILED.md). Зона 1 начинается
+## с новой комнаты 1 «Вводный инструктаж» (levels/z1_r01), за ней «Завал» и дальше.
+## Знаки-пиктограммы, реагирующие на события (Props), секреты (Secrets) и
+## параллакс-фон верхних штолен (Background).
 ## F3 / Start — начать комнату заново, F4 — следующая комната (все, включая тестовые),
 ## F5 — «уволить» активного героя (посмотреть анимации увольнения).
 extends Node2D
 
-## Этап 8б: прототип — комнаты по порядку, игра начинается с первой.
-const PROTOTYPE := ["res://levels/z1_r02.txt", "res://levels/z1_r03.txt", "res://levels/z1_r04.txt"]
-## Все комнаты по кнопке F4: сначала прототип, потом тестовые комнаты-витрины.
-## Этап 9: первой открывается витрина «Пункт охраны труда», из неё выход ведёт в прототип.
-const ROOMS := ["res://levels/test_r06.txt", "res://levels/z1_r02.txt", "res://levels/z1_r03.txt", "res://levels/z1_r04.txt",
-	"res://levels/test_r05.txt", "res://levels/test_r04.txt", "res://levels/test_r03.txt",
-	"res://levels/test_r02.txt", "res://levels/test_r01.txt", "res://levels/test_r00.txt"]
+## Этап 8б: прототип из трёх комнат (комнаты 2–4 зоны 1).
+const PROTOTYPE := ["res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj"]
+## Этап 10: зона 1 по порядку — комната 1 «Вводный инструктаж» и прототип.
+## Игра начинается с первой, после последней — солнце и снова первая.
+const ZONE1 := ["res://levels/z1_r01.tmj", "res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj"]
+## Все комнаты по кнопке F4: сначала зона 1, потом тестовые комнаты-витрины
+## (выход из витрины ведёт в следующую по списку).
+const ROOMS := ["res://levels/z1_r01.tmj", "res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj",
+	"res://levels/test_r06.tmj", "res://levels/test_r05.tmj", "res://levels/test_r04.tmj", "res://levels/test_r03.tmj",
+	"res://levels/test_r02.tmj", "res://levels/test_r01.tmj", "res://levels/test_r00.tmj"]
 ## Комната, выбранная кнопкой F4 (переживает перезапуск сцены).
 static var room_override := ""
 ## Этап 6б. Запас, с которым команда пришла в следующую комнату (F4 / выход);
@@ -68,6 +75,8 @@ static var run_stars: Array = []
 @onready var hatches: Hatches = $Hatches
 @onready var flow: RoomFlow = $Flow
 @onready var morale: Morale = $Morale
+@onready var background: Background = $Background
+@onready var secrets: Secrets = $Secrets
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Palette.BACKGROUND)
@@ -141,6 +150,13 @@ func _ready() -> void:
 	flow.exit_entered.connect(func(): morale.enabled = false)
 	$Hud.setup_morale(morale)
 	gags.watch_morale(morale)
+	# Этап 10: фон, секреты, знаки.
+	background.setup(level.pixel_rect().size, String(level.meta.get("background", "upper_adits")), explosions)
+	props.supports = supports
+	secrets.setup(level, heroes, debris, props)
+	secrets.found.connect(func(_i, h): gags.fire("secret", h.global_position, h))
+	flow.secrets = secrets
+	$Hud.setup_secrets(secrets)
 
 ## Минимум материалов для основного маршрута комнаты ("required_budget" в .json).
 func required_budget() -> Dictionary:
@@ -207,23 +223,23 @@ func next_room() -> void:
 
 ## Этап 8б: вошли в выход — звёзды комнаты в копилку забега.
 func _on_exit_entered() -> void:
-	var proto := PROTOTYPE.has(level.level_path)
-	if proto:
+	var zone := ZONE1.has(level.level_path)
+	if zone:
 		run_stars.append(flow.stars)
-	flow.set_run(run_stars, proto and level.level_path == PROTOTYPE[-1])
+	flow.set_run(run_stars, zone and level.level_path == ZONE1[-1])
 
-## Отчёт показан: следующая комната прототипа (запас с собой). После последней —
-## прототип начинается сначала. Из тестовой комнаты выход ведёт, как F4.
+## Отчёт показан: следующая комната зоны 1 (запас с собой). После последней —
+## зона начинается сначала. Из тестовой комнаты выход ведёт, как F4.
 func _on_room_finished() -> void:
 	var path := level.level_path
-	var i := PROTOTYPE.find(path)
-	if i == PROTOTYPE.size() - 1:
-		room_override = PROTOTYPE[0]
+	var i := ZONE1.find(path)
+	if i == ZONE1.size() - 1:
+		room_override = ZONE1[0]
 		carry_stock = {}
 		run_stars = []
 		entry_path = ""
 	elif i >= 0:
-		room_override = PROTOTYPE[i + 1]
+		room_override = ZONE1[i + 1]
 		carry_stock = stock.snapshot()
 	else:
 		room_override = ROOMS[(ROOMS.find(path) + 1) % ROOMS.size()]

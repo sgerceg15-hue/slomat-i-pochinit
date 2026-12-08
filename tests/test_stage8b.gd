@@ -16,9 +16,9 @@
 extends Node
 
 const T := Palette.TILE
-const R_ZAVAL := "res://levels/z1_r02.txt"
-const R_BRIDGE := "res://levels/z1_r03.txt"
-const R_BARRELS := "res://levels/z1_r04.txt"
+const R_ZAVAL := "res://levels/z1_r02.tmj"
+const R_BRIDGE := "res://levels/z1_r03.tmj"
+const R_BARRELS := "res://levels/z1_r04.tmj"
 
 var MainScript := load("res://scripts/Main.gd")
 var failures := 0
@@ -199,8 +199,8 @@ func _test_rooms() -> void:
 			for k in st.get_node_property_count(i):
 				if st.get_node_property_name(i, k) == "level_path":
 					scene_level = st.get_node_property_value(i, k)
-	# Этап 9: первой открывается витрина «Пункт охраны труда», прототип — сразу за ней.
-	check(scene_level == MainScript.ROOMS[0] and MainScript.ROOMS[1] == R_ZAVAL, "прототип идёт сразу за комнатой-витриной")
+	# Этап 10: первой открывается комната 1 «Вводный инструктаж», прототип — сразу за ней.
+	check(scene_level == MainScript.ROOMS[0] and MainScript.ROOMS[1] == R_ZAVAL, "прототип идёт сразу за комнатой 1")
 	var names := {R_ZAVAL: "Завал", R_BRIDGE: "Гнилой мост", R_BARRELS: "Бочковая развязка"}
 	for path in MainScript.PROTOTYPE:
 		await _open(path)
@@ -532,8 +532,9 @@ func _test_barrels_right() -> void:
 	await frames(30)
 	check(flow.state != "play" and flow.final_card and MainScript.run_stars.size() == 3, "вышли — финальная карточка (солнце и звёзды)")
 	await secs(3.4)
-	check(MainScript.room_override == R_ZAVAL and MainScript.carry_stock.is_empty() and MainScript.run_stars.is_empty(),
-		"после финала прототип начинается сначала")
+	# Этап 10: зона 1 начинается с комнаты 1 «Вводный инструктаж».
+	check(MainScript.room_override == MainScript.ZONE1[0] and MainScript.carry_stock.is_empty() and MainScript.run_stars.is_empty(),
+		"после финала зона 1 начинается сначала")
 	await _close()
 
 # --- 5. Исчерпание ресурсов ---------------------------------------------------------------

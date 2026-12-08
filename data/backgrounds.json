@@ -1,0 +1,10 @@
+{
+	"_comment": "Этап 10. Параллакс-фоны (scripts/world/Background.gd). У комнаты фон задаётся свойством карты background (по умолчанию upper_adits). Слой: scroll — насколько он движется за камерой (0 — стоит, 1 — как стены), image — картинка принятого арта (если файла нет, слой рисуется кодом-заглушкой), style — какая заглушка. Картинку повторяем по горизонтали.",
+	"upper_adits": {
+		"layers": [
+			{"scroll": 0.15, "style": "far", "image": "res://art/generated/bg_upper_adits/layer_far.png"},
+			{"scroll": 0.4, "style": "mid", "image": "res://art/generated/bg_upper_adits/layer_mid.png"},
+			{"scroll": 0.7, "style": "near", "image": "res://art/generated/bg_upper_adits/layer_near.png"}
+		]
+	}
+}

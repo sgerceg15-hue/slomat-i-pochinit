@@ -1111,6 +1111,216 @@
 					"emote": "stars"
 				}
 			]
+		},
+		{
+			"id": "noblast_barrel_hiss",
+			"a": "noblast",
+			"b": "lit",
+			"near": 170,
+			"if": {
+				"kind": "barrel"
+			},
+			"do": [
+				{
+					"react": "twitch"
+				},
+				{
+					"react": "fall",
+					"t": 0.6
+				}
+			]
+		},
+		{
+			"id": "noblast_fuse_twitch",
+			"a": "noblast",
+			"b": "fuse",
+			"near": 150,
+			"cooldown": 2,
+			"do": [
+				{
+					"react": "twitch"
+				}
+			]
+		},
+		{
+			"id": "noblast_boom_fall",
+			"a": "noblast",
+			"b": "explosion",
+			"near": 200,
+			"do": [
+				{
+					"react": "fall"
+				}
+			]
+		},
+		{
+			"id": "exit_sign_sulks",
+			"a": "exitsign",
+			"b": "wall_gone",
+			"do": [
+				{
+					"react": "sulk"
+				},
+				{
+					"who": "actor",
+					"emote": "?",
+					"t": 0.5
+				}
+			]
+		},
+		{
+			"id": "quiet_exit_sign_wiggle",
+			"a": "exitsign",
+			"b": "quiet",
+			"near": 460,
+			"pool": "quiet",
+			"do": [
+				{
+					"react": "wiggle"
+				}
+			]
+		},
+		{
+			"id": "crash_smoke_scatter",
+			"a": "smoke",
+			"b": "crash",
+			"near": 240,
+			"do": [
+				{
+					"react": "scatter"
+				}
+			]
+		},
+		{
+			"id": "boom_smoke_scatter",
+			"a": "smoke",
+			"b": "explosion",
+			"near": 360,
+			"do": [
+				{
+					"react": "scatter"
+				}
+			]
+		},
+		{
+			"id": "quiet_smoke_clink",
+			"a": "smoke",
+			"b": "quiet",
+			"near": 500,
+			"pool": "quiet",
+			"do": [
+				{
+					"react": "clink"
+				}
+			]
+		},
+		{
+			"id": "lever_stuck_pull",
+			"a": "lever",
+			"b": "lever_hit",
+			"always": true,
+			"do": [
+				{
+					"react": "pull"
+				},
+				{
+					"who": "actor",
+					"pose": "tug"
+				},
+				{
+					"who": "actor",
+					"pose": "tug",
+					"t": 0.55
+				},
+				{
+					"who": "actor",
+					"emote": "!",
+					"t": 1.2
+				}
+			]
+		},
+		{
+			"id": "quiet_lever_jiggle",
+			"a": "lever",
+			"b": "quiet",
+			"near": 420,
+			"pool": "quiet",
+			"do": [
+				{
+					"react": "jiggle"
+				}
+			]
+		},
+		{
+			"id": "safety_poster_gives_helmet",
+			"a": "safety",
+			"b": "built",
+			"near": 420,
+			"if": {
+				"kind": "prop"
+			},
+			"do": [
+				{
+					"react": "gift"
+				}
+			]
+		},
+		{
+			"id": "sleeper_grumbles",
+			"a": "sleeper",
+			"b": "touch",
+			"cooldown": 2,
+			"do": [
+				{
+					"react": "grumble"
+				},
+				{
+					"who": "actor",
+					"emote": "zzz",
+					"t": 0.3
+				}
+			]
+		},
+		{
+			"id": "quiet_sleeper_snore",
+			"a": "sleeper",
+			"b": "quiet",
+			"near": 520,
+			"pool": "quiet",
+			"do": [
+				{
+					"react": "snore"
+				}
+			]
+		},
+		{
+			"id": "secret_found_proud",
+			"a": "actor",
+			"b": "secret",
+			"always": true,
+			"do": [
+				{
+					"pose": "proud"
+				},
+				{
+					"emote": "stars"
+				},
+				{
+					"sound": "fanfare"
+				}
+			]
+		},
+		{
+			"id": "secret_found_applause",
+			"a": "other",
+			"b": "secret",
+			"always": true,
+			"do": [
+				{
+					"pose": "applaud",
+					"t": 0.3
+				}
+			]
 		}
 	]
 }
