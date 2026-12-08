@@ -25,8 +25,9 @@ godot --headless --path . res://tests/test_stage2.tscn
 godot --headless --path . res://tests/test_stage4.tscn
 godot --headless --path . res://tests/test_stage6.tscn
 godot --headless --path . res://tests/test_stage6b.tscn
+godot --headless --path . res://tests/test_stage6c.tscn
 ```
-В конце каждого должно быть «ЭТАП N: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» (тесты этапов 4, 6 и 6б идут по паре минут: они сами копают, взрывают и обрушивают потолки).
+В конце каждого должно быть «ЭТАП N: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» (тесты этапов 4, 6, 6б и 6в идут по паре минут: они сами копают, взрывают, обрушивают потолки и ждут, пока герои заскучают).
 
 ## Что где лежит
 - `scenes/main.tscn` — тестовая сцена, `scenes/bahlan.tscn` и `scenes/gvozdev.tscn` — герои.
@@ -37,3 +38,4 @@ godot --headless --path . res://tests/test_stage6b.tscn
 - Этап 6: `scripts/world/StabilitySystem.gd` — устойчивость и обрушение; `Supports.gd` — крепи, мосты, лестницы, хрупкая доска; `ResourceDrops.gd` — ресурсы из обломков; `scripts/game/Stock.gd` — общий запас; `scripts/actors/Miner.gd` — кирка, динамит и кнопка «строить» обоих героев, `Builder.gd` — стройка Гвоздева. Комната «Подпорки» — `levels/test_r02.txt` (её открывает игра; F4 — другие комнаты).
 - `art/palette.gd` — цвета заглушек, `data/hero_sprites.json` — какие кадры у какой анимации героя.
 - Этап 6б: `scripts/world/SupplyCrates.gd` — аварийные ящики «R»; `scripts/game/Budget.gd` — отчётные монеты «$» и штрафы (только рейтинг); `scripts/game/Rescue.gd` — верёвка из ямы и спасение застрявшего напарника. Минимум материалов комнаты — "required_budget" в её .json; правила сохранения — docs/decisions.md.
+- Этап 6в: `data/gags.json` — все гэги таблицей «кто × событие → реакция» (новая запись — новый гэг, код не трогать); `scripts/game/GagSystem.gd` — читает таблицу и следит, чтобы гэги не накладывались и не было пауз; `scripts/art/HeroActs.gd` — позы-реакции, эмоции и idle-сценки героев; `scripts/world/Props.gd` — предметы-реакции (лампа, табличка, плакат, каска, кактус, летучая мышь, крот); `scripts/fx/GagFx.gd` — конфетти, «чих», пружинная перчатка, мышь в каске. Комната-витрина «Курилка» — `levels/test_r04.txt` (открывается первой); свои придуманные гэги — docs/humor_notes.md.

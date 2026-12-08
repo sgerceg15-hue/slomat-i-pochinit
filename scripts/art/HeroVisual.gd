@@ -25,6 +25,13 @@ var _sprite: AnimatedSprite2D
 var _anim_canvas := {}   # имя анимации → {feet, scale}
 var _squash := 1.0       # сплющивание заглушки при приземлении
 var _action_t := 0.0     # сколько идёт текущая анимация (для взмаха кирки у заглушки)
+## Этап 6в: каска сползла на глаза (0 — на месте, 1 — на глазах). Только у заглушки.
+var helmet_shift := 0.0
+
+func set_helmet_shift(v: float) -> void:
+	if v != helmet_shift:
+		helmet_shift = v
+		queue_redraw()
 
 func _ready() -> void:
 	using_art = _build_sprite()
@@ -128,12 +135,13 @@ func _draw() -> void:
 	draw_rect(body, placeholder_body)
 	var o := placeholder_helmet_overhang
 	var hh := placeholder_helmet_height
-	var helmet := Rect2(-w / 2.0 - o, -h - 2, w + o * 2.0, hh)
+	var slip := helmet_shift * 9.0
+	var helmet := Rect2(-w / 2.0 - o, -h - 2 + slip, w + o * 2.0, hh)
+	draw_rect(Rect2(facing * (w / 4.0) - 2, -h + hh + 2, 4, 4), Palette.OUTLINE)
 	draw_rect(helmet.grow(1), Palette.OUTLINE)
 	draw_rect(helmet, placeholder_helmet)
 	# Козырёк каски смотрит вперёд.
-	draw_rect(Rect2(facing * (w / 2.0 + o) - (4 if facing < 0 else 0), -h + hh - 4, 4, 2), placeholder_helmet.darkened(0.3))
-	draw_rect(Rect2(facing * (w / 4.0) - 2, -h + hh + 2, 4, 4), Palette.OUTLINE)
+	draw_rect(Rect2(facing * (w / 2.0 + o) - (4 if facing < 0 else 0), -h + hh - 4 + slip, 4, 2), placeholder_helmet.darkened(0.3))
 	_draw_prop(w, h)
 
 # Предмет в руке заглушки, чтобы героев было легко различить по силуэту.

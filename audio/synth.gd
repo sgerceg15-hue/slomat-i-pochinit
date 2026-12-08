@@ -5,6 +5,10 @@ extends RefCounted
 
 const RATE := 22050
 
+## Все звуки по именам (для проверки data/gags.json).
+const NAMES := ["boing", "poof", "click", "thud", "knock", "clink", "crumble", "whoosh", "fizz", "boom",
+	"creak", "pickup", "ding", "pop", "squeak", "clap", "whistle", "sneeze", "slide"]
+
 ## Звук по имени (для SfxBank).
 static func by_name(n: String) -> AudioStreamWAV:
 	match n:
@@ -20,6 +24,13 @@ static func by_name(n: String) -> AudioStreamWAV:
 		"boom": return boom()
 		"creak": return creak()
 		"pickup": return pickup()
+		"ding": return ding()
+		"pop": return pop()
+		"squeak": return squeak()
+		"clap": return clap()
+		"whistle": return whistle()
+		"sneeze": return sneeze()
+		"slide": return slide_whistle()
 	push_warning("Нет звука «%s»" % n)
 	return click()
 
@@ -104,6 +115,56 @@ static func pickup() -> AudioStreamWAV:
 		return sin(TAU * (700.0 + 500.0 * k) * t) * (1.0 - k) * 0.3)
 
 # Считает клип длиной seconds; fn(время, доля 0..1) → отсчёт -1..1.
+# --- Этап 6в: звуки гэгов ----------------------------------------------------
+
+## Каска: высокое звонкое «дзынь» с долгим хвостом.
+static func ding() -> AudioStreamWAV:
+	return _make(0.45, func(t: float, k: float) -> float:
+		return (sin(TAU * 1320.0 * t) * 0.3 + sin(TAU * 1980.0 * t) * 0.15) * pow(1.0 - k, 2.5))
+
+## Лампа лопнула: короткий «чпок».
+static func pop() -> AudioStreamWAV:
+	return _make(0.09, func(t: float, k: float) -> float:
+		return sin(TAU * (520.0 - 380.0 * k) * t) * pow(1.0 - k, 2.0) * 0.5)
+
+## Писк летучей мыши или крота.
+static func squeak() -> AudioStreamWAV:
+	return _make(0.16, func(t: float, k: float) -> float:
+		var f := 2100.0 + 700.0 * sin(PI * k)
+		return sin(TAU * f * t) * sin(PI * k) * 0.22)
+
+## Хлопок в ладоши.
+static func clap() -> AudioStreamWAV:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 19
+	return _make(0.07, func(_t: float, k: float) -> float:
+		return rng.randf_range(-1.0, 1.0) * pow(1.0 - k, 4.0) * 0.55)
+
+## Насвистывание: три ноты вверх-вниз.
+static func whistle() -> AudioStreamWAV:
+	return _make(0.6, func(t: float, k: float) -> float:
+		var notes := [1050.0, 1320.0, 1180.0]
+		var f: float = notes[mini(int(k * 3.0), 2)]
+		var env := sin(PI * fmod(k * 3.0, 1.0))
+		return sin(TAU * f * t + sin(TAU * 6.0 * t) * 0.8) * env * 0.18)
+
+## Чих земли: вдох вверх и шумный «пчхи».
+static func sneeze() -> AudioStreamWAV:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 29
+	return _make(0.42, func(t: float, k: float) -> float:
+		if k < 0.45:
+			return sin(TAU * (300.0 + 500.0 * k) * t) * k * 0.25
+		var q := (k - 0.45) / 0.55
+		return rng.randf_range(-1.0, 1.0) * pow(1.0 - q, 2.0) * 0.45)
+
+## «Скользящий свисток» вниз: что-то падает.
+static func slide_whistle() -> AudioStreamWAV:
+	var ph := [0.0]
+	return _make(0.5, func(_t: float, k: float) -> float:
+		ph[0] += TAU * (1500.0 - 1100.0 * k) / RATE
+		return sin(ph[0]) * (1.0 - k * 0.6) * 0.2)
+
 static func _make(seconds: float, fn: Callable) -> AudioStreamWAV:
 	var n := int(seconds * RATE)
 	var data := PackedByteArray()

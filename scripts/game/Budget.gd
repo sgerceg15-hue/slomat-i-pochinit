@@ -11,6 +11,8 @@ extends Node2D
 
 signal coins_changed(total: int)
 signal fined(reason: String, amount: int, total: int)
+## Этап 6в: монету подобрал герой (для гэгов).
+signal coin_taken(hero: Node, at: Vector2)
 
 ## Сколько стоит в штрафах каждое нарушение.
 const FINE_COST := {"collapse": 1, "property": 2}
@@ -76,6 +78,7 @@ func _physics_process(delta: float) -> void:
 			if is_instance_valid(h) and (h.global_position + Vector2(0, -20)).distance_to(c.pos) <= PICK_RADIUS:
 				c.taken = true
 				add_coins(1)
+				coin_taken.emit(h, c.pos)
 				if _sfx:
 					_sfx.play("pickup", 1.4)
 				break

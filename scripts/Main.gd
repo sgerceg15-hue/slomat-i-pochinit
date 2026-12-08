@@ -6,11 +6,13 @@
 ## Этап 6б: защита от блокировки и экономика — гарантированный запас комнаты
 ## (required_budget), аварийные ящики «R», монеты и штрафы (Budget), верёвка
 ## из ямы и спасение напарника (Rescue). Правила сохранения — docs/decisions.md.
+## Этап 6в: смешные реакции и гэги — предметы-реакции (Props), матрица гэгов
+## (GagSystem + data/gags.json), позы, эмоции и idle-сценки героев (HeroActs).
 ## F3 — начать комнату заново, F4 — следующая тестовая комната.
 extends Node2D
 
 ## Тестовые комнаты по кнопке F4 (первая открывается при запуске).
-const ROOMS := ["res://levels/test_r03.txt", "res://levels/test_r02.txt", "res://levels/test_r01.txt", "res://levels/test_r00.txt"]
+const ROOMS := ["res://levels/test_r04.txt", "res://levels/test_r03.txt", "res://levels/test_r02.txt", "res://levels/test_r01.txt", "res://levels/test_r00.txt"]
 ## Комната, выбранная кнопкой F4 (переживает перезапуск сцены).
 static var room_override := ""
 ## Этап 6б. Запас, с которым команда пришла в следующую комнату (F4 / выход);
@@ -38,6 +40,8 @@ static var restarting := false
 @onready var budget: Budget = $Budget
 @onready var crates: SupplyCrates = $Crates
 @onready var rescue: Rescue = $Rescue
+@onready var props: Props = $Props
+@onready var gags: GagSystem = $Gags
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Palette.BACKGROUND)
@@ -74,6 +78,10 @@ func _ready() -> void:
 	for h in heroes:
 		if h is Miner:
 			h.rescue = rescue
+	# Этап 6в: предметы-реакции и гэги. Подключаются последними: слушают все системы.
+	props.setup(level, heroes)
+	gags.setup(level, heroes, party, props, {"explosions": explosions, "stability": stability,
+		"supports": supports, "drops": drops, "budget": budget, "crates": crates, "rescue": rescue})
 	# Штрафы — только для рейтинга: обрушение и порча построенного.
 	stability.collapsed.connect(func(_c, _t): budget.fine("collapse"))
 	supports.broken.connect(func(kind, _cells):
