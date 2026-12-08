@@ -24,7 +24,7 @@ script = ExtResource("1")
 
 [node name="Level" type="Node2D" parent="."]
 script = ExtResource("2")
-level_path = "res://levels/test_r02.txt"
+level_path = "res://levels/test_r03.txt"
 
 [node name="Supports" type="Node2D" parent="."]
 script = ExtResource("supports")

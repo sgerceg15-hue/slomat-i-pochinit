@@ -10,7 +10,7 @@
 extends Node2D
 
 ## Тестовые комнаты по кнопке F4 (первая открывается при запуске).
-const ROOMS := ["res://levels/test_r02.txt", "res://levels/test_r01.txt", "res://levels/test_r00.txt"]
+const ROOMS := ["res://levels/test_r03.txt", "res://levels/test_r02.txt", "res://levels/test_r01.txt", "res://levels/test_r00.txt"]
 ## Комната, выбранная кнопкой F4 (переживает перезапуск сцены).
 static var room_override := ""
 ## Этап 6б. Запас, с которым команда пришла в следующую комнату (F4 / выход);

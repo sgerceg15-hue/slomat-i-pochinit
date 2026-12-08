@@ -63,6 +63,10 @@ func _ready() -> void:
 	await _open("res://levels/test_r02.txt")
 	await _test_exhaustion_r02()
 	await _close()
+	_reset_statics()
+	await _open("res://levels/test_r03.txt")
+	await _test_showcase_r03()
+	await _close()
 	await _test_rooms_have_crates()
 	print("")
 	if failures == 0:
@@ -629,6 +633,40 @@ func _test_exhaustion_r02() -> void:
 	await walk_right(gvozdev, "p1", exit_x, 15.0, false)
 	check(gvozdev.global_position.x >= exit_x - 4.0 and absf(gvozdev.global_position.y - 12 * T) < 2.0,
 		"Гвоздев дошёл до выхода (%.1f, %.1f)" % [gvozdev.global_position.x / T, gvozdev.global_position.y / T])
+
+## Комната-витрина «Аварийный выход»: всё новое видно сразу.
+func _test_showcase_r03() -> void:
+	print("Комната «Аварийный выход»:")
+	check(level.meta.get("name", "") == "Аварийный выход", "загружена комната «Аварийный выход»")
+	check(stock_is(3, 4, 0), "при входе запас поднят до минимума комнаты (%s)" % stock_str())
+	var ropes := [0]
+	rescue.rope_started.connect(func(h): if h == bahlan: ropes[0] += 1)
+	# Бахлан бежит вправо: монета у старта, потом прыжок в яму за монетой на дне.
+	Input.action_press("p1_right")
+	var n := 0
+	while bahlan.global_position.y < 16 * T and n < 300:
+		await frames(1)
+		n += 1
+	release_all()
+	await frames(int((Rescue.PIT_WAIT + Rescue.ROPE_DROP_TIME + Rescue.ROPE_PULL_TIME) * 60) + 40)
+	check(budget.coins >= 2, "подобраны монета у старта и монета на дне ямы (%d)" % budget.coins)
+	check(ropes[0] == 1 and absf(bahlan.global_position.y - 11 * T) < 2.0 and bahlan.global_position.x < 13 * T,
+		"из ямы вытащила верёвка (%.1f, %.1f)" % [bahlan.global_position.x / T, bahlan.global_position.y / T])
+	# Выбили столб — навес рухнул, пришёл штраф, материалы целы.
+	bahlan.teleport(Vector2(23.5 * T, 11 * T))
+	gvozdev.teleport(Vector2(20.5 * T, 11 * T))
+	await frames(5)
+	for y in [10, 9, 8]:
+		level.damage_cell(Vector2i(25, y), 99)
+	bahlan.teleport(Vector2(40.5 * T, 11 * T))
+	gvozdev.teleport(Vector2(42.5 * T, 11 * T))
+	drops.stock = null
+	await frames(int(stability.shake_time * 60) + 60)
+	await settle()
+	check(budget.fines > 0 and stock_is(3, 4, 0), "навес рухнул: штраф %d, запас не тронут" % budget.fines)
+	explosions.explode(level.cell_center(Vector2i(38, 10)), 2.5 * T)
+	await frames(5)
+	check(level.block_type(Vector2i(39, 10)) == "mechanism", "механизм «M» пережил взрыв")
 
 func _test_rooms_have_crates() -> void:
 	print("Все тестовые комнаты:")
