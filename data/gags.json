@@ -16,14 +16,24 @@
 			"sandwich",
 			"whistle",
 			"yawn",
-			"flex"
+			"flex",
+			"nose_pick",
+			"scratch",
+			"match_burn",
+			"nap",
+			"admire"
 		],
 		"gvozdev": [
 			"blueprint",
 			"helmet_slip",
 			"measure",
 			"doodle",
-			"yawn"
+			"yawn",
+			"level_tool",
+			"count_planks",
+			"tea",
+			"polish",
+			"hammer_thumb"
 		]
 	},
 	"gags": [
@@ -1511,6 +1521,29 @@
 			]
 		},
 		{
+			"id": "form_fail_stamp_dizzy",
+			"a": "actor",
+			"b": "form_fail",
+			"always": true,
+			"interrupt": true,
+			"if": {
+				"variant": "stamp"
+			},
+			"do": [
+				{
+					"pose": "look_up"
+				},
+				{
+					"t": 0.5,
+					"emote": "stars"
+				},
+				{
+					"t": 0.6,
+					"pose": "dizzy"
+				}
+			]
+		},
+		{
 			"id": "form_fail_anger",
 			"a": "actor",
 			"b": "form_fail",
@@ -1525,7 +1558,13 @@
 					"t": 0.2,
 					"pose": "cover_head"
 				}
-			]
+			],
+			"if": {
+				"variant": [
+					"burn",
+					"plane"
+				]
+			}
 		},
 		{
 			"id": "form_fail_shrug",
@@ -1542,7 +1581,13 @@
 					"t": 0.2,
 					"pose": "look_back"
 				}
-			]
+			],
+			"if": {
+				"variant": [
+					"burn",
+					"plane"
+				]
+			}
 		},
 		{
 			"id": "form_fail_other_laugh",
@@ -2119,6 +2164,286 @@
 					"emote": "notes"
 				}
 			]
+		},
+		{
+			"id": "boosted_surprised",
+			"a": "actor",
+			"b": "boosted",
+			"always": true,
+			"pool": "boosted",
+			"do": [
+				{
+					"emote": "?"
+				},
+				{
+					"t": 0.5,
+					"pose": "look_back"
+				}
+			]
+		},
+		{
+			"id": "boosted_proud",
+			"a": "actor",
+			"b": "boosted",
+			"always": true,
+			"pool": "boosted",
+			"do": [
+				{
+					"emote": "!"
+				},
+				{
+					"t": 0.3,
+					"pose": "proud"
+				},
+				{
+					"t": 0.3,
+					"who": "other",
+					"pose": "applaud"
+				}
+			]
+		},
+		{
+			"id": "boosted_other_laughs",
+			"a": "other",
+			"b": "boosted",
+			"chance": 0.7,
+			"cooldown": 4,
+			"do": [
+				{
+					"t": 0.4,
+					"pose": "laugh"
+				}
+			]
+		},
+		{
+			"id": "built_prop_gnawer",
+			"a": "spot",
+			"b": "built",
+			"chance": 0.35,
+			"cooldown": 30,
+			"if": {
+				"kind": "prop"
+			},
+			"do": [
+				{
+					"t": 0.6,
+					"fx": "gnawer"
+				},
+				{
+					"t": 1.4,
+					"who": "actor",
+					"emote": "anger"
+				},
+				{
+					"t": 2.6,
+					"who": "actor",
+					"emote": "..."
+				}
+			]
+		},
+		{
+			"id": "lift_stuck_wait",
+			"a": "actor",
+			"b": "lift_stuck",
+			"always": true,
+			"do": [
+				{
+					"emote": "..."
+				},
+				{
+					"t": 0.6,
+					"emote": "notes"
+				},
+				{
+					"t": 0.4,
+					"who": "other",
+					"emote": "sweat"
+				}
+			]
+		},
+		{
+			"id": "lift_drop_flinch",
+			"a": "actor",
+			"b": "lift_drop",
+			"always": true,
+			"interrupt": true,
+			"do": [
+				{
+					"pose": "flinch"
+				},
+				{
+					"emote": "!"
+				},
+				{
+					"who": "other",
+					"pose": "cover_head"
+				}
+			]
+		},
+		{
+			"id": "barrel_race_rivals",
+			"a": "spot",
+			"b": "barrel_race",
+			"do": [
+				{
+					"fx": "rivals"
+				},
+				{
+					"sound": "whistle"
+				}
+			]
+		},
+		{
+			"id": "barrel_race_actor_flees",
+			"a": "actor",
+			"b": "barrel_race",
+			"always": true,
+			"interrupt": true,
+			"do": [
+				{
+					"emote": "skull"
+				},
+				{
+					"t": 0.2,
+					"pose": "hide"
+				}
+			]
+		},
+		{
+			"id": "coffee_brew",
+			"a": "coffee",
+			"b": "touch",
+			"cooldown": 3,
+			"do": [
+				{
+					"react": "brew"
+				},
+				{
+					"who": "actor",
+					"emote": "heart",
+					"t": 0.5
+				}
+			]
+		},
+		{
+			"id": "coffee_fountain",
+			"a": "coffee",
+			"b": "explosion",
+			"near": 160,
+			"do": [
+				{
+					"react": "fountain"
+				}
+			]
+		},
+		{
+			"id": "companion_crash_hide",
+			"a": "companion",
+			"b": "crash",
+			"near": 220,
+			"cooldown": 5,
+			"if": {
+				"solo": true
+			},
+			"do": [
+				{
+					"pose": "cover_head"
+				},
+				{
+					"emote": "sweat",
+					"t": 0.2
+				}
+			],
+			"also": true
+		},
+		{
+			"id": "companion_crash_peek",
+			"a": "companion",
+			"b": "crash",
+			"near": 420,
+			"cooldown": 8,
+			"chance": 0.5,
+			"if": {
+				"solo": true
+			},
+			"do": [
+				{
+					"pose": "look_up"
+				},
+				{
+					"emote": "!",
+					"t": 0.1
+				}
+			],
+			"also": true
+		},
+		{
+			"id": "companion_coin_envy",
+			"a": "companion",
+			"b": "coin",
+			"cooldown": 10,
+			"chance": 0.5,
+			"if": {
+				"solo": true
+			},
+			"do": [
+				{
+					"emote": "coin"
+				},
+				{
+					"t": 0.4,
+					"pose": "look_back"
+				}
+			],
+			"also": true
+		},
+		{
+			"id": "companion_landing_wince",
+			"a": "companion",
+			"b": "hard_landing",
+			"cooldown": 6,
+			"if": {
+				"solo": true
+			},
+			"do": [
+				{
+					"t": 0.2,
+					"pose": "cover_eyes"
+				}
+			],
+			"also": true
+		},
+		{
+			"id": "companion_pickup_heart",
+			"a": "companion",
+			"b": "pickup",
+			"cooldown": 20,
+			"chance": 0.3,
+			"if": {
+				"solo": true
+			},
+			"do": [
+				{
+					"emote": "heart"
+				}
+			],
+			"also": true
+		},
+		{
+			"id": "companion_secret_cheer",
+			"a": "companion",
+			"b": "secret",
+			"cooldown": 6,
+			"if": {
+				"solo": true
+			},
+			"do": [
+				{
+					"t": 0.4,
+					"pose": "applaud"
+				}
+			],
+			"also": true
 		}
 	]
 }
