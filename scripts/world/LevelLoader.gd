@@ -6,7 +6,9 @@
 ##      (levels/tilesets/*.tsj, свойство "symbol"), так что карту можно рисовать
 ##      в Tiled как угодно. Прямоугольный объект закрывает все клетки под собой
 ##      (например, секрет «secret» на всю комнату-тайник). Свойства объекта
-##      (например, dir у знака «выход») доступны через object_props.
+##      (например, dir у знака «выход») доступны через object_props; у тайл-объекта
+##      туда же попадают настройки его тайла из набора (этап 11: range, fine... у врагов),
+##      если объект не задал свои.
 ##      Метаданные комнаты — свойства карты (docs/TILED.md).
 ##   2) ASCII-текст (формат из docs/GDD.md, раздел 8) — для автотестов и быстрых
 ##      набросков. Строки, начинающиеся с «;», — комментарии.
@@ -81,6 +83,8 @@ var _removed_built := {}
 var revision := 0
 
 var _atlas_index := {}
+## Этап 11: gid тайла → его свойства-настройки по умолчанию (без symbol и description).
+var _gid_props := {}
 
 func _ready() -> void:
 	if level_path != "":
@@ -148,6 +152,9 @@ func load_from_tiled(text: String, base_dir: String = "res://levels") -> bool:
 	# Наборы тайлов: gid → символ, и класс → символ (для прямоугольников и точек).
 	var gid_symbol := {}
 	var class_symbol := {}
+	# Этап 11: настройки тайла по умолчанию (например, range у врагов) — объект
+	# получает их, если не задал свои.
+	_gid_props.clear()
 	for ts in map.get("tilesets", []):
 		var first := int(ts.get("firstgid", 1))
 		var data: Dictionary = ts
@@ -163,6 +170,11 @@ func load_from_tiled(text: String, base_dir: String = "res://levels") -> bool:
 			if sym == "":
 				continue
 			gid_symbol[first + int(tile.get("id", 0))] = sym
+			var defaults := _props_of(tile)
+			defaults.erase("symbol")
+			defaults.erase("description")
+			if not defaults.is_empty():
+				_gid_props[first + int(tile.get("id", 0))] = defaults
 			var cls := String(tile.get("type", tile.get("class", "")))
 			if cls != "":
 				class_symbol[cls] = sym
@@ -211,6 +223,10 @@ func _tiled_object(obj: Dictionary, gid_symbol: Dictionary, class_symbol: Dictio
 	var sym := ""
 	var cls := String(obj.get("type", obj.get("class", "")))
 	var props := _props_of(obj)
+	if obj.has("gid") and _gid_props.has(int(obj.gid) & GID_MASK):
+		var merged: Dictionary = _gid_props[int(obj.gid) & GID_MASK].duplicate()
+		merged.merge(props, true)
+		props = merged
 	if props.has("symbol"):
 		sym = String(props.symbol)
 	elif obj.has("gid"):

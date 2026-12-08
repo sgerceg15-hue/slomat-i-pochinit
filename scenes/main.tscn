@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="Script" path="res://scripts/Main.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/LevelLoader.gd" id="2"]
@@ -27,6 +27,7 @@
 [ext_resource type="Script" path="res://scripts/game/Morale.gd" id="morale"]
 [ext_resource type="Script" path="res://scripts/world/Background.gd" id="background"]
 [ext_resource type="Script" path="res://scripts/world/Secrets.gd" id="secrets"]
+[ext_resource type="Script" path="res://scripts/world/Enemies.gd" id="enemies"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1")
@@ -36,7 +37,7 @@ script = ExtResource("background")
 
 [node name="Level" type="Node2D" parent="."]
 script = ExtResource("2")
-level_path = "res://levels/z1_r01.tmj"
+level_path = "res://levels/test_r07.tmj"
 
 [node name="Secrets" type="Node2D" parent="."]
 script = ExtResource("secrets")
@@ -77,6 +78,9 @@ script = ExtResource("budget")
 [node name="Gvozdev" parent="." instance=ExtResource("4")]
 
 [node name="Bahlan" parent="." instance=ExtResource("3")]
+
+[node name="Enemies" type="Node2D" parent="."]
+script = ExtResource("enemies")
 
 [node name="Explosions" type="Node2D" parent="."]
 script = ExtResource("10")

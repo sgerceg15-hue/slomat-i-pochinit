@@ -200,7 +200,9 @@ func _test_rooms() -> void:
 				if st.get_node_property_name(i, k) == "level_path":
 					scene_level = st.get_node_property_value(i, k)
 	# Этап 10: первой открывается комната 1 «Вводный инструктаж», прототип — сразу за ней.
-	check(scene_level == MainScript.ROOMS[0] and MainScript.ROOMS[1] == R_ZAVAL, "прототип идёт сразу за комнатой 1")
+	# Этап 11: перед комнатой 1 стоит витрина врагов (её выход ведёт в комнату 1).
+	check(scene_level == MainScript.ROOMS[0] and MainScript.ZONE1[1] == R_ZAVAL
+		and MainScript.ROOMS.find(R_ZAVAL) == MainScript.ROOMS.find(MainScript.ZONE1[0]) + 1, "прототип идёт сразу за комнатой 1")
 	var names := {R_ZAVAL: "Завал", R_BRIDGE: "Гнилой мост", R_BARRELS: "Бочковая развязка"}
 	for path in MainScript.PROTOTYPE:
 		await _open(path)
