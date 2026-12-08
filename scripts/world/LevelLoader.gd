@@ -38,6 +38,10 @@ const SOLID_TILES := {
 	# (не ломается, открывается рычагом «не вскрывать»). Подсказки рисует Secrets.gd.
 	"q": ["cracked", Palette.CRACKED, Palette.CRACKED_DARK],
 	"O": ["secret_door", Palette.SECRET_DOOR, Palette.BEDROCK_DARK],
+	# Этап 12 (scripts/world/Machines.gd): ограждающая лента «t» (не ломается, убирает
+	# её только принятая «Форма 27-Б») и конвейер «оптимизации» «Z» (пол, который возит).
+	"t": ["tape", Palette.TAPE, Palette.TAPE_DARK],
+	"Z": ["conveyor", Palette.CONVEYOR, Palette.CONVEYOR_DARK],
 }
 
 ## Символы, которые понадобятся на следующих этапах. Пока их просто пропускаем
@@ -52,7 +56,8 @@ const SOLID_TILES := {
 ## Этап 10: знаки-пиктограммы (scripts/world/Props.gd): n «не взрывать», e «выход»
 ## со стрелкой, k «перекур» с гномами, v рычаг «не вскрывать», u плакат «охрана
 ## труда», z спящий крот; S — секрет (scripts/world/Secrets.gd).
-const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD~nekvuz"
+## Этап 12: F окошко «Форма 27-Б», Y лифт, W лебёдка, g шестерёнка (scripts/world/Machines.gd).
+const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD~nekvuzFYWg"
 
 @export_file("*.tmj", "*.txt") var level_path := "res://levels/test_r00.tmj"
 

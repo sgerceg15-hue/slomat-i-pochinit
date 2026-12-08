@@ -80,6 +80,9 @@ var morale: Morale
 var gags: GagSystem
 ## Выключено — враги замирают (герои ушли в выход, идёт отчёт).
 var enabled := true
+## Этап 12: «Форма 27-Б» подана — за взрывы прорабы не штрафуют (за обрушение
+## и сломанные постройки — как обычно). Ставит scripts/world/Machines.gd.
+var permit := false
 ## Враги: словари {kind, cell, home, pos, vel, state, t, face, ...}.
 var enemies: Array[Dictionary] = []
 ## Разлетевшиеся бланки, монетки, костяшки, перья: {kind, p, v, t, life, rot, spin}.
@@ -186,6 +189,8 @@ func _on_incident(at: Vector2, by: Node, weight: int, _why: String, skip_hit := 
 		if e.kind != "foreman":
 			continue
 		if skip_hit and e.state in ["blasted", "dazed"]:
+			continue
+		if permit and _why == "explosion":
 			continue
 		if e.pos.distance_to(at) > float(e.cfg.range) * Palette.TILE:
 			continue

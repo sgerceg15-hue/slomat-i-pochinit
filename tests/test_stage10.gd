@@ -279,7 +279,8 @@ func _test_order() -> void:
 	# Этап 11: первой открывается витрина врагов «Бухгалтерия», а сразу за ней — комната 1.
 	check(scene_level == MainScript.SHOWCASE and MainScript.ROOMS[0] == MainScript.SHOWCASE and MainScript.ROOMS[1] == R1,
 		"игра открывается витриной этапа 11, за ней комната 1 «Вводный инструктаж» (и так же в F4)")
-	check(MainScript.ZONE1 == [R1, R2, "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj"], "зона 1: комната 1, потом «Завал», мост, бочки")
+	check(MainScript.ZONE1 == [R1, R2, "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj", "res://levels/z1_r05.tmj"],
+		"зона 1: комната 1, потом «Завал», мост, бочки, лифт (этап 12)")
 	await _open(R1)
 	main._on_room_finished()
 	check(MainScript.room_override == R2, "выход из комнаты 1 ведёт в «Завал»")

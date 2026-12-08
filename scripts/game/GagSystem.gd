@@ -63,6 +63,11 @@ const EVENTS := {
 	"abacus_broken": "этап 11: у аудитора сломались счёты (actor — ближайший герой)",
 	"auditor_bonk": "этап 11: аудитор упал герою на голову (actor)",
 	"enemy_blasted": "этап 11: взрыв попал по врагу (actor — кто взорвал, enemy: foreman, auditor; cancelled — штраф отменён)",
+	"form_ok": "этап 12: «Форма 27-Б» принята — штамп в зелёной зоне (actor — подавший)",
+	"form_fail": "этап 12: «Форма 27-Б» не принята (actor — подавший, variant: burn, plane)",
+	"gear_found": "этап 12: герой подобрал шестерёнку для лебёдки (actor)",
+	"repaired": "этап 12: Гвоздев починил лебёдку лифта (actor)",
+	"lift_ride": "этап 12: лифт тронулся (actor — активный герой; mode: approved — сначала «не туда», blown — тормоз взорван, call)",
 }
 ## Кто реагирует (поле "a"), кроме видов предметов из Props.REACTIONS.
 const HERO_SUBJECTS := ["actor", "other", "companion", "bahlan", "gvozdev", "hero", "spot"]
