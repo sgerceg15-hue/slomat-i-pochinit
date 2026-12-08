@@ -4,12 +4,12 @@
  "tiledversion": "1.11.0",
  "name": "Объекты",
  "image": "objects.png",
- "imagewidth": 1248,
+ "imagewidth": 1312,
  "imageheight": 32,
  "tilewidth": 32,
  "tileheight": 32,
- "tilecount": 39,
- "columns": 39,
+ "tilecount": 41,
+ "columns": 41,
  "margin": 0,
  "spacing": 0,
  "tiles": [
@@ -729,6 +729,38 @@
      "name": "description",
      "type": "string",
      "value": "Заготовка капкана: подбирает Гвоздев, «строить» — капкан на пол перед собой. Ловит прораба и босса. Возвращается на место через несколько секунд"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "type": "boss",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "*"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Босс Крот-Прораб (ставить на пол арены). Арена — от стены до стены по ряду его ног; выход закройте лентой «t» — после победы она исчезнет"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "type": "boulder",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "0"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Глыба в потолке (ставить в клетку потолка над ареной): в фазе 3 падает, крепь держит, взрыв роняет"
     }
    ]
   }

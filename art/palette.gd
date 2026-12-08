@@ -141,4 +141,8 @@ const PLUNGER := Color("b8452e")             # взрывная машинка
 const BG_CAVE := Color("17141f")             # фон пещер
 const BG_CAVE_ROCK := Color("1f1a2a")
 const BG_GLOW := Color("3fb7a6")             # светящиеся грибы на фоне
-
+# Этап 13: босс Крот-Прораб.
+const BOSS_FUR := Color("7a5a44")
+const BOSS_NOSE := Color("e48aa0")
+const BOSS_HELMET := Color("e8a33a")
+const BOSS_CLIPBOARD := Color("8a6a3a")
