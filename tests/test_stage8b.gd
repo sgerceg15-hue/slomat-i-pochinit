@@ -200,7 +200,9 @@ func _test_rooms() -> void:
 				if st.get_node_property_name(i, k) == "level_path":
 					scene_level = st.get_node_property_value(i, k)
 	# Этап 10: первой открывается комната 1 «Вводный инструктаж», прототип — сразу за ней.
-	check(scene_level == MainScript.ROOMS[0] and MainScript.ROOMS[1] == R_ZAVAL, "прототип идёт сразу за комнатой 1")
+	# Этап 11: перед комнатой 1 стоит витрина врагов (её выход ведёт в комнату 1).
+	check(scene_level == MainScript.ROOMS[0] and MainScript.ZONE1[1] == R_ZAVAL
+		and MainScript.ROOMS.find(R_ZAVAL) == MainScript.ROOMS.find(MainScript.ZONE1[0]) + 1, "прототип идёт сразу за комнатой 1")
 	var names := {R_ZAVAL: "Завал", R_BRIDGE: "Гнилой мост", R_BARRELS: "Бочковая развязка"}
 	for path in MainScript.PROTOTYPE:
 		await _open(path)
@@ -530,11 +532,11 @@ func _test_barrels_right() -> void:
 	party.toggle_stay()
 	await walk_right(bahlan, "p1", flow.exits[0].pos.x, 20.0, false)
 	await frames(30)
-	check(flow.state != "play" and flow.final_card and MainScript.run_stars.size() == 3, "вышли — финальная карточка (солнце и звёзды)")
+	# Этап 12: после «Бочковой развязки» — комната 5 «Сломанный лифт», финал теперь там.
+	check(flow.state != "play" and not flow.final_card and MainScript.run_stars.size() == 3, "вышли — отчёт комнаты (звёзды в копилку)")
 	await secs(3.4)
-	# Этап 10: зона 1 начинается с комнаты 1 «Вводный инструктаж».
-	check(MainScript.room_override == MainScript.ZONE1[0] and MainScript.carry_stock.is_empty() and MainScript.run_stars.is_empty(),
-		"после финала зона 1 начинается сначала")
+	check(MainScript.room_override == "res://levels/z1_r05.tmj" and not MainScript.carry_stock.is_empty(),
+		"дальше — комната 5 «Сломанный лифт», запас с собой")
 	await _close()
 
 # --- 5. Исчерпание ресурсов ---------------------------------------------------------------

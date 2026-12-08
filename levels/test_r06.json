@@ -1,0 +1,14 @@
+{
+	"name": "Пункт охраны труда",
+	"zone": 0,
+	"start_resources": {
+		"dynamite": 0,
+		"wood": 0,
+		"stone": 0
+	},
+	"required_budget": {
+		"dynamite": 4,
+		"wood": 2,
+		"stone": 0
+	}
+}

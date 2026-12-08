@@ -22,6 +22,9 @@
 ## с новой комнаты 1 «Вводный инструктаж» (levels/z1_r01), за ней «Завал» и дальше.
 ## Знаки-пиктограммы, реагирующие на события (Props), секреты (Secrets) и
 ## параллакс-фон верхних штолен (Background).
+## Этап 11: враги (Enemies) — крот-прораб «K» штрафует за взрывы и обрушения,
+## летучий аудитор «A» считает разрушения, ломает счёты и падает на голову.
+## Комната-витрина «Бухгалтерия» (levels/test_r07) открывается первой.
 ## F3 / Start — начать комнату заново, F4 — следующая комната (все, включая тестовые),
 ## F5 — «уволить» активного героя (посмотреть анимации увольнения).
 extends Node2D
@@ -30,10 +33,13 @@ extends Node2D
 const PROTOTYPE := ["res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj"]
 ## Этап 10: зона 1 по порядку — комната 1 «Вводный инструктаж» и прототип.
 ## Игра начинается с первой, после последней — солнце и снова первая.
-const ZONE1 := ["res://levels/z1_r01.tmj", "res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj"]
+## Этап 12: + комната 5 «Сломанный лифт».
+const ZONE1 := ["res://levels/z1_r01.tmj", "res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj", "res://levels/z1_r05.tmj"]
 ## Все комнаты по кнопке F4: сначала зона 1, потом тестовые комнаты-витрины
 ## (выход из витрины ведёт в следующую по списку).
-const ROOMS := ["res://levels/z1_r01.tmj", "res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj",
+## Этап 11: первой стоит витрина врагов «Бухгалтерия», её выход ведёт в комнату 1.
+const SHOWCASE := "res://levels/test_r07.tmj"
+const ROOMS := ["res://levels/test_r07.tmj", "res://levels/z1_r01.tmj", "res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj", "res://levels/z1_r05.tmj",
 	"res://levels/test_r06.tmj", "res://levels/test_r05.tmj", "res://levels/test_r04.tmj", "res://levels/test_r03.tmj",
 	"res://levels/test_r02.tmj", "res://levels/test_r01.tmj", "res://levels/test_r00.tmj"]
 ## Комната, выбранная кнопкой F4 (переживает перезапуск сцены).
@@ -77,6 +83,8 @@ static var run_stars: Array = []
 @onready var morale: Morale = $Morale
 @onready var background: Background = $Background
 @onready var secrets: Secrets = $Secrets
+@onready var enemies: Enemies = $Enemies
+@onready var machines: Machines = $Machines
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Palette.BACKGROUND)
@@ -157,6 +165,13 @@ func _ready() -> void:
 	secrets.found.connect(func(_i, h): gags.fire("secret", h.global_position, h))
 	flow.secrets = secrets
 	$Hud.setup_secrets(secrets)
+	# Этап 11: враги. Штрафы — только в рейтинг, падение аудитора — по морали.
+	enemies.setup(level, heroes, explosions, stability, supports, budget, morale, gags)
+	flow.exit_entered.connect(func(): enemies.enabled = false)
+	# Этап 12: «Форма 27-Б», ограждающая лента, лифт «на согласовании», лебёдка
+	# с шестерёнкой и конвейер «оптимизации».
+	machines.setup(level, heroes, party, explosions, budget, morale, gags, enemies, supports)
+	flow.exit_entered.connect(func(): machines.enabled = false)
 
 ## Минимум материалов для основного маршрута комнаты ("required_budget" в .json).
 func required_budget() -> Dictionary:

@@ -1321,6 +1321,301 @@
 					"t": 0.3
 				}
 			]
+		},
+		{
+			"id": "foreman_fine_dizzy",
+			"a": "actor",
+			"b": "foreman_fine",
+			"always": true,
+			"interrupt": true,
+			"pool": "foreman_fined",
+			"do": [
+				{
+					"t": 0.05,
+					"pose": "dizzy"
+				},
+				{
+					"t": 0.1,
+					"emote": "coin"
+				}
+			]
+		},
+		{
+			"id": "foreman_fine_cover",
+			"a": "actor",
+			"b": "foreman_fine",
+			"always": true,
+			"interrupt": true,
+			"pool": "foreman_fined",
+			"do": [
+				{
+					"t": 0.05,
+					"pose": "cover_eyes"
+				},
+				{
+					"t": 0.2,
+					"emote": "sweat"
+				}
+			]
+		},
+		{
+			"id": "foreman_fine_flinch",
+			"a": "actor",
+			"b": "foreman_fine",
+			"always": true,
+			"interrupt": true,
+			"pool": "foreman_fined",
+			"do": [
+				{
+					"t": 0.05,
+					"pose": "flinch"
+				},
+				{
+					"t": 0.15,
+					"emote": "anger"
+				}
+			]
+		},
+		{
+			"id": "foreman_fine_other_laugh",
+			"a": "other",
+			"b": "foreman_fine",
+			"chance": 0.7,
+			"cooldown": 4,
+			"do": [
+				{
+					"t": 0.4,
+					"pose": "laugh"
+				},
+				{
+					"t": 0.4,
+					"emote": "notes"
+				}
+			]
+		},
+		{
+			"id": "abacus_broken_look_up",
+			"a": "actor",
+			"b": "abacus_broken",
+			"always": true,
+			"do": [
+				{
+					"pose": "look_up"
+				},
+				{
+					"emote": "!"
+				}
+			]
+		},
+		{
+			"id": "auditor_bonk_dizzy",
+			"a": "actor",
+			"b": "auditor_bonk",
+			"always": true,
+			"interrupt": true,
+			"do": [
+				{
+					"pose": "dizzy"
+				},
+				{
+					"emote": "stars"
+				}
+			]
+		},
+		{
+			"id": "auditor_bonk_other_applaud",
+			"a": "other",
+			"b": "auditor_bonk",
+			"chance": 0.6,
+			"cooldown": 4,
+			"pool": "bonk_other",
+			"do": [
+				{
+					"t": 0.3,
+					"pose": "applaud"
+				}
+			]
+		},
+		{
+			"id": "auditor_bonk_other_laugh",
+			"a": "other",
+			"b": "auditor_bonk",
+			"chance": 0.6,
+			"cooldown": 4,
+			"pool": "bonk_other",
+			"do": [
+				{
+					"t": 0.3,
+					"pose": "laugh"
+				}
+			]
+		},
+		{
+			"id": "enemy_blasted_proud",
+			"a": "actor",
+			"b": "enemy_blasted",
+			"interrupt": true,
+			"cooldown": 3,
+			"do": [
+				{
+					"t": 0.3,
+					"pose": "proud"
+				},
+				{
+					"t": 0.3,
+					"emote": "stars"
+				}
+			]
+		},
+		{
+			"id": "enemy_blasted_other_cover",
+			"a": "other",
+			"b": "enemy_blasted",
+			"chance": 0.5,
+			"cooldown": 3,
+			"do": [
+				{
+					"t": 0.3,
+					"pose": "cover_eyes"
+				}
+			]
+		},
+		{
+			"id": "form_ok_proud",
+			"a": "actor",
+			"b": "form_ok",
+			"always": true,
+			"interrupt": true,
+			"do": [
+				{
+					"t": 0.2,
+					"pose": "proud"
+				},
+				{
+					"t": 0.2,
+					"emote": "stars"
+				}
+			]
+		},
+		{
+			"id": "form_ok_other_applaud",
+			"a": "other",
+			"b": "form_ok",
+			"chance": 0.7,
+			"cooldown": 3,
+			"do": [
+				{
+					"t": 0.5,
+					"pose": "applaud"
+				}
+			]
+		},
+		{
+			"id": "form_fail_anger",
+			"a": "actor",
+			"b": "form_fail",
+			"always": true,
+			"interrupt": true,
+			"pool": "form_fail",
+			"do": [
+				{
+					"emote": "anger"
+				},
+				{
+					"t": 0.2,
+					"pose": "cover_head"
+				}
+			]
+		},
+		{
+			"id": "form_fail_shrug",
+			"a": "actor",
+			"b": "form_fail",
+			"always": true,
+			"interrupt": true,
+			"pool": "form_fail",
+			"do": [
+				{
+					"emote": "?"
+				},
+				{
+					"t": 0.2,
+					"pose": "look_back"
+				}
+			]
+		},
+		{
+			"id": "form_fail_other_laugh",
+			"a": "other",
+			"b": "form_fail",
+			"chance": 0.6,
+			"cooldown": 3,
+			"do": [
+				{
+					"t": 0.4,
+					"pose": "laugh"
+				}
+			]
+		},
+		{
+			"id": "gear_found_glint",
+			"a": "actor",
+			"b": "gear_found",
+			"always": true,
+			"do": [
+				{
+					"emote": "!"
+				},
+				{
+					"t": 0.1,
+					"pose": "proud"
+				}
+			]
+		},
+		{
+			"id": "repaired_proud",
+			"a": "actor",
+			"b": "repaired",
+			"always": true,
+			"interrupt": true,
+			"do": [
+				{
+					"pose": "proud"
+				},
+				{
+					"emote": "stars"
+				}
+			]
+		},
+		{
+			"id": "repaired_other_applaud",
+			"a": "other",
+			"b": "repaired",
+			"chance": 0.8,
+			"cooldown": 3,
+			"do": [
+				{
+					"t": 0.3,
+					"pose": "applaud"
+				}
+			]
+		},
+		{
+			"id": "lift_blown_cover",
+			"a": "actor",
+			"b": "lift_ride",
+			"if": {
+				"mode": "blown"
+			},
+			"always": true,
+			"do": [
+				{
+					"pose": "cover_head"
+				},
+				{
+					"emote": "sweat"
+				}
+			]
 		}
 	]
 }

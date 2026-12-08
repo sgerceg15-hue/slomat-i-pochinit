@@ -4,12 +4,12 @@
  "tiledversion": "1.11.0",
  "name": "Блоки",
  "image": "blocks.png",
- "imagewidth": 256,
+ "imagewidth": 320,
  "imageheight": 32,
  "tilewidth": 32,
  "tileheight": 32,
- "tilecount": 8,
- "columns": 8,
+ "tilecount": 10,
+ "columns": 10,
  "margin": 0,
  "spacing": 0,
  "tiles": [
@@ -140,6 +140,38 @@
      "value": "Дверь тайника (открывает рычаг «не вскрывать»)"
     }
    ]
+  },
+  {
+   "id": 8,
+   "type": "tape",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "t"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Ограждающая лента (не ломается, убирает её принятая «Форма 27-Б»)"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "conveyor",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "Z"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Конвейер «оптимизации» (возит, по свистку меняет направление)"
+    }
+   ]
   }
  ]
-}
+}

@@ -5,7 +5,9 @@
 ## при перезапуске комнаты обнуляются (docs/decisions.md, этап 6б).
 ##   Монеты «$» лежат в комнате, их подбирает любой герой.
 ##   Штрафы: обрушение (за каждый рухнувший блок), порча имущества (сломанная
-##   крепь, мост, лестница), «увольнение» героя (этап 9). Позже добавятся «Форма 27-Б» и враги.
+##   крепь, мост, лестница), «увольнение» героя (этап 9), враги (этап 11):
+##   бланк крота-прораба «foreman» и сломанные счёты аудитора «audit».
+##   Этап 12: неудачная «Форма 27-Б» «form» (scripts/world/Machines.gd).
 class_name Budget
 extends Node2D
 
@@ -16,7 +18,10 @@ signal coin_taken(hero: Node, at: Vector2)
 
 ## Сколько стоит в штрафах каждое нарушение.
 ## Этап 9: "fired" — героя «уволили» (мораль на нуле).
-const FINE_COST := {"collapse": 1, "property": 2, "fired": 3}
+## Этап 11: "foreman" — бланк крота-прораба, "audit" — сломанные счёты аудитора
+## (сумму обычно задаёт сам враг, свойство fine в Tiled).
+## Этап 12: "form" — неудачная «Форма 27-Б» (бланк сгорел или самолётиком прорабу в лицо).
+const FINE_COST := {"collapse": 1, "property": 2, "fired": 3, "foreman": 2, "audit": 3, "form": 1}
 ## Монета на полу подбирается, если герой ближе этого.
 const PICK_RADIUS := 24.0
 
@@ -44,9 +49,9 @@ func add_coins(n: int) -> void:
 	coins += n
 	coins_changed.emit(coins)
 
-## Выписать штраф. Влияет только на рейтинг.
-func fine(reason: String, times: int = 1) -> void:
-	var amount := int(FINE_COST.get(reason, 1)) * times
+## Выписать штраф. Влияет только на рейтинг. cost — своя цена (иначе из FINE_COST).
+func fine(reason: String, times: int = 1, cost: int = -1) -> void:
+	var amount := (cost if cost >= 0 else int(FINE_COST.get(reason, 1))) * times
 	if amount <= 0:
 		return
 	fines += amount

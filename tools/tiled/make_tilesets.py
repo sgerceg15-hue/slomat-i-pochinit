@@ -74,17 +74,18 @@ def main():
         rows = [r for r in SYMBOLS if r[2] == s]
         img = Image.new("RGBA", (T * len(rows), T), (0, 0, 0, 0))
         tiles = []
-        for i, (sym, cls, _set, color, label, desc) in enumerate(rows):
+        for i, row in enumerate(rows):
+            sym, cls, _set, color, label, desc = row[:6]
             tile = block_tile(color, 1000 + i, cls) if s == "blocks" else icon_tile(color, label)
             img.paste(tile, (i * T, 0))
-            tiles.append({
-                "id": i,
-                "type": cls,
-                "properties": [
-                    {"name": "symbol", "type": "string", "value": sym},
-                    {"name": "description", "type": "string", "value": desc},
-                ],
-            })
+            props = [
+                {"name": "symbol", "type": "string", "value": sym},
+                {"name": "description", "type": "string", "value": desc},
+            ]
+            # Этап 11: настройки по умолчанию (например, у врагов) — тоже свойства тайла.
+            for name, typ, value in (row[6] if len(row) > 6 else []):
+                props.append({"name": name, "type": typ, "value": value})
+            tiles.append({"id": i, "type": cls, "properties": props})
         img.save(os.path.join(OUT, s + ".png"))
         tsj = {
             "type": "tileset", "version": "1.10", "tiledversion": "1.11.0",

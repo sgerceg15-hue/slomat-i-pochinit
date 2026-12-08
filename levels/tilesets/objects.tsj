@@ -4,12 +4,12 @@
  "tiledversion": "1.11.0",
  "name": "Объекты",
  "image": "objects.png",
- "imagewidth": 832,
+ "imagewidth": 960,
  "imageheight": 32,
  "tilewidth": 32,
  "tileheight": 32,
- "tilecount": 26,
- "columns": 26,
+ "tilecount": 30,
+ "columns": 30,
  "margin": 0,
  "spacing": 0,
  "tiles": [
@@ -393,7 +393,27 @@
     {
      "name": "description",
      "type": "string",
-     "value": "Крот-прораб (этап 11)"
+     "value": "Крот-прораб: за взрыв или обрушение рядом прибегает и штрафует виновника. range — откуда замечает (тайлы), fine — штраф за лист бланка, rest — отдых после штрафа (с), speed — скорость бега (тайлов/с)"
+    },
+    {
+     "name": "range",
+     "type": "float",
+     "value": 10.0
+    },
+    {
+     "name": "fine",
+     "type": "int",
+     "value": 2
+    },
+    {
+     "name": "rest",
+     "type": "float",
+     "value": 5.0
+    },
+    {
+     "name": "speed",
+     "type": "float",
+     "value": 4.5
     }
    ]
   },
@@ -409,7 +429,27 @@
     {
      "name": "description",
      "type": "string",
-     "value": "Летучий аудитор (этап 11)"
+     "value": "Летучий аудитор: считает разрушения рядом, ломает счёты (штраф) и падает на голову ближайшему. range — откуда считает (тайлы), break_at — сколько насчитать до поломки, fine — штраф, bonk — сколько морали снимает падение на голову"
+    },
+    {
+     "name": "range",
+     "type": "float",
+     "value": 10.0
+    },
+    {
+     "name": "break_at",
+     "type": "int",
+     "value": 12
+    },
+    {
+     "name": "fine",
+     "type": "int",
+     "value": 3
+    },
+    {
+     "name": "bonk",
+     "type": "float",
+     "value": 10.0
     }
    ]
   },
@@ -428,6 +468,85 @@
      "value": "Ящик снабжения"
     }
    ]
+  },
+  {
+   "id": 26,
+   "type": "form_desk",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "F"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Окошко «Форма 27-Б»: «строить» — бланк, ещё раз — штамп. В зелёную зону — лента убрана, прораб не штрафует за взрывы, лифт согласован. closes — закрывается на «обед» после первого взрыва"
+    },
+    {
+     "name": "closes",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "type": "lift",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "Y"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Лифт «на согласовании»: середина пола кабины (кабина 3 клетки). Под кабиной — приямок 2 клетки. height — на сколько клеток поднимается"
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "type": "winch",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "W"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Лебёдка лифта: без шестерёнки не работает; закрепляет деталь Гвоздев (держать «строить»). Взрыв у лебёдки рвёт тормоз — лифт выстреливает вверх. broken — нужна ли деталь"
+    },
+    {
+     "name": "broken",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "type": "gear",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "g"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Шестерёнка для лебёдки (можно спрятать в блоке: появится, когда блок сломают)"
+    }
+   ]
   }
  ]
-}
+}

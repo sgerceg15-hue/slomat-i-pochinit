@@ -1,0 +1,9 @@
+{
+	"name": "Завал",
+	"zone": 0,
+	"required_budget": {
+		"dynamite": 2,
+		"wood": 0,
+		"stone": 0
+	}
+}

@@ -140,7 +140,8 @@ func _test_room() -> void:
 				if st.get_node_property_name(i, k) == "level_path":
 					scene_level = st.get_node_property_value(i, k)
 	# Этап 10: первой открывается комната 1 «Вводный инструктаж», витрина — в списке F4 после зоны 1.
-	check(scene_level == MainScript.ZONE1[0] and MainScript.ROOMS.has(ROOM), "витрина есть в списке F4 (первой теперь открывается комната 1)")
+	# Этап 11: первой открывается витрина врагов «Бухгалтерия».
+	check(scene_level == MainScript.SHOWCASE and MainScript.ROOMS.has(ROOM), "витрина есть в списке F4 (первой теперь открывается витрина этапа 11)")
 	await _open()
 	check(level.meta.get("name", "") == "Пункт охраны труда", "имя комнаты")
 	check(flow.checkpoints.size() == 2 and flow.exits.size() == 1, "два флажка и выход")

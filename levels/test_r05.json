@@ -1,0 +1,14 @@
+{
+	"name": "Склад «Не взрывать»",
+	"zone": 0,
+	"start_resources": {
+		"dynamite": 0,
+		"wood": 0,
+		"stone": 0
+	},
+	"required_budget": {
+		"dynamite": 4,
+		"wood": 0,
+		"stone": 0
+	}
+}
