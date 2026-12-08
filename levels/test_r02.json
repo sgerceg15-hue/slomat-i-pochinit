@@ -1,0 +1,6 @@
+{
+	"name": "Подпорки",
+	"zone": 0,
+	"start_resources": { "dynamite": 6, "wood": 4, "stone": 0 },
+	"required_budget": { "dynamite": 0, "wood": 4, "stone": 0 }
+}

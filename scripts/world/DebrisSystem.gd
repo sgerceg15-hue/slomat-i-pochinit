@@ -82,6 +82,11 @@ func _bake(d: Debris) -> void:
 	d.queue_free()
 	_rubble_layer.queue_redraw()
 
+## Россыпь над клеткой снова падает (клетку обрушили или убрали).
+func release_above(cell: Vector2i) -> void:
+	_release_rubble_above(cell)
+	_wake_near(level.cell_center(cell))
+
 ## Россыпь, лежавшая на разрушенной клетке, снова падает.
 func _release_rubble_above(cell: Vector2i) -> void:
 	var r := Rect2(Vector2(cell) * Palette.TILE - Vector2(0, 14), Vector2(Palette.TILE, 16))

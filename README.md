@@ -23,8 +23,9 @@ godot --headless --path . --import
 godot --headless --path . res://tests/test_stage1.tscn
 godot --headless --path . res://tests/test_stage2.tscn
 godot --headless --path . res://tests/test_stage4.tscn
+godot --headless --path . res://tests/test_stage6.tscn
 ```
-В конце каждого должно быть «ЭТАП N: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» (тест этапа 4 идёт около полутора минут: он сам прорывает завал).
+В конце каждого должно быть «ЭТАП N: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» (тесты этапов 4 и 6 идут по паре минут: они сами копают, взрывают и обрушивают потолки).
 
 ## Что где лежит
 - `scenes/main.tscn` — тестовая сцена, `scenes/bahlan.tscn` и `scenes/gvozdev.tscn` — герои.
@@ -32,4 +33,5 @@ godot --headless --path . res://tests/test_stage4.tscn
 - `levels/*.txt` — уровни в виде текста (легенда в docs/GDD.md, раздел 8), рядом `.json` с метаданными.
 - `scripts/world/LevelLoader.gd` — загрузчик уровней, `scripts/actors/Player.gd` — управление героем.
 - Этап 4: `scripts/world/Blocks.gd` — прочность и вес блоков; `BlockFx.gd` — трещины, искры, звуки ударов; `DebrisSystem.gd` и `Debris.gd` — обломки (не больше 150); `Dynamite.gd` — шашка; `ExplosionSystem.gd` — взрывы; `scripts/actors/Demolisher.gd` — кирка и динамит Бахлана.
+- Этап 6: `scripts/world/StabilitySystem.gd` — устойчивость и обрушение; `Supports.gd` — крепи, мосты, лестницы, хрупкая доска; `ResourceDrops.gd` — ресурсы из обломков; `scripts/game/Stock.gd` — общий запас; `scripts/actors/Miner.gd` — кирка, динамит и кнопка «строить» обоих героев, `Builder.gd` — стройка Гвоздева. Комната «Подпорки» — `levels/test_r02.txt` (её открывает игра; F4 — другие комнаты).
 - `art/palette.gd` — цвета заглушек, `data/hero_sprites.json` — какие кадры у какой анимации героя.

@@ -18,6 +18,8 @@ static func by_name(n: String) -> AudioStreamWAV:
 		"whoosh": return whoosh()
 		"fizz": return fizz()
 		"boom": return boom()
+		"creak": return creak()
+		"pickup": return pickup()
 	push_warning("Нет звука «%s»" % n)
 	return click()
 
@@ -88,6 +90,18 @@ static func boom() -> AudioStreamWAV:
 		low[0] = lerpf(low[0], rng.randf_range(-1.0, 1.0), 0.08)
 		var body := sin(TAU * (70.0 - 40.0 * k) * t) * pow(1.0 - k, 3.0)
 		return (low[0] * 2.2 * pow(1.0 - k, 1.6) + body * 0.7) * 0.8)
+
+## Скрип крепи или шатающегося потолка: низкий «и-и-ы» с дрожанием.
+static func creak() -> AudioStreamWAV:
+	return _make(0.5, func(t: float, k: float) -> float:
+		var f := 95.0 + 40.0 * sin(t * 9.0) + 15.0 * sin(t * 61.0)
+		var saw := fmod(t * f, 1.0) * 2.0 - 1.0
+		return saw * sin(PI * k) * 0.22)
+
+## Подобрал ресурс: короткое «дзинь» вверх.
+static func pickup() -> AudioStreamWAV:
+	return _make(0.12, func(t: float, k: float) -> float:
+		return sin(TAU * (700.0 + 500.0 * k) * t) * (1.0 - k) * 0.3)
 
 # Считает клип длиной seconds; fn(время, доля 0..1) → отсчёт -1..1.
 static func _make(seconds: float, fn: Callable) -> AudioStreamWAV:

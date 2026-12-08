@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/Main.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/LevelLoader.gd" id="2"]
@@ -11,19 +11,32 @@
 [ext_resource type="Script" path="res://scripts/world/DebrisSystem.gd" id="9"]
 [ext_resource type="Script" path="res://scripts/world/ExplosionSystem.gd" id="10"]
 [ext_resource type="Script" path="res://scripts/ui/Hud.gd" id="hud"]
+[ext_resource type="Script" path="res://scripts/game/Stock.gd" id="stock"]
+[ext_resource type="Script" path="res://scripts/world/Supports.gd" id="supports"]
+[ext_resource type="Script" path="res://scripts/world/StabilitySystem.gd" id="stability"]
+[ext_resource type="Script" path="res://scripts/world/ResourceDrops.gd" id="drops"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1")
 
 [node name="Level" type="Node2D" parent="."]
 script = ExtResource("2")
-level_path = "res://levels/test_r01.txt"
+level_path = "res://levels/test_r02.txt"
+
+[node name="Supports" type="Node2D" parent="."]
+script = ExtResource("supports")
 
 [node name="BlockFx" type="Node2D" parent="."]
 script = ExtResource("8")
 
 [node name="Debris" type="Node2D" parent="."]
 script = ExtResource("9")
+
+[node name="Stability" type="Node2D" parent="."]
+script = ExtResource("stability")
+
+[node name="Drops" type="Node2D" parent="."]
+script = ExtResource("drops")
 
 [node name="Gvozdev" parent="." instance=ExtResource("4")]
 
@@ -34,6 +47,9 @@ script = ExtResource("10")
 
 [node name="RubberBand" type="Node2D" parent="."]
 script = ExtResource("7")
+
+[node name="Stock" type="Node" parent="."]
+script = ExtResource("stock")
 
 [node name="Party" type="Node" parent="."]
 script = ExtResource("5")

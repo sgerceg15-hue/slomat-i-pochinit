@@ -12,7 +12,7 @@ X...............dddddddddddddd..............###................X
 X..............dddddddddddddddd.............###................X
 X..............ddwwwwwwwwwwwwdd.............###................X
 X..............ddddwddddddwdddd.............###................X
-X.....wwww.....ddddwd####dwdddd.............###................X
+X.....====.....ddddwd####dwdddd.............###................X
 X..............ddddwd####dwdddd.............###................X
 X.&.@..........ddddwd####dwdddd.............###............E...X
 XddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddX
