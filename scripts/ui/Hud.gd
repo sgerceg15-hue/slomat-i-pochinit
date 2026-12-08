@@ -2,6 +2,10 @@
 ## плюс короткое сообщение посередине, когда режим меняется.
 ## Этап 6: слева вверху общий запас — шашки, дерево, камень (значки и цифры,
 ## без слов). Число мигает, когда меняется.
+## Этап 9: под запасом — «Моральное состояние» обоих героев: лицо (4 настроения:
+## улыбка до ушей, улыбка, тревога с каплей пота, слёзы), полоска цвета каски героя.
+## При низкой морали лицо плачет, а под шкалой растёт лужица. «Уволенный» герой —
+## лицо с крестиками и часики до «приёма на работу». Только значки, без слов.
 class_name Hud
 extends CanvasLayer
 
@@ -16,6 +20,11 @@ var _stock_bar: Control
 var _blink := {}
 var budget: Budget
 var _budget_bar: Control
+var morale: Morale
+var _morale_bar: Control
+var _shake := {}
+var _puddle := 0.0
+var _time := 0.0
 
 func _ready() -> void:
 	layer = 10
@@ -91,6 +100,117 @@ func setup_budget(b: Budget) -> void:
 		_blink["fines"] = 0.6
 		_budget_bar.queue_redraw())
 
+## Этап 9: шкалы морали под запасом (слева вверху).
+func setup_morale(m: Morale) -> void:
+	morale = m
+	_morale_bar = Control.new()
+	_morale_bar.position = Vector2(6, 30)
+	_morale_bar.size = Vector2(120, 52)
+	_morale_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_morale_bar.draw.connect(_draw_morale)
+	add_child(_morale_bar)
+	morale.hurt.connect(func(h, _a, _c): _shake[h] = 0.35)
+	morale.shielded.connect(func(h, _c): _shake[h] = 0.2)
+
+## Настроение по шкале: "grin" > 75, "smile" > 50, "worried" > 25, "cry" > 0, "fired".
+static func mood(value: float, is_fired: bool = false) -> String:
+	if is_fired or value <= 0.0:
+		return "fired"
+	if value > 75.0:
+		return "grin"
+	if value > 50.0:
+		return "smile"
+	if value > 25.0:
+		return "worried"
+	return "cry"
+
+## Настроения обоих героев (для автотестов).
+func morale_moods() -> Array:
+	var out := []
+	if morale != null:
+		for h in morale.heroes:
+			out.append(mood(morale.value(h), morale.is_fired(h)))
+	return out
+
+## Глубина лужицы под шкалой (0 — нет).
+func puddle_level() -> float:
+	return _puddle
+
+func _draw_morale() -> void:
+	if morale == null:
+		return
+	var y := 0.0
+	for h in morale.heroes:
+		var v := morale.value(h)
+		var fired := morale.is_fired(h)
+		var m := mood(v, fired)
+		var sh: float = _shake.get(h, 0.0)
+		var jig := Vector2(sin(_time * 70.0) * 2.0 * sh / 0.35, 0) if sh > 0.0 else Vector2.ZERO
+		_morale_bar.draw_rect(Rect2(0, y, 104, 22), Color(Palette.OUTLINE, 0.55))
+		# Чей это герой: полоска цвета его каски слева.
+		var helmet := Palette.DEMOLISHER_HELMET if h is Demolisher else Palette.BUILDER_HELMET
+		if h.visual != null and "placeholder_helmet" in h.visual:
+			helmet = h.visual.placeholder_helmet
+		_morale_bar.draw_rect(Rect2(1, y + 1, 3, 20), helmet)
+		draw_face(_morale_bar, Vector2(15, y + 11) + jig, 8.0, m, _time)
+		# Полоска морали.
+		var bar := Rect2(27, y + 7, 72, 8)
+		_morale_bar.draw_rect(bar.grow(1), Palette.OUTLINE)
+		_morale_bar.draw_rect(bar, Color(0.2, 0.18, 0.22))
+		if fired:
+			# Часики: сколько осталось до «приёма на работу».
+			var k := 1.0 - morale.respawn_left(h) / Morale.RESPAWN_TIME
+			var c := Vector2(bar.position.x + bar.size.x / 2.0, y + 11)
+			_morale_bar.draw_circle(c, 7.0, Palette.OUTLINE)
+			_morale_bar.draw_circle(c, 6.0, Palette.WHITE)
+			_morale_bar.draw_arc(c, 3.0, -PI / 2.0, -PI / 2.0 + TAU * k, 16, Palette.FOLDER_DARK, 6.0)
+		else:
+			var col := Palette.MORALE_GOOD if v > 50.0 else (Palette.MORALE_MID if v > 25.0 else Palette.MORALE_LOW)
+			if sh > 0.0 and fmod(sh, 0.1) < 0.05:
+				col = Palette.WHITE
+			_morale_bar.draw_rect(Rect2(bar.position, Vector2(bar.size.x * v / Morale.MAX, bar.size.y)), col)
+		y += 26.0
+	# Лужица слёз под шкалой.
+	if _puddle > 0.02:
+		var p := Vector2(16, y + 2)
+		_morale_bar.draw_set_transform(p, 0.0, Vector2(1.0, 0.3))
+		_morale_bar.draw_circle(Vector2.ZERO, 14.0 * _puddle, Color(Palette.TEAR, 0.75))
+		_morale_bar.draw_circle(Vector2(-3, -2), 5.0 * _puddle, Color(1, 1, 1, 0.35))
+		_morale_bar.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+## Лицо-значок морали (рисуется и в HUD, и где понадобится ещё).
+static func draw_face(ci: CanvasItem, at: Vector2, r: float, m: String, time: float) -> void:
+	ci.draw_circle(at, r + 1.0, Palette.OUTLINE)
+	ci.draw_circle(at, r, Palette.FACE if m != "fired" else Palette.DUST)
+	var e := r * 0.38
+	match m:
+		"fired":
+			for s in [-1.0, 1.0]:
+				var c := at + Vector2(s * e, -r * 0.2)
+				ci.draw_line(c + Vector2(-2, -2), c + Vector2(2, 2), Palette.OUTLINE, 1.5)
+				ci.draw_line(c + Vector2(-2, 2), c + Vector2(2, -2), Palette.OUTLINE, 1.5)
+			ci.draw_line(at + Vector2(-r * 0.35, r * 0.45), at + Vector2(r * 0.35, r * 0.45), Palette.OUTLINE, 1.5)
+		_:
+			for s in [-1.0, 1.0]:
+				ci.draw_rect(Rect2(at + Vector2(s * e - 1.0, -r * 0.35), Vector2(2, 2.5)), Palette.OUTLINE)
+			match m:
+				"grin":
+					ci.draw_arc(at + Vector2(0, r * 0.05), r * 0.55, 0.15, PI - 0.15, 10, Palette.OUTLINE, 1.8)
+					ci.draw_line(at + Vector2(-r * 0.5, r * 0.2), at + Vector2(r * 0.5, r * 0.2), Palette.OUTLINE, 1.2)
+				"smile":
+					ci.draw_arc(at + Vector2(0, r * 0.1), r * 0.4, 0.4, PI - 0.4, 8, Palette.OUTLINE, 1.5)
+				"worried":
+					ci.draw_line(at + Vector2(-r * 0.35, r * 0.45), at + Vector2(r * 0.35, r * 0.35), Palette.OUTLINE, 1.5)
+					# Капля пота.
+					var d := at + Vector2(r * 0.85, -r * 0.6 + fmod(time * 6.0, 4.0))
+					ci.draw_circle(d, 2.0, Palette.TEAR)
+				"cry":
+					ci.draw_arc(at + Vector2(0, r * 0.75), r * 0.38, PI + 0.4, TAU - 0.4, 8, Palette.OUTLINE, 1.5)
+					# Слёзы капают.
+					for s in [-1.0, 1.0]:
+						var drop := fmod(time * 1.8 + (0.5 if s > 0 else 0.0), 1.0)
+						ci.draw_circle(at + Vector2(s * e, -r * 0.1 + drop * r * 1.4), 1.6, Palette.TEAR)
+
 func budget_text() -> String:
 	if budget == null:
 		return ""
@@ -132,6 +252,19 @@ func _draw_stock() -> void:
 		x += 48.0
 
 func _process(delta: float) -> void:
+	_time += delta
+	if _morale_bar != null:
+		for k in _shake.keys():
+			_shake[k] -= delta
+			if _shake[k] <= 0.0:
+				_shake.erase(k)
+		# Лужица растёт, пока кто-то плачет (мораль 25 и ниже), и высыхает потом.
+		var crying := false
+		for h in morale.heroes:
+			if mood(morale.value(h), morale.is_fired(h)) == "cry":
+				crying = true
+		_puddle = clampf(_puddle + delta * (0.25 if crying else -0.15), 0.0, 1.0)
+		_morale_bar.queue_redraw()
 	if not _blink.is_empty() and _stock_bar != null:
 		for k in _blink.keys():
 			_blink[k] -= delta

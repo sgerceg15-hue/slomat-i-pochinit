@@ -54,6 +54,8 @@ const EVENTS := {
 	"lit": "загорелась бочка, ящик или газ (kind: barrel, crate, gas; actor — кто поджёг)",
 	"scared": "бочка испугалась огня и отпрыгнула",
 	"chain_bonus": "цепочка от 5 звеньев: конфетти и фанфары (count)",
+	"fired": "героя «уволили» — мораль на нуле (actor — уволенный, variant)",
+	"rehired": "героя «приняли на работу» у флажка (actor)",
 }
 ## Кто реагирует (поле "a"), кроме видов предметов из Props.REACTIONS.
 const HERO_SUBJECTS := ["actor", "other", "companion", "bahlan", "gvozdev", "hero", "spot"]
@@ -182,6 +184,11 @@ func setup(lvl: LevelLoader, hero_list: Array, p: Party, prp: Props, sys: Dictio
 	if rs != null:
 		rs.rope_finished.connect(func(h): fire("rope", h.global_position, h))
 		rs.pulled_out.connect(func(h, by): fire("rescued", h.global_position, by))
+
+## Этап 9: «увольнение» и «приём на работу» (Morale) — тоже события для гэгов.
+func watch_morale(m: Morale) -> void:
+	m.fired.connect(func(h, v): fire("fired", h.global_position, h, {"variant": v}))
+	m.rehired.connect(func(h): fire("rehired", h.global_position, h))
 
 # --- Кадр --------------------------------------------------------------------
 

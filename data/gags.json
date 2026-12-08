@@ -1013,6 +1013,104 @@
 					"act": "random"
 				}
 			]
+		},
+		{
+			"id": "fired_other_cover_eyes",
+			"a": "other",
+			"b": "fired",
+			"pool": "fired_other",
+			"interrupt": true,
+			"do": [
+				{
+					"t": 0.2,
+					"pose": "cover_eyes"
+				},
+				{
+					"t": 0.3,
+					"emote": "..."
+				}
+			]
+		},
+		{
+			"id": "fired_other_look_up",
+			"a": "other",
+			"b": "fired",
+			"pool": "fired_other",
+			"interrupt": true,
+			"do": [
+				{
+					"t": 0.2,
+					"pose": "look_up"
+				},
+				{
+					"t": 0.2,
+					"emote": "?"
+				}
+			]
+		},
+		{
+			"id": "fired_other_shiver",
+			"a": "other",
+			"b": "fired",
+			"pool": "fired_other",
+			"interrupt": true,
+			"do": [
+				{
+					"t": 0.2,
+					"emote": "sweat"
+				},
+				{
+					"t": 0.3,
+					"pose": "shiver"
+				}
+			]
+		},
+		{
+			"id": "fired_other_laugh",
+			"a": "other",
+			"b": "fired",
+			"pool": "fired_other",
+			"interrupt": true,
+			"do": [
+				{
+					"t": 0.3,
+					"pose": "laugh"
+				},
+				{
+					"t": 0.3,
+					"emote": "notes"
+				}
+			]
+		},
+		{
+			"id": "rehired_proud",
+			"a": "actor",
+			"b": "rehired",
+			"pool": "rehired",
+			"always": true,
+			"do": [
+				{
+					"t": 0.6,
+					"pose": "proud"
+				}
+			]
+		},
+		{
+			"id": "rehired_dizzy",
+			"a": "actor",
+			"b": "rehired",
+			"pool": "rehired",
+			"always": true,
+			"do": [
+				{
+					"t": 0.6,
+					"pose": "dizzy"
+				},
+				{
+					"t": 0.6,
+					"emote": "stars"
+				}
+			]
 		}
 	]
 }

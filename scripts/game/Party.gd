@@ -13,6 +13,8 @@ signal active_changed(hero: Player)
 signal companion_teleported(hero: Player)
 signal band_stretched(hero: Player)
 signal stay_changed(staying: bool)
+## Этап 9: герой упал за край уровня (Morale снимает за это мораль).
+signal fell_out(hero: Player)
 
 enum Mode { SINGLE, COOP }
 
@@ -183,6 +185,8 @@ func _pressed(action: String) -> bool:
 func _rubber_band() -> void:
 	var a := heroes[0]
 	var b := heroes[1]
+	if a.fired or b.fired:
+		return
 	var dx := b.global_position.x - a.global_position.x
 	var dist := absf(dx)
 	var soft_start := max_separation_x - band_soft_zone
@@ -231,7 +235,7 @@ func band_tension() -> float:
 func _vertical_check(delta: float) -> void:
 	var a := heroes[0]
 	var b := heroes[1]
-	if absf(a.global_position.y - b.global_position.y) <= max_separation_y:
+	if a.fired or b.fired or absf(a.global_position.y - b.global_position.y) <= max_separation_y:
 		_vertical_time = 0.0
 		return
 	_vertical_time += delta
@@ -250,7 +254,7 @@ func _fall_check() -> void:
 		return
 	var bottom := level.pixel_rect().end.y + Palette.TILE * 4
 	for h in heroes:
-		if h.global_position.y <= bottom:
+		if h.global_position.y <= bottom or h.fired:
 			continue
 		var other := heroes[1 - heroes.find(h)]
 		var to := level.get_spawn("@" if h == heroes[0] else "&")
@@ -259,14 +263,27 @@ func _fall_check() -> void:
 		if other.is_on_floor() and other.global_position.y <= bottom:
 			to = other.global_position
 		_teleport(h, to)
-		if not is_coop():
-			if h == active_hero():
-				brain.reset_trail()
-			else:
-				brain.cursor = brain.trail.size()
+		_after_jump(h)
+		fell_out.emit(h)
+
+## Героя перенесло (упал за край, «принят на работу» у флажка): след напарника
+## начинается заново, чтобы «хвост» не бежал по старому пути.
+func _after_jump(h: Player) -> void:
+	if not is_coop():
+		if h == active_hero():
+			brain.reset_trail()
+		else:
+			brain.cursor = brain.trail.size()
+
+## Этап 9: герой снова в строю после «увольнения» (Morale).
+func hero_respawned(h: Player) -> void:
+	_after_jump(h)
+	_vertical_time = 0.0
 
 func _on_teleport_requested(hero: Player, to: Vector2) -> void:
 	if trapped_fn.is_valid() and trapped_fn.call(active_hero()):
+		return
+	if hero.fired or active_hero().fired:
 		return
 	_teleport(hero, to)
 	companion_teleported.emit(hero)

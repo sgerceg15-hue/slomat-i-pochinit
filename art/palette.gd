@@ -64,3 +64,17 @@ const GAS := Color("8fd16a")                # газовый карман «G»
 const DYN_CRATE := Color("9a6b3a")          # ящик с динамитом «D»
 const DYN_CRATE_DARK := Color("63421f")
 const DYNAMITE := Color("c8342b")
+
+# Этап 9: мораль, «увольнение» и «приём на работу».
+const MORALE_GOOD := Color("7bd46a")         # шкала морали: всё хорошо
+const MORALE_MID := Color("f2c230")
+const MORALE_LOW := Color("e0463c")
+const FACE := Color("f2d27a")                # лицо-значок морали
+const TEAR := Color("6cc3ff")                # слёзы и лужица у шкалы
+const CARDBOARD := Color("b98b56")           # коробка с кактусом
+const CARDBOARD_DARK := Color("8a6438")
+const STAMP_RED := Color("c8342b")           # печать-штамп «уволен» (крест)
+const STAMP_HANDLE := Color("6b4a2f")
+const PAPER := Color("f4efe6")               # бумажный самолётик
+const FOLDER := Color("e0b04a")              # папка «личное дело» (приём на работу)
+const FOLDER_DARK := Color("a87a24")
