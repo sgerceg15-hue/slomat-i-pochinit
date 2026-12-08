@@ -145,7 +145,7 @@ func _finish_job() -> void:
 	var calm: Array = []
 	for c in level.cells:
 		var t: String = level.cells[c]
-		if not Blocks.is_breakable(t):
+		if not Blocks.is_breakable(t) or level.is_protected(c):
 			continue
 		if not supported.has(c) and not shaking.has(c):
 			shaking[c] = shake_time
@@ -224,10 +224,12 @@ func collapse(c: Vector2i) -> void:
 		return
 	shaking.erase(c)
 	level.remove_cell(c)
+	# Этап 6б: блок, поставленный героями, ресурсов не даёт (антиэксплойт).
+	var gives := level.yields_on_break(c)
 	supports.check_footing(c)
 	if debris != null:
 		debris.release_above(c)
-	falling.append({"type": t, "pos": Vector2(c) * Palette.TILE, "vy": 0.0, "hit": []})
+	falling.append({"type": t, "pos": Vector2(c) * Palette.TILE, "vy": 0.0, "hit": [], "yield": gives})
 	collapsed.emit(c, t)
 
 # --- Падающие блоки ----------------------------------------------------------------
@@ -287,7 +289,7 @@ func _land(f: Dictionary, below: Vector2i) -> void:
 			var sz := Vector2(randi_range(6, 11), randi_range(5, 9))
 			debris.spawn(f.type, center + Vector2(randf_range(-10, 10), randf_range(-4, 8)), sz,
 				Vector2(randf_range(-120, 120), randf_range(-160, -60)))
-	if drops != null:
+	if drops != null and f.get("yield", true):
 		drops.drop(f.type, center)
 	_sfx.play("crumble", randf_range(0.8, 1.0))
 	landed.emit(below, f.type)
@@ -393,7 +395,7 @@ class FillJob:
 		var t := level.block_type(c)
 		if t == "":
 			return
-		if t == "bedrock" or c.y >= level.size_tiles.y - 1 or (_pass == 1 and zones.has(c)):
+		if Blocks.is_anchor(t) or level.is_protected(c) or c.y >= level.size_tiles.y - 1 or (_pass == 1 and zones.has(c)):
 			_offer(c, 0)
 
 	func _visit(c: Vector2i) -> void:
@@ -409,7 +411,7 @@ class FillJob:
 		var t := level.block_type(c)
 		if t == "":
 			return
-		if t == "bedrock":
+		if Blocks.is_anchor(t) or level.is_protected(c):
 			s = 0
 		elif s > int(SPAN.get(t, 99)):
 			return

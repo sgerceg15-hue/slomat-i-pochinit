@@ -3,6 +3,9 @@
 ## Этап 4: трещины блоков, обломки, взрывы; кирка и динамит.
 ## Этап 6: общий запас (Stock), крепи/мосты/лестницы (Supports), устойчивость
 ## и обрушение (StabilitySystem), ресурсы из обломков (ResourceDrops).
+## Этап 6б: защита от блокировки и экономика — гарантированный запас комнаты
+## (required_budget), аварийные ящики «R», монеты и штрафы (Budget), верёвка
+## из ямы и спасение напарника (Rescue). Правила сохранения — docs/decisions.md.
 ## F3 — начать комнату заново, F4 — следующая тестовая комната.
 extends Node2D
 
@@ -10,6 +13,14 @@ extends Node2D
 const ROOMS := ["res://levels/test_r02.txt", "res://levels/test_r01.txt", "res://levels/test_r00.txt"]
 ## Комната, выбранная кнопкой F4 (переживает перезапуск сцены).
 static var room_override := ""
+## Этап 6б. Запас, с которым команда пришла в следующую комнату (F4 / выход);
+## пусто — запаса нет, берётся стартовый запас комнаты.
+static var carry_stock := {}
+## Запас на момент входа в комнату: перезапуск (F3) возвращает именно его.
+static var entry_path := ""
+static var entry_stock := {}
+## Следующая загрузка сцены — перезапуск той же комнаты.
+static var restarting := false
 
 @onready var level: LevelLoader = $Level
 @onready var bahlan: Player = $Bahlan
@@ -24,6 +35,9 @@ static var room_override := ""
 @onready var supports: Supports = $Supports
 @onready var stability: StabilitySystem = $Stability
 @onready var drops: ResourceDrops = $Drops
+@onready var budget: Budget = $Budget
+@onready var crates: SupplyCrates = $Crates
+@onready var rescue: Rescue = $Rescue
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Palette.BACKGROUND)
@@ -36,7 +50,7 @@ func _ready() -> void:
 	band.party = party
 	camera.set_level_rect(level.pixel_rect())
 	camera.snap()
-	stock.reset(level.meta.get("start_resources", {}))
+	_enter_room()
 	$Hud.setup(party)
 	$Hud.setup_stock(stock)
 	block_fx.setup(level)
@@ -52,11 +66,60 @@ func _ready() -> void:
 	for h in heroes:
 		if h is Miner:
 			h.setup_tools(level, explosions, stock, supports)
+	# Этап 6б.
+	budget.setup(level, heroes)
+	$Hud.setup_budget(budget)
+	crates.setup(level, stock, budget, heroes, required_budget())
+	rescue.setup(level, supports, stability, [bahlan, gvozdev] as Array[Player])
+	for h in heroes:
+		if h is Miner:
+			h.rescue = rescue
+	# Штрафы — только для рейтинга: обрушение и порча построенного.
+	stability.collapsed.connect(func(_c, _t): budget.fine("collapse"))
+	supports.broken.connect(func(kind, _cells):
+		if kind != "fragile":
+			budget.fine("property"))
+
+## Минимум материалов для основного маршрута комнаты ("required_budget" в .json).
+func required_budget() -> Dictionary:
+	return level.meta.get("required_budget", {})
+
+## Запас при входе в комнату (docs/decisions.md, этап 6б):
+##   перезапуск (F3) — ровно тот запас, с которым вошли в комнату;
+##   переход из другой комнаты — принесённый запас;
+##   первая комната — стартовый запас комнаты ("start_resources").
+## Затем запас пополняется до required_budget (но не выше).
+func _enter_room() -> void:
+	var path := level.level_path
+	if restarting and entry_path == path:
+		stock.reset(entry_stock)
+	else:
+		if carry_stock.is_empty():
+			stock.reset(level.meta.get("start_resources", {}))
+		else:
+			stock.reset(carry_stock)
+		stock.top_up(required_budget())
+		entry_path = path
+		entry_stock = stock.snapshot()
+	restarting = false
+	carry_stock = {}
+
+## F3: комната целиком возвращается в начальное состояние, запас — как при входе,
+## штрафы и монеты комнаты обнуляются.
+func restart_room() -> void:
+	restarting = true
+	get_tree().reload_current_scene()
+
+## F4 (позже — выход «E»): следующая комната, запас переносится с собой.
+func next_room() -> void:
+	var cur := room_override if room_override != "" else level.level_path
+	room_override = ROOMS[(ROOMS.find(cur) + 1) % ROOMS.size()]
+	carry_stock = stock.snapshot()
+	restarting = false
+	get_tree().reload_current_scene()
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("restart_room"):
-		get_tree().reload_current_scene()
+		restart_room()
 	elif Input.is_action_just_pressed("next_room"):
-		var cur := room_override if room_override != "" else level.level_path
-		room_override = ROOMS[(ROOMS.find(cur) + 1) % ROOMS.size()]
-		get_tree().reload_current_scene()
+		next_room()

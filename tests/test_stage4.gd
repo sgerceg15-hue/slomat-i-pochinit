@@ -446,5 +446,12 @@ func _test_room_wall() -> void:
 	while bahlan.global_position.x < exit_x and t < 40 * 60:
 		await frames(1)
 		t += 1
+	# Этап 6б: пол под выходом не ломается. Если Бахлан прокопался в ямку
+	# у самого выхода, он выпрыгивает из неё.
+	if bahlan.global_position.x < exit_x:
+		Input.action_press("p1_jump")
+		while bahlan.global_position.x < exit_x and t < 45 * 60:
+			await frames(1)
+			t += 1
 	release_all()
 	check(bahlan.global_position.x >= exit_x, "Бахлан дошёл до выхода за %.1f с" % (t / 60.0))

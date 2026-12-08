@@ -20,13 +20,15 @@ const SOLID_TILES := {
 	"#": ["stone", Palette.STONE, Palette.STONE_DARK],
 	"w": ["wood", Palette.WOOD, Palette.WOOD_DARK],
 	"X": ["bedrock", Palette.BEDROCK, Palette.BEDROCK_DARK],
+	"M": ["mechanism", Palette.MECHANISM, Palette.MECHANISM_DARK],
 }
 
 ## Символы, которые понадобятся на следующих этапах. Пока их просто пропускаем
 ## (без предупреждений), чтобы уровни можно было рисовать заранее.
 ## Крепи «^», мосты «=» и лестницы «H» тоже попадают в markers: их строит
 ## scripts/world/Supports.gd (этап 6).
-const FUTURE_SYMBOLS := "BTCEKASP=^GRMH"
+## «$» — отчётная монета (этап 6б), «R» — аварийный ящик снабжения.
+const FUTURE_SYMBOLS := "BTCEKASP=^GRH$"
 
 @export_file("*.txt") var level_path := "res://levels/test_r00.txt"
 
@@ -41,6 +43,15 @@ var damage_hp := {}
 ## Прочие метки (выход, чекпоинты и т. д.): символ → массив клеток.
 var markers := {}
 var meta := {}
+## Этап 6б, защита от блокировки: клетки, которые не ломаются ничем
+## (пол под выходом «E» и под аварийным ящиком «R»). Как и коренная порода,
+## они служат опорой для устойчивости.
+var protected := {}
+## Этап 6б, антиэксплойт: блоки, поставленные героями (а не нарисованные в уровне).
+## Их разрушение ресурсов не даёт.
+var built := {}
+## Клетки, где последний разрушенный блок был поставлен героями.
+var _removed_built := {}
 ## Счётчик изменений блоков: растёт при каждом разрушении или установке блока.
 ## По нему StabilitySystem понимает, что пора пересчитать устойчивость.
 var revision := 0
@@ -82,6 +93,7 @@ func load_from_text(text: String) -> void:
 		for x in line.length():
 			_place(line[x], Vector2i(x, y))
 	size_tiles = Vector2i(width, rows.size())
+	_protect_key_floors()
 	queue_redraw()
 	level_loaded.emit()
 
@@ -92,6 +104,11 @@ func _draw() -> void:
 		var r := Rect2(Vector2(cell) * T + Vector2(4, -T + 4), Vector2(T - 8, T * 2 - 4))
 		draw_rect(r, Palette.EXIT.darkened(0.6))
 		draw_rect(r, Palette.EXIT, false, 3.0)
+	# Неразрушимый пол под выходом и ящиком: по углам заклёпки.
+	for cell in protected:
+		var o := Vector2(cell) * T
+		for k in [Vector2(5, 5), Vector2(T - 7, 5), Vector2(5, T - 7), Vector2(T - 7, T - 7)]:
+			draw_rect(Rect2(o + k, Vector2(3, 3)), Palette.MECHANISM.lightened(0.35))
 
 ## Размер уровня в пикселях.
 func pixel_rect() -> Rect2:
@@ -122,6 +139,27 @@ func _place(ch: String, cell: Vector2i) -> void:
 		return
 	push_warning("Неизвестный символ «%s» в уровне, клетка %s" % [ch, cell])
 
+# --- Защита от блокировки (этап 6б) ------------------------------------------
+
+## Пол под выходом и под аварийным ящиком не ломается: к ним всегда можно подойти.
+func _protect_key_floors() -> void:
+	for sym in ["E", "R"]:
+		for cell in markers.get(sym, []):
+			for dy in range(1, size_tiles.y):
+				var below: Vector2i = cell + Vector2i(0, dy)
+				if cells.has(below):
+					protected[below] = true
+					break
+
+func is_protected(cell: Vector2i) -> bool:
+	return protected.has(cell)
+
+## Даст ли ресурсы разрушение блока, только что убранного из клетки cell:
+## нет, если блок поставили герои (ремонт). Каждый блок разрушается один раз,
+## поэтому и ресурсы за него выдаются один раз.
+func yields_on_break(cell: Vector2i) -> bool:
+	return not _removed_built.has(cell)
+
 # --- Разрушение блоков (этап 4) ----------------------------------------------
 
 ## Клетка, в которой лежит точка мира.
@@ -143,7 +181,7 @@ func block_hp(cell: Vector2i) -> int:
 	if not cells.has(cell):
 		return 0
 	var t: String = cells[cell]
-	if not Blocks.is_breakable(t):
+	if not Blocks.is_breakable(t) or protected.has(cell):
 		return -1
 	return damage_hp.get(cell, Blocks.max_hp(t))
 
@@ -152,7 +190,7 @@ func damage_cell(cell: Vector2i, amount: int, cause: String = "pickaxe", from: V
 	if not cells.has(cell) or amount <= 0:
 		return false
 	var t: String = cells[cell]
-	if not Blocks.is_breakable(t):
+	if not Blocks.is_breakable(t) or protected.has(cell):
 		block_resisted.emit(cell, t)
 		return false
 	var hp := block_hp(cell) - amount
@@ -166,17 +204,27 @@ func damage_cell(cell: Vector2i, amount: int, cause: String = "pickaxe", from: V
 
 ## Убирает блок без эффектов (сам сигнал не шлёт).
 func remove_cell(cell: Vector2i) -> void:
+	if built.has(cell):
+		built.erase(cell)
+		_removed_built[cell] = true
+	else:
+		_removed_built.erase(cell)
 	cells.erase(cell)
 	damage_hp.erase(cell)
 	tile_layer.erase_cell(cell)
 	revision += 1
 
 ## Ставит целый блок типа type_name (например, "dirt") в клетку.
-func set_block(cell: Vector2i, type_name: String) -> void:
+## by_heroes — блок поставили герои (ремонт): при разрушении он ресурсов не даст.
+func set_block(cell: Vector2i, type_name: String, by_heroes: bool = false) -> void:
 	var ch: String = Blocks.def(type_name).get("symbol", "")
 	if not _atlas_index.has(ch):
 		return
 	cells[cell] = type_name
+	if by_heroes:
+		built[cell] = true
+	else:
+		built.erase(cell)
 	damage_hp.erase(cell)
 	tile_layer.set_cell(cell, 0, Vector2i(_atlas_index[ch], 0))
 	revision += 1
@@ -185,6 +233,9 @@ func _clear() -> void:
 	revision += 1
 	damage_hp.clear()
 	cells.clear()
+	protected.clear()
+	built.clear()
+	_removed_built.clear()
 	spawns.clear()
 	markers.clear()
 	if tile_layer:

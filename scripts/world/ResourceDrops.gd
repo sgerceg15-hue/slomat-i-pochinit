@@ -35,7 +35,9 @@ func setup(lvl: LevelLoader, sup: Supports, st: Stock, hero_list: Array) -> void
 	z_index = 3
 	_sfx = SfxBank.new().setup(["pickup"], -8.0)
 	add_child(_sfx)
-	level.block_broken.connect(func(cell, t, _cause, _from): drop(t, level.cell_center(cell)))
+	level.block_broken.connect(func(cell, t, _cause, _from):
+		if level.yields_on_break(cell):
+			drop(t, level.cell_center(cell)))
 
 ## Блок типа type_name разрушен в точке at: выбросить его ресурсы.
 func drop(type_name: String, at: Vector2) -> void:

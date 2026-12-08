@@ -38,6 +38,8 @@ signal build_failed
 
 var explosions: ExplosionSystem
 var stock: Stock
+## Этап 6б: если рядом застрял напарник, «строить» означает «тянуть его» (Rescue.gd).
+var rescue: Rescue
 var sticks: Array[Dynamite] = []
 
 var _swing_cd := 0.0
@@ -92,7 +94,8 @@ func _use_tools(delta: float) -> void:
 			_fail()  # шашки кончились: «!»
 
 	if tool_pressed("build") and supports != null:
-		_build()
+		if rescue == null or rescue.rescue_target(self) == null:
+			_build()
 
 ## Что строит герой по кнопке «строить». Переопределяют наследники.
 func _build() -> void:

@@ -60,7 +60,7 @@ func _damage_blocks(at: Vector2, radius: float) -> void:
 		return
 	for c in cells_in_radius(at, radius):
 		var t := level.block_type(c)
-		if t == "" or not Blocks.is_breakable(t):
+		if t == "" or not Blocks.is_breakable(t) or level.is_protected(c):
 			continue
 		var hp := level.block_hp(c) - Blocks.EXPLOSION_DAMAGE
 		if hp > 0:

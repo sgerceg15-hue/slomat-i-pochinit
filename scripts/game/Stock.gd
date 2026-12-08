@@ -21,6 +21,35 @@ func reset(start: Dictionary = {}) -> void:
 		amounts[k] = int(start.get(k, DEFAULT_START[k]))
 		changed.emit(k, amounts[k])
 
+## Пополнить запас до минимума minimum (по каждому ресурсу), но не выше:
+## чего и так хватает — не трогаем. Возвращает, сколько чего добавлено.
+## Так работают вход в комнату (required_budget) и аварийный ящик «R».
+func top_up(minimum: Dictionary) -> Dictionary:
+	var added := {}
+	for k in KINDS:
+		var need := int(minimum.get(k, 0)) - count(k)
+		if need > 0:
+			add(k, need)
+			added[k] = need
+	return added
+
+## Не хватает ли чего-нибудь до минимума.
+func below(minimum: Dictionary) -> bool:
+	for k in KINDS:
+		if count(k) < int(minimum.get(k, 0)):
+			return true
+	return false
+
+## Копия запаса (для перехода между комнатами и перезапуска).
+func snapshot() -> Dictionary:
+	return amounts.duplicate()
+
+func total() -> int:
+	var n := 0
+	for k in KINDS:
+		n += count(k)
+	return n
+
 func count(kind: String) -> int:
 	return int(amounts.get(kind, 0))
 

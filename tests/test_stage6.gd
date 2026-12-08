@@ -605,6 +605,8 @@ func _test_room_pillar_no_props() -> void:
 
 func _test_room_pillar_with_prop() -> void:
 	print("Комната «Подпорки»: сначала крепь, потом столб:")
+	# Этап 6б: у старта аварийный ящик — уводим Бахлана, чтобы ящик не вернул дерево.
+	bahlan.teleport(Vector2(12.5 * T, FLOOR_Y))
 	await as_gvozdev(20.0, -1)
 	await tap("p1_build")
 	check(supports.props.size() == 2 and supports.prop_at(Vector2i(19, 11)).size() > 0, "Гвоздев поставил крепь у столба")

@@ -17,6 +17,10 @@ const DEFS := {
 				"color": Palette.STONE, "dark": Palette.STONE_DARK},
 	"bedrock": {"symbol": "X", "hp": -1, "weight": 3.0, "debris": 0, "sound": "clink",
 				"color": Palette.BEDROCK, "dark": Palette.BEDROCK_DARK},
+	# Этап 6б: неразрушимый ключевой механизм «M» (лифт, дверь выхода, рычаг основного
+	# маршрута). Не ломается ничем и, как коренная порода, служит опорой.
+	"mechanism": {"symbol": "M", "hp": -1, "weight": 3.0, "debris": 0, "sound": "clink",
+				"color": Palette.MECHANISM, "dark": Palette.MECHANISM_DARK},
 }
 
 ## Урон одного удара кирки Бахлана.
@@ -33,3 +37,7 @@ static func max_hp(type_name: String) -> int:
 
 static func is_breakable(type_name: String) -> bool:
 	return max_hp(type_name) > 0
+
+## Опора для устойчивости: коренная порода и ключевые механизмы.
+static func is_anchor(type_name: String) -> bool:
+	return type_name == "bedrock" or type_name == "mechanism"
