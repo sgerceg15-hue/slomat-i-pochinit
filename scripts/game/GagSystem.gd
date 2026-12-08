@@ -9,6 +9,8 @@
 ##    "big": true (крупный гэг: пока он идёт, другие крупные не начинаются),
 ##    "always": true (механика, а не шутка: срабатывает, даже если герой занят),
 ##    "interrupt": true (важный гэг: может перебить текущую реакцию героя),
+##    "also": true (этап 14: реакция второго героя — играет, даже если на это событие
+##                  уже отреагировал другой герой; для неактивного напарника),
 ##    "do": [{"t": задержка, "who": "subject" | "actor" | "other",
 ##            "emote" | "pose" | "act" | "helmet" | "react" | "fx" | "sound": ...}, ...]}
 ## Правила, чтобы гэги не накладывались:
@@ -90,6 +92,11 @@ const EVENTS := {
 	"boss_wall": "этап 13: босс врезался в стену и трясёт головой (actor — ближайший)",
 	"boss_hit": "этап 13: попадание по боссу (actor — кто ударил, иначе ближайший)",
 	"boss_defeated": "этап 13: босс побеждён (actor — ближайший)",
+	"boosted": "этап 14: взрыв подбросил героя на платформу выше (actor — подброшенный, height_tiles)",
+	"lift_stuck": "этап 14: лифт «на согласовании» застрял между этажами, играет музыка (actor — активный герой)",
+	"lift_drop": "этап 14: застрявший лифт ухнул вниз и поехал дальше (actor — активный герой)",
+	"barrel_race": "этап 14: две бочки горят разом — кто взорвётся первой (actor — кто поджёг вторую)",
+	"index_max": "этап 15: «Индекс Обрушения» на максимуме — внеплановое обрушение (actor — активный герой)",
 }
 ## Кто реагирует (поле "a"), кроме видов предметов из Props.REACTIONS.
 const HERO_SUBJECTS := ["actor", "other", "companion", "bahlan", "gvozdev", "hero", "spot"]
@@ -120,6 +127,8 @@ var _booms: Array = []
 var _air := {}
 var _sfx: SfxBank
 var _last_by: Node = null
+## Этап 14: откуда героя отбросило взрывом (id героя → y ног), для события boosted.
+var _knock_from := {}
 
 func _ready() -> void:
 	load_data(data_path)
@@ -163,7 +172,10 @@ func setup(lvl: LevelLoader, hero_list: Array, p: Party, prp: Props, sys: Dictio
 			h.add_child(acts)
 		acts.setup(h, idle_sets.get(String(h.name).to_lower(), []), float(settings.idle_after), Vector2(gap[0], gap[1]))
 		acts.act_started.connect(func(_a, _idle): since_gag = 0.0)
-		h.knocked.connect(func(_v): fire("knocked", h.global_position, h))
+		h.knocked.connect(func(_v):
+			if not _knock_from.has(h.get_instance_id()):
+				_knock_from[h.get_instance_id()] = {"y": h.global_position.y, "t": _time}
+			fire("knocked", h.global_position, h))
 		h.landed.connect(func(): _on_landed(h))
 		if h is Miner:
 			h.dynamite_thrown.connect(func(_s): fire("fuse", h.global_position, h))
@@ -209,6 +221,7 @@ func setup(lvl: LevelLoader, hero_list: Array, p: Party, prp: Props, sys: Dictio
 	if exs != null:
 		exs.lit.connect(func(kind, at, by): fire("lit", at, by, {"kind": kind}))
 		exs.scared.connect(func(at): fire("scared", at, null))
+		exs.race.connect(func(at, by): fire("barrel_race", at, by))
 	var chf: ChainReaction = sys.get("chain")
 	if chf != null:
 		# Автор цепочки — тот, кто устроил последний взрыв (шашку бросил или бочку поджёг).
@@ -237,6 +250,7 @@ func _physics_process(delta: float) -> void:
 		if h.is_on_floor() or h.climbing or h.frozen:
 			if h.climbing or h.frozen:
 				_air.erase(k)
+				_knock_from.erase(k)
 		else:
 			_air[k] = minf(_air.get(k, h.global_position.y), h.global_position.y)
 	# Отложенные шаги гэгов.
@@ -256,6 +270,13 @@ func _physics_process(delta: float) -> void:
 
 func _on_landed(h: Player) -> void:
 	var k: int = h.get_instance_id()
+	# Этап 14 (GDD 7K-1): взрыв «подкинул» героя на платформу выше.
+	if _knock_from.has(k):
+		var from: Dictionary = _knock_from[k]
+		var up: float = (float(from.y) - h.global_position.y) / Palette.TILE
+		_knock_from.erase(k)
+		if up >= 1.5 and _time - float(from.t) <= 4.0:
+			fire("boosted", h.global_position, h, {"height_tiles": up})
 	if not _air.has(k):
 		return
 	var height: float = (h.global_position.y - _air[k]) / Palette.TILE
@@ -299,7 +320,7 @@ func fire(event: String, at: Vector2, actor: Node = null, data: Dictionary = {})
 			continue
 		var is_hero: bool = HERO_SUBJECTS.has(g.a) and g.a != "spot"
 		var always: bool = g.get("always", false)
-		if is_hero and hero_done and not always:
+		if is_hero and hero_done and not always and not g.get("also", false):
 			continue
 		var subjects := _subjects(g, at, actor, data)
 		var any := false

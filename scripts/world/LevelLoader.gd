@@ -66,7 +66,7 @@ const SOLID_TILES := {
 ## (scripts/world/Caves.gd).
 ## Этап 12в: N дверь кабинета, U унитаз-трон, J кресло, % заготовка капкана (scripts/world/Offices.gd).
 ## Этап 13: * босс Крот-Прораб, 0 глыба в потолке (scripts/world/Boss.gd).
-const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD~nekvuzFYWgsfjxQNUJ%*0"
+const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD~nekvuzFYWgsfjxQNUJ%*0y"
 
 @export_file("*.tmj", "*.txt") var level_path := "res://levels/test_r00.tmj"
 

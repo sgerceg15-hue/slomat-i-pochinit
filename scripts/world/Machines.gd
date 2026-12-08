@@ -75,6 +75,11 @@ const LIFT_WRONG := 50.0
 const LIFT_WRONG_DEPTH := 2   # клеток вниз «не туда»
 const LIFT_WRONG_PAUSE := 0.9
 const LIFT_BLOWN_SPEED := 320.0
+## Этап 14 (GDD 7K-7): согласованный лифт один раз застревает посередине шахты,
+## играет «лифтовая музыка» (нотки), потом кабина ухает вниз и едет дальше.
+const LIFT_STUCK_TIME := 1.6
+const LIFT_SAG := 0.6         # клеток вниз, когда «ухнул»
+const LIFT_SAG_SPEED := 260.0
 const LIFT_DEFAULT_HEIGHT := 8
 const BRAKE_PAD := 12.0
 
@@ -133,7 +138,7 @@ func setup(lvl: LevelLoader, hero_list: Array, p: Party, ex: ExplosionSystem, bu
 	supports = sup
 	z_index = 3
 	_sfx = SfxBank.new().setup(["click", "thud", "knock", "ding", "whistle", "pop", "pickup", "boing",
-		"creak", "fizz", "whoosh", "clink", "squeak", "slide"], -6.0)
+		"creak", "fizz", "whoosh", "clink", "squeak", "slide", "stamp"], -6.0)
 	add_child(_sfx)
 	for cell in level.markers.get("F", []):
 		var pr: Dictionary = level.object_props.get(cell, {})
@@ -237,7 +242,7 @@ func stamp(d: Dictionary, force: int = -1) -> void:
 	d.t = 0.0
 	d.ok = ok
 	d.stamp_x = needle_pos(d)
-	_sfx.play("thud", 1.2)
+	_sfx.play("stamp", 1.0)
 
 func _finish_stamp(d: Dictionary) -> void:
 	var h: Player = d.hero
@@ -255,10 +260,23 @@ func _finish_stamp(d: Dictionary) -> void:
 		var fm := _nearest_foreman(d.pos)
 		# Варианты провала по очереди; без прораба рядом — только «сгорел».
 		d.variant = "plane" if (not fm.is_empty() and int(d.fails) % 2 == 1) else "burn"
+		# Этап 14 (GDD 7K-19): каждый второй «сгоревший» провал — вместо бланка
+		# на подавшего падает огромный штамп «отказ».
+		if d.variant == "burn":
+			d.burns = int(d.get("burns", 0)) + 1
+			if int(d.burns) % 2 == 0:
+				d.variant = "stamp"
 		if d.variant == "plane":
 			_sfx.play("whoosh", 1.3)
 			bits.append({"kind": "plane", "pos": d.pos + Vector2(0, -70), "from": d.pos + Vector2(0, -70),
 				"e": fm, "vel": Vector2.ZERO, "t": 0.0, "life": 1.1})
+		elif d.variant == "stamp":
+			_sfx.play("whoosh", 0.8)
+			var target: Vector2 = h.global_position if is_instance_valid(h) else d.pos
+			bits.append({"kind": "bigstamp", "pos": target + Vector2(0, -T * 5), "vel": Vector2.ZERO,
+				"t": 0.0, "life": 1.6, "land": target.y - 62.0, "hero": h})
+			if budget != null:
+				budget.fine("form")
 		else:
 			_sfx.play("fizz", 0.8)
 			for i in 8:
@@ -562,6 +580,29 @@ func _tick_lift(l: Dictionary, delta: float) -> void:
 			_move_lift(l, l.top_y, spd, delta)
 			if is_equal_approx(l.y, l.top_y):
 				_arrive(l)
+			elif l.mode == "approved" and not l.get("stuck_done", false) \
+					and l.y <= (float(l.home_y) + float(l.top_y)) / 2.0:
+				l.state = "stuck"
+				l.stuck_done = true
+				l.t = 0.0
+				l.sag_to = l.y + LIFT_SAG * T
+				_sfx.play("click", 0.7)
+				_fire_lift_gag(l, "lift_stuck")
+		"stuck":
+			# Висит между этажами, из кабины плывут нотки «лифтовой музыки».
+			if fmod(l.t, 0.35) < delta:
+				bits.append({"kind": "note", "pos": Vector2(l.x + randf_range(-30, 30), l.y - T * 2.2),
+					"vel": Vector2(randf_range(-10, 10), -40), "t": 0.0, "life": 1.0})
+			if l.t >= LIFT_STUCK_TIME:
+				l.state = "sag"
+				_sfx.play("whoosh", 0.7)
+		"sag":
+			_move_lift(l, l.sag_to, LIFT_SAG_SPEED, delta)
+			if is_equal_approx(l.y, l.sag_to):
+				l.state = "up"
+				l.bump = 0.4
+				_sfx.play("thud", 0.8)
+				_fire_lift_gag(l, "lift_drop")
 		"top":
 			# Наверху пусто, а внизу кто-то остался — спускаемся за ним.
 			if _someone_below(l) and _nobody_on(l):
@@ -575,6 +616,10 @@ func _tick_lift(l: Dictionary, delta: float) -> void:
 				l.mode = "call"
 				l.at_top = false
 				_sfx.play("ding", 1.1)
+
+func _fire_lift_gag(l: Dictionary, event: String) -> void:
+	if gags != null and party != null and not l.riders.is_empty():
+		gags.fire(event, l.riders[0].global_position, party.active_hero())
 
 func _all_aboard(l: Dictionary) -> bool:
 	if party == null:
@@ -719,6 +764,19 @@ func _tick_bits(delta: float) -> void:
 						break
 				if hit or level.is_solid(level.world_to_cell(b.pos + Vector2(0, 3))):
 					continue
+			"bigstamp":
+				if b.pos.y < b.land:
+					b.vel.y = minf(b.vel.y + 1400.0 * delta, 900.0)
+					b.pos += b.vel * delta
+					if b.pos.y >= b.land:
+						b.pos.y = b.land
+						_sfx.play("stamp", 0.7)
+						var sh: Player = b.hero if is_instance_valid(b.get("hero")) else null
+						if sh != null and gags != null:
+							gags.fire("bonk", sh.global_position, sh, {"by": "stamp"})
+			"note":
+				b.pos += b.vel * delta
+				b.pos.x += sin(b.t * 9.0) * 0.6
 			"check":
 				if b.pos.y < b.land:
 					b.vel.y = minf(b.vel.y + 900.0 * delta, 600.0)
@@ -1007,8 +1065,11 @@ func _draw_lift(l: Dictionary) -> void:
 		"ready":
 			var b := absf(sin(_time * 5.0)) * 2.0
 			draw_colored_polygon(PackedVector2Array([panel + Vector2(0, -7 - b), panel + Vector2(-6, 2 - b), panel + Vector2(6, 2 - b)]), Palette.MORALE_GOOD)
-		"wrong_down", "wrong_pause":
+		"wrong_down", "wrong_pause", "sag":
 			draw_colored_polygon(PackedVector2Array([panel + Vector2(0, 7), panel + Vector2(-6, -2), panel + Vector2(6, -2)]), Palette.NO_BLAST)
+		"stuck":
+			# Застрял: лампочка мигает красным и жёлтым.
+			draw_circle(panel, 5, Palette.NO_BLAST if fmod(_time * 4.0, 1.0) < 0.5 else Palette.WARNING)
 		_:
 			draw_circle(panel, 5, Palette.MORALE_GOOD)
 
@@ -1042,6 +1103,22 @@ func _draw_bit(b: Dictionary) -> void:
 			draw_polyline(PackedVector2Array([p + Vector2(10 * d, 0), p + Vector2(-8 * d, -6), p + Vector2(-4 * d, 0), p + Vector2(-8 * d, 5), p + Vector2(10 * d, 0)]), Palette.OUTLINE, 1.0)
 		"ash":
 			draw_rect(Rect2(b.pos, Vector2(3, 3)), Palette.OUTLINE.lightened(0.2))
+		"note":
+			# Нотка «лифтовой музыки».
+			var c := Color(Palette.WHITE, clampf(1.0 - b.t / float(b.life), 0.0, 1.0))
+			draw_circle(b.pos, 3.0, c)
+			draw_line(b.pos + Vector2(2.5, 0), b.pos + Vector2(2.5, -10), c, 1.5)
+			draw_line(b.pos + Vector2(2.5, -10), b.pos + Vector2(7, -7), c, 1.5)
+		"bigstamp":
+			# Огромный штамп «отказ»: ручка, колодка, красный крест на подошве.
+			var p: Vector2 = b.pos
+			var a := clampf((float(b.life) - b.t) * 3.0, 0.0, 1.0)
+			draw_rect(Rect2(p + Vector2(-5, -30), Vector2(10, 16)), Color(Palette.STAMP_HANDLE, a))
+			draw_circle(p + Vector2(0, -32), 8.0, Color(Palette.STAMP_HANDLE, a))
+			draw_rect(Rect2(p + Vector2(-22, -14), Vector2(44, 14)).grow(1), Color(Palette.OUTLINE, a))
+			draw_rect(Rect2(p + Vector2(-22, -14), Vector2(44, 14)), Color(Palette.STAMP_RED, a))
+			draw_line(p + Vector2(-8, -12), p + Vector2(8, -2), Color(Palette.WHITE, a), 2.0)
+			draw_line(p + Vector2(8, -12), p + Vector2(-8, -2), Color(Palette.WHITE, a), 2.0)
 		"tape":
 			var p: Vector2 = b.pos
 			var r: float = b.t * b.spin

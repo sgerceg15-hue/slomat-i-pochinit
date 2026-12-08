@@ -9,9 +9,12 @@
 ## Выход — жёлтый проём. В одиночной игре достаточно войти в него активным героем:
 ## напарник «пуф» появляется рядом (маршрут дважды проходить не надо).
 ## В кооперативе нужны оба: первый ждёт в проёме, проём светится наполовину.
-## Затем герои замирают, экран темнеет и на 2,5 с показывается маленький
-## отчёт на пиктограммах (звёзды, монеты, штрафы). После последней комнаты
-## прототипа — солнце (выбрались наверх) и сумма звёзд.
+## Затем герои замирают, экран темнеет и показывается отчёт на пиктограммах.
+## Этап 15: отчёт об эффективности (GDD 7D) — столбик «обрушено» против плана,
+## осыпающиеся звёзды, монеты, штрафы, секреты, печать; правила — ReportLogic,
+## рисунок — ReportCard, тайминги — data/ui.json (report). План комнаты — свойство
+## "plan" в Tiled (сколько блоков обрушить), иначе report.plan_default.
+## После последней комнаты — солнце (выбрались наверх) и сумма звёзд.
 class_name RoomFlow
 extends Node2D
 
@@ -53,6 +56,10 @@ var _door_half := 0.0
 var _sfx: SfxBank
 var _overlay: CanvasLayer
 var _card: Control
+## Этап 15: сколько блоков разрушено в комнате (для отчёта) и сам отчёт.
+var destroyed := 0
+var report: ReportLogic
+var _report_cfg := {}
 
 func setup(lvl: LevelLoader, p: Party, bud: Budget) -> void:
 	level = lvl
@@ -63,7 +70,9 @@ func setup(lvl: LevelLoader, p: Party, bud: Budget) -> void:
 		checkpoints.append({"cell": cell, "pos": Vector2((cell.x + 0.5) * T, (cell.y + 1) * T), "raised": false, "t": 0.0})
 	for cell in level.markers.get("E", []):
 		exits.append({"cell": cell, "pos": Vector2((cell.x + 0.5) * T, (cell.y + 1) * T)})
-	_sfx = SfxBank.new().setup(["ding", "whoosh", "clap", "fanfare"], -6.0)
+	level.block_broken.connect(func(_c, _t, _cause, _from): destroyed += 1)
+	_report_cfg = DataFile.section(Settings.UI_FILE, "report")
+	_sfx = SfxBank.new().setup(["ding", "whoosh", "clap", "fanfare", "thud", "crumble"], -6.0)
 	add_child(_sfx)
 	_overlay = CanvasLayer.new()
 	_overlay.layer = 20
@@ -96,9 +105,13 @@ func _physics_process(delta: float) -> void:
 				state = "report"
 				_t = 0.0
 		"report":
+			var before := _t
 			_t += delta
-			var skip := _t >= SKIP_AFTER and (Input.is_action_just_pressed("p1_jump") or Input.is_action_just_pressed("p2_jump"))
-			if _t >= REPORT_TIME or skip:
+			_report_sounds(before, _t)
+			var length := REPORT_TIME if final_card or report == null else float(report.cfg.length)
+			var skip_after := float(_report_cfg.get("skip_after", SKIP_AFTER))
+			var skip := _t >= skip_after and (Input.is_action_just_pressed("p1_jump") or Input.is_action_just_pressed("p2_jump"))
+			if _t >= length or skip:
 				state = "done"
 				finished.emit()
 	queue_redraw()
@@ -157,6 +170,11 @@ func _check_exit() -> void:
 		h.frozen = true
 		h.velocity = Vector2.ZERO
 	stars = budget.rating() if budget != null else 3
+	report = ReportLogic.new().configure(_report_cfg).setup({
+		"stars": stars, "destroyed": destroyed, "plan": int(level.meta.get("plan", 0)),
+		"coins": budget.coins if budget != null else 0, "fines": budget.fines if budget != null else 0,
+		"secrets_found": secrets.found_count() if secrets != null else 0,
+		"secrets_total": secrets.total() if secrets != null else 0})
 	state = "leaving"
 	_t = 0.0
 	_sfx.play("whoosh")
@@ -233,20 +251,20 @@ func _draw_card() -> void:
 		_card.draw_string(ThemeDB.fallback_font, c + Vector2(-4, below + 6), "%d/%d" % [total, run_stars.size() * 3],
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Palette.WHITE)
 		return
-	_draw_stars(c + Vector2(0, -30), stars, 1.3 * pop)
-	if budget != null:
-		Budget.draw_coin(_card, c + Vector2(-50, 24), 1.6, _time)
-		_card.draw_string(ThemeDB.fallback_font, c + Vector2(-36, 31), str(budget.coins), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Palette.WHITE)
-		Budget.draw_fine(_card, c + Vector2(22, 24), 1.6)
-		_card.draw_string(ThemeDB.fallback_font, c + Vector2(36, 31), str(budget.fines), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Palette.WHITE)
-	if secrets != null and secrets.total() > 0:
-		var n := secrets.total()
-		var x0 := -((n - 1) * 16.0 + 30.0) / 2.0
-		Secrets.draw_icon(_card, c + Vector2(x0, 72), 1.4, secrets.found_count() > 0, _time)
-		for i in n:
-			var p := c + Vector2(x0 + 30 + i * 16, 66)
-			_card.draw_circle(p, 6.0, Palette.OUTLINE)
-			_card.draw_circle(p, 5.0, Palette.SECRET_GLINT if i < secrets.found_count() else Color(0.3, 0.3, 0.35))
+	if report != null:
+		ReportCard.draw(_card, size, report, _t, _time, secrets)
+
+## Звуки отчёта по его временной шкале: звезда осыпалась, печать упала.
+func _report_sounds(t0: float, t1: float) -> void:
+	if report == null or final_card:
+		return
+	var cfg := report.cfg
+	for i in 3 - int(report.stats.stars):
+		var at := float(cfg.star_from) + (i + 1) * float(cfg.star_every)
+		if t0 < at and t1 >= at:
+			_sfx.play("crumble", 1.4)
+	if t0 < float(cfg.stamp_at) + float(cfg.stamp_fall) and t1 >= float(cfg.stamp_at) + float(cfg.stamp_fall):
+		_sfx.play("thud", 1.2)
 
 func _draw_stars(at: Vector2, n: int, s: float) -> void:
 	for i in 3:

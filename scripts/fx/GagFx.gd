@@ -4,12 +4,19 @@
 ##   sigh      — камень тяжело «вздыхает» облачком вверх;
 ##   glove     — из аварийного ящика выпрыгивает пружинная перчатка;
 ##   stars     — звёздочки разлетаются кольцом;
-##   mouse_run — мышь в каске пробегает по полу (оживляет тихие моменты).
+##   mouse_run — мышь в каске пробегает по полу (оживляет тихие моменты);
+##   gnawer    — этап 14 (GDD 7K-3): у новой крепи вылезает кротик и грызёт её
+##               (щепки летят), потом убегает — крепь цела, это только шутка;
+##   dust_rain — этап 15: «внеплановое обрушение» (Индекс Обрушения на максимуме):
+##               с потолка сыплются пыль и камешки по ширине экрана (не ранят);
+##   rivals    — этап 14 (GDD 7K-15): между двумя горящими бочками сверкает
+##               «молния соперничества» — кто взорвётся первой.
 class_name GagFx
 extends Node2D
 
-const KINDS := ["confetti", "sneeze", "sigh", "glove", "stars", "mouse_run"]
-const LIFE := {"confetti": 1.8, "sneeze": 0.7, "sigh": 1.1, "glove": 1.4, "stars": 0.6, "mouse_run": 3.2}
+const KINDS := ["confetti", "sneeze", "sigh", "glove", "stars", "mouse_run", "gnawer", "rivals", "dust_rain"]
+const LIFE := {"confetti": 1.8, "sneeze": 0.7, "sigh": 1.1, "glove": 1.4, "stars": 0.6, "mouse_run": 3.2,
+	"gnawer": 3.0, "rivals": 1.3, "dust_rain": 1.8}
 
 var kind := ""
 var dir := 1.0
@@ -39,12 +46,21 @@ func _init_parts() -> void:
 			for i in 6:
 				var a := TAU * i / 6.0
 				_parts.append({"p": Vector2.ZERO, "v": Vector2(cos(a), sin(a)) * 90.0, "c": Palette.COIN, "r": 0.0})
+		"dust_rain":
+			for i in 60:
+				_parts.append({"p": Vector2(randf_range(-330, 330), randf_range(-60, 0)), "v": Vector2(randf_range(-10, 10), randf_range(60, 200)),
+					"c": Palette.DUST if i % 3 != 0 else Palette.STONE, "r": randf() * TAU})
 		"glove":
 			_sfx = SfxBank.new().setup(["boing"], -8.0)
 			add_child(_sfx)
 			_sfx.play("boing", 1.3)
-		"mouse_run":
+		"mouse_run", "gnawer":
+			if kind == "gnawer":
+				global_position.x += dir * 14.0   # сбоку от крепи, мордой к ней
 			_snap_to_floor()
+			if kind == "gnawer":
+				_sfx = SfxBank.new().setup(["squeak", "click"], -10.0)
+				add_child(_sfx)
 
 ## Мышь бежит по ближайшему полу под точкой появления.
 func _snap_to_floor() -> void:
@@ -62,13 +78,30 @@ func _process(delta: float) -> void:
 		queue_free()
 		return
 	for p in _parts:
-		p.v.y += (500.0 if kind == "confetti" else 0.0) * delta
+		p.v.y += (500.0 if kind == "confetti" or kind == "dust_rain" else 0.0) * delta
 		p.v.x *= pow(0.4, delta)
 		p.p += p.v * delta
 		p.r += delta * 8.0
 	if kind == "mouse_run":
 		_run(delta)
+	elif kind == "gnawer":
+		_gnaw(delta)
 	queue_redraw()
+
+## Кротик грызёт крепь 2 с (щепки), потом пугается и убегает.
+func _gnaw(delta: float) -> void:
+	if _t < 2.0:
+		if fmod(_t, 0.18) < delta:
+			_parts.append({"p": Vector2(dir * -6, -10), "v": Vector2(dir * -randf_range(30, 80), randf_range(-90, -40)),
+				"c": Palette.WOOD, "r": 0.0})
+			if _sfx != null and fmod(_t, 0.36) < delta:
+				_sfx.play("click", randf_range(1.6, 1.9))
+	elif _t - delta < 2.0 and _sfx != null:
+		_sfx.play("squeak", 1.6)
+	else:
+		_run(delta)
+	for p in _parts:
+		p.v.y += 400.0 * delta
 
 func _run(delta: float) -> void:
 	var step := dir * 150.0 * delta
@@ -142,6 +175,36 @@ func _draw() -> void:
 				var leg := sin(_t * 30.0 + i * PI) * 2.0
 				draw_line(Vector2(-2 + i * 5, -1), Vector2(-2 + i * 5 + leg, 0), Palette.OUTLINE, 1.0)
 			draw_set_transform(Vector2.ZERO)
+
+		"gnawer":
+			var bob := absf(sin(_t * 30.0)) * 1.0
+			var f := -dir if _t < 2.0 else dir   # грызёт лицом к крепи, убегает от неё
+			draw_set_transform(Vector2(0, -bob), 0.0, Vector2(f, 1.0))
+			draw_circle(Vector2(0, -6), 6.5, Palette.OUTLINE)
+			draw_circle(Vector2(0, -6), 5.5, Palette.MOLE)
+			draw_circle(Vector2(6, -7), 2.5, Palette.BOSS_NOSE)                 # нос
+			draw_rect(Rect2(-5, -15, 10, 4), Palette.BUILDER_HELMET)            # каска
+			if _t < 2.0 and fmod(_t * 8.0, 1.0) < 0.5:
+				draw_rect(Rect2(6, -4, 2, 3), Palette.WHITE)                    # зубы
+			draw_set_transform(Vector2.ZERO)
+			for p in _parts:
+				draw_rect(Rect2(p.p, Vector2(3, 2)), p.c)
+		"dust_rain":
+			for p in _parts:
+				var c: Color = p.c
+				c.a = 1.0 - maxf(k - 0.6, 0.0) / 0.4
+				draw_rect(Rect2(p.p, Vector2(3, 3)), c)
+		"rivals":
+			# Молния «соперничества» и два «!» по бокам.
+			var a := 1.0 - k
+			var y := -40.0
+			var pts := PackedVector2Array([Vector2(-26, y), Vector2(-8, y - 6), Vector2(-4, y + 4), Vector2(8, y - 4), Vector2(4, y + 6), Vector2(26, y)])
+			draw_polyline(pts, Color(Palette.OUTLINE, a), 5.0)
+			draw_polyline(pts, Color(Palette.LAMP_GLOW, a), 3.0)
+			for sx in [-1.0, 1.0]:
+				var p := Vector2(sx * 34.0, y - 10.0 - absf(sin(_t * 12.0)) * 4.0)
+				draw_rect(Rect2(p + Vector2(-2, -10), Vector2(4, 10)), Color(Palette.NO_BLAST, a))
+				draw_circle(p + Vector2(0, 4), 2.2, Color(Palette.NO_BLAST, a))
 
 func _star(p: Vector2, r: float, c: Color) -> void:
 	var pts := PackedVector2Array()

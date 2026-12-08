@@ -28,7 +28,10 @@
 ## Этап 12: «Форма 27-Б», лифт «на согласовании», конвейер (Machines), комната 5.
 ## Этап 12б: зона 2 «Грибные пещеры» (Caves: споры, вода и грибные мосты, бикфордов
 ## шнур, обвал туннеля; правила — scripts/logic/). Порядок комнат — data/campaign.json.
-## F3 / Start — начать комнату заново, F4 — следующая комната (все, включая тестовые),
+## Этап 15: игра начинается с главного меню (scenes/menu.tscn), между комнатами —
+## экран загрузки (LoadingScreen). Esc / Start — пауза (PauseMenu: продолжить,
+## заново, настройки, в меню). «Индекс Обрушения» — CollapseIndexLogic + шкала в HUD.
+## F3 — начать комнату заново, F4 — следующая комната (все, включая тестовые),
 ## F5 — «уволить» активного героя (посмотреть анимации увольнения).
 extends Node2D
 
@@ -75,6 +78,22 @@ signal room_change_requested
 
 ## Этап 8б: звёзды за пройденные комнаты прототипа в этом забеге.
 static var run_stars: Array = []
+
+const MENU_SCENE := "res://scenes/menu.tscn"
+## Этап 15: пауза и «Индекс Обрушения».
+var pause_menu: PauseMenu
+var collapse_index: CollapseIndexLogic
+## Этап 16: «лифтовая» музыка, которая ломается при обрушении.
+var music: Music
+
+## Этап 15: новая смена из главного меню — кампания с первой комнаты, всё с нуля.
+static func new_run() -> void:
+	room_override = CAMPAIGN[0] if not CAMPAIGN.is_empty() else ""
+	carry_stock = {}
+	entry_path = ""
+	entry_stock = {}
+	restarting = false
+	run_stars = []
 
 @onready var level: LevelLoader = $Level
 @onready var bahlan: Player = $Bahlan
@@ -207,6 +226,55 @@ func _ready() -> void:
 	boss.setup(level, heroes, party, explosions, supports, offices, morale, budget, gags)
 	boss.shake_requested.connect(func(a): camera.shake(a))
 	flow.exit_entered.connect(func(): boss.enabled = false)
+	_setup_ui()
+
+## Этап 15: пауза и «Индекс Обрушения» (растёт от взрывов, звеньев цепочки,
+## обрушений и тряски потолка; на максимуме — «внеплановое обрушение»: тряска,
+## пыль с потолка и гэг; блоки при этом не рушатся, чтобы не было тупика).
+func _setup_ui() -> void:
+	pause_menu = PauseMenu.new()
+	pause_menu.name = "Pause"
+	add_child(pause_menu)
+	pause_menu.restart_requested.connect(restart_room)
+	pause_menu.menu_requested.connect(go_to_menu)
+	collapse_index = CollapseIndexLogic.new().configure(DataFile.section(Settings.UI_FILE, "collapse_index"))
+	$Hud.setup_index(collapse_index)
+	explosions.exploded.connect(func(_at, _r): collapse_index.add("explosion"))
+	explosions.chain_link.connect(func(_id, _n, _at, _peak): collapse_index.add("chain_link"))
+	stability.collapsed.connect(func(_c, _t): collapse_index.add("collapse"))
+	stability.shaking_started.connect(func(cells): collapse_index.add("shaking", mini(cells.size(), 5)))
+	# Этап 16: музыка фальшивит от взрывов и обрушений, чинится постройками и ремонтом.
+	music = Music.new()
+	music.name = "Music"
+	add_child(music)
+	explosions.exploded.connect(func(_at, _r): music.on("explosion"))
+	explosions.chain_link.connect(func(_id, _n, _at, _peak): music.on("chain"))
+	stability.collapsed.connect(func(_c, _t): music.on("collapse"))
+	supports.built.connect(func(_k, _c): music.on("built"))
+	machines.repaired.connect(func(_w, _h): music.on("repaired"))
+
+func _process(delta: float) -> void:
+	if collapse_index == null:
+		return
+	for ev in collapse_index.tick(delta):
+		if ev.type == "max":
+			_unplanned_collapse()
+
+func _unplanned_collapse() -> void:
+	camera.shake(3.0)
+	music.on("index_max")
+	$Hud.gauge.fly_off()
+	var a := party.active_hero()
+	var top := camera.get_screen_center_position() + Vector2(0, -170)
+	gags.fire("index_max", top, a)
+
+## Этап 15: в главное меню (из паузы).
+func go_to_menu() -> void:
+	room_change_requested.emit()
+	room_override = ""
+	if get_tree().current_scene == self:
+		get_tree().paused = false
+		get_tree().change_scene_to_file(MENU_SCENE)
 
 ## Минимум материалов для основного маршрута комнаты ("required_budget" в .json).
 func required_budget() -> Dictionary:
@@ -302,12 +370,19 @@ func _on_room_finished() -> void:
 func _reload() -> void:
 	room_change_requested.emit()
 	if get_tree().current_scene == self:
-		get_tree().reload_current_scene()
+		# Этап 15: между комнатами — экран загрузки с кротом (перезапуск — сразу).
+		if restarting:
+			get_tree().reload_current_scene()
+		else:
+			var cfg := DataFile.section(Settings.UI_FILE, "loading")
+			LoadingScreen.go(get_tree(), scene_file_path, float(cfg.get("room_min_time", 0.6)))
 
 func _physics_process(_delta: float) -> void:
 	if flow.state != "play":
 		return
-	if Input.is_action_just_pressed("restart_room"):
+	if Input.is_action_just_pressed("pause") and pause_menu != null:
+		pause_menu.open()
+	elif Input.is_action_just_pressed("restart_room"):
 		restart_room()
 	elif Input.is_action_just_pressed("next_room"):
 		next_room()

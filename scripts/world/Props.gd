@@ -22,6 +22,9 @@
 ##   u — плакат «охрана труда» с крепью в каске: поставили крепь рядом — каска
 ##       спрыгивает с плаката на крепь (на плакате вырастает новая);
 ##   z — спящий крот на подушке (гэг тайника): тронешь — ворчит и переворачивается.
+## Этап 14 (GDD 7K-17):
+##   y — кофемашина: подошёл — наливает кружку (пар, сердечко); взрыв рядом —
+##       бьёт кофейным фонтаном, потом 10 с «на ремонте» (табличка-гаечный ключ).
 ## Какие реакции когда играть, решает GagSystem по data/gags.json: этот файл
 ## только умеет их показывать (react) и сообщает о касаниях героев (touched).
 class_name Props
@@ -35,9 +38,12 @@ signal lever_pulled(item: Dictionary)
 
 ## Символ уровня → вид предмета.
 const SYMBOLS := {"L": "lamp", "T": "sign", "p": "poster", "h": "helmet", "c": "cactus", "b": "bat", "m": "mole",
-	"n": "noblast", "e": "exitsign", "k": "smoke", "v": "lever", "u": "safety", "z": "sleeper"}
+	"n": "noblast", "e": "exitsign", "k": "smoke", "v": "lever", "u": "safety", "z": "sleeper",
+	"y": "coffee"}
 const HANGING := ["lamp", "sign", "bat", "noblast"]
-const STANDING := ["helmet", "cactus", "sleeper"]
+const STANDING := ["helmet", "cactus", "sleeper", "coffee"]
+## Кофемашина «на ремонте» после фонтана столько секунд.
+const COFFEE_REPAIR := 10.0
 ## Что умеет каждый вид (проверяется и в GagSystem.validate).
 const REACTIONS := {
 	"lamp": ["swing", "flicker", "pop", "spider"],
@@ -53,6 +59,7 @@ const REACTIONS := {
 	"lever": ["pull", "jiggle"],
 	"safety": ["gift"],
 	"sleeper": ["grumble", "snore"],
+	"coffee": ["brew", "fountain"],
 }
 ## Знак «выход» ищет стену, на которую показывает, не дальше стольких клеток.
 const EXIT_WALL_REACH := 6
@@ -115,7 +122,7 @@ func add_item(kind: String, cell: Vector2i) -> Dictionary:
 		"exitsign", "smoke", "lever":
 			it.anchor = _find_solid(cell, 1)
 			it.pos = Vector2((cell.x + 0.5) * T, (cell.y + 1) * T)
-		"sleeper":
+		"sleeper", "coffee":
 			it.anchor = cell + Vector2i(0, 1)
 			it.pos = Vector2((cell.x + 0.5) * T, (cell.y + 1) * T)
 	if kind == "lamp":
@@ -180,6 +187,8 @@ func can_react(it: Dictionary, action: String) -> bool:
 			return it.state == "full"
 		"sleeper":
 			return it.state == "sleep"
+		"coffee":
+			return it.state == "idle"
 	return true
 
 ## Показать реакцию предмета. dir — откуда пришёл толчок (-1 слева, 1 справа),
@@ -268,6 +277,14 @@ func react(it: Dictionary, action: String, dir: float = 0.0, at: Vector2 = Vecto
 		"hide":
 			it.state = "hidden"
 			_sfx.play("squeak", 1.4)
+		"brew":
+			it.state = "brew"
+			it.t = 0.0
+			_sfx.play("pop", 1.2)
+		"fountain":
+			it.state = "fountain"
+			it.t = 0.0
+			_sfx.play("boing", 0.6)
 	return true
 
 func _physics_process(delta: float) -> void:
@@ -294,7 +311,7 @@ func _check_anchors() -> void:
 		if it.state == "gone" or it.anchor == null or level.is_solid(it.anchor):
 			continue
 		match it.kind:
-			"lamp", "sign", "helmet", "cactus", "noblast":
+			"lamp", "sign", "helmet", "cactus", "noblast", "coffee":
 				if it.state != "falling" and it.state != "down":
 					it.state = "falling"
 					it.v = Vector2.ZERO
@@ -321,6 +338,9 @@ func _tick(it: Dictionary, delta: float) -> void:
 		it.angv += -it.ang * 40.0 * delta
 		it.angv *= pow(0.25, delta)
 		it.ang += it.angv * delta
+	if it.kind == "coffee":
+		_tick_coffee(it, delta)
+		return
 	match it.state:
 		"flicker":
 			if it.t > 0.9:
@@ -466,6 +486,25 @@ func _check_touch() -> void:
 			elif not hit:
 				it.near.erase(key)
 
+## Кофемашина: кружка (1,6 с) или фонтан (2 с), потом «на ремонте».
+func _tick_coffee(it: Dictionary, delta: float) -> void:
+	match it.state:
+		"falling":
+			_fall(it, delta)
+		"brew":
+			if it.t > 1.6:
+				it.state = "idle"
+		"fountain":
+			if fmod(it.t, 0.06) < delta:
+				_shards.append({"p": it.pos + Vector2(0, -34), "v": Vector2(randf_range(-70, 70), randf_range(-420, -260)),
+					"t": 0.0, "c": Palette.COFFEE})
+			if it.t > 2.0:
+				it.state = "repair"
+				it.t = 0.0
+		"repair":
+			if it.t > COFFEE_REPAIR:
+				it.state = "idle"
+
 func _spawn_shards(at: Vector2, c: Color) -> void:
 	for i in 8:
 		_shards.append({"p": at, "v": Vector2(randf_range(-110, 110), randf_range(-200, -60)), "t": 0.0, "c": c})
@@ -500,6 +539,7 @@ func _draw() -> void:
 			"lever": _draw_lever(it)
 			"safety": _draw_safety(it)
 			"sleeper": _draw_sleeper(it)
+			"coffee": _draw_coffee(it)
 	_draw_hats()
 	for s in _shards:
 		var c: Color = s.c
@@ -963,3 +1003,29 @@ func _draw_sleeper(it: Dictionary) -> void:
 	if sn < 2.0:
 		var rr := 2.0 + sin(minf(sn / 2.0, 1.0) * PI) * 5.0
 		draw_arc(p + Vector2(-14, -10), rr, 0, TAU, 12, Color(Palette.TEAR, 0.8), 1.0)
+
+## Кофемашина (заглушка): корпус, окошко-индикатор, носик; кружка, пар, фонтан, ключ.
+func _draw_coffee(it: Dictionary) -> void:
+	var b: Vector2 = it.pos
+	var shake := sin(_time * 50.0) * 1.5 if it.state == "fountain" else 0.0
+	var body := Rect2(b + Vector2(-13 + shake, -38), Vector2(26, 38))
+	draw_rect(body.grow(1.5), Palette.OUTLINE)
+	draw_rect(body, Palette.STONE.lightened(0.25))
+	draw_rect(Rect2(body.position + Vector2(4, 4), Vector2(18, 8)), Palette.COFFEE if it.state != "repair" else Palette.NO_BLAST)
+	draw_rect(Rect2(body.position + Vector2(10, 14), Vector2(6, 5)), Palette.OUTLINE)   # носик
+	if it.state == "brew":
+		var cup := b + Vector2(0, -8)
+		draw_rect(Rect2(cup - Vector2(5, 4), Vector2(10, 8)).grow(1), Palette.OUTLINE)
+		draw_rect(Rect2(cup - Vector2(5, 4), Vector2(10, 8)), Palette.MUG)
+		var k := minf(it.t / 0.6, 1.0)
+		draw_line(b + Vector2(0, -19), b + Vector2(0, -19 + 7 * k), Palette.COFFEE, 2.0)
+		for i in 3:
+			var q := fmod(it.t * 1.4 + i * 0.33, 1.0)
+			draw_circle(cup + Vector2(sin(q * 8.0 + i) * 3.0, -8 - q * 18.0), 1.5 + q * 2.5, Color(Palette.WHITE, 0.6 * (1.0 - q)))
+	elif it.state == "repair":
+		# Гаечный ключ над машиной — «на ремонте».
+		var w := b + Vector2(0, -50 - absf(sin(_time * 3.0)) * 2.0)
+		draw_line(w + Vector2(-7, 7), w + Vector2(5, -5), Palette.OUTLINE, 5.0)
+		draw_line(w + Vector2(-7, 7), w + Vector2(5, -5), Palette.STONE.lightened(0.4), 3.0)
+		draw_circle(w + Vector2(6, -6), 4.0, Palette.STONE.lightened(0.4))
+		draw_circle(w + Vector2(8, -8), 2.0, Palette.BACKGROUND)

@@ -11,7 +11,7 @@
  "tileheight": 32,
  "backgroundcolor": "#17121a",
  "nextlayerid": 4,
- "nextobjectid": 20,
+ "nextobjectid": 21,
  "compressionlevel": -1,
  "properties": [
   {
@@ -142,6 +142,18 @@
    "opacity": 1,
    "visible": true,
    "objects": [
+    {
+     "id": 20,
+     "gid": 242,
+     "name": "",
+     "type": "coffee_machine",
+     "x": 832,
+     "y": 352,
+     "width": 32,
+     "height": 32,
+     "rotation": 0,
+     "visible": true
+    },
     {
      "id": 1,
      "gid": 207,

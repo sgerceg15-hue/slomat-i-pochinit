@@ -15,6 +15,11 @@ extends Node2D
 signal lit(kind: String, at: Vector2, by: Node)
 ## Бочка испугалась огня.
 signal scared(at: Vector2)
+## Этап 14 (GDD 7K-15): подожгли бочку, а рядом уже бежит другая горящая — «гонка»,
+## кто взорвётся первой. at — середина между бочками, by — кто поджёг вторую.
+signal race(at: Vector2, by: Node)
+## Насколько близко (в клетках) должна быть другая горящая бочка, чтобы начать «гонку».
+const RACE_REACH := 6.0
 
 const SYMBOLS := {"B": "barrel", "D": "crate"}
 ## Как далеко бочка замечает горящий фитиль.
@@ -120,6 +125,18 @@ func _scare_barrels() -> void:
 				scared.emit(b.global_position)
 			break
 
+## Этап 14: вторая горящая бочка рядом с первой — «гонка». Обе бегут к героям,
+## а фитиль у новой чуть короче, чтобы было неясно, какая успеет первой.
+func _check_race(b: ExplosiveBody, by: Node) -> void:
+	for o in alive_bodies("barrel"):
+		if o == b or not o.is_lit() or not o.running:
+			continue
+		if o.global_position.distance_to(b.global_position) > RACE_REACH * Palette.TILE:
+			continue
+		b.fuse_left = minf(b.fuse_left, o.fuse_left + 0.3)
+		race.emit((o.global_position + b.global_position) / 2.0, by)
+		return
+
 ## Удар киркой: по бочке — искра и фитиль, по ящику — «дзинь», по камню у газа — вспышка.
 func _on_pick(h: Miner, c: Vector2i, hit: bool) -> void:
 	var tip: Vector2 = h.global_position + Vector2(h.facing * (Miner.HALF_WIDTH + 12.0), -18.0)
@@ -132,6 +149,7 @@ func _on_pick(h: Miner, c: Vector2i, hit: bool) -> void:
 		if b.kind == "barrel" and b.light(h):
 			_sfx.play("fizz", 1.2)
 			lit.emit("barrel", b.global_position, h)
+			_check_race(b, h)
 		else:
 			_sfx.play("clink", randf_range(0.9, 1.1))
 			b.linear_velocity.x += h.facing * 40.0
