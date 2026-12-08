@@ -4,12 +4,12 @@
  "tiledversion": "1.11.0",
  "name": "Блоки",
  "image": "blocks.png",
- "imagewidth": 352,
+ "imagewidth": 416,
  "imageheight": 32,
  "tilewidth": 32,
  "tileheight": 32,
- "tilecount": 11,
- "columns": 11,
+ "tilecount": 13,
+ "columns": 13,
  "margin": 0,
  "spacing": 0,
  "tiles": [
@@ -186,6 +186,38 @@
      "name": "description",
      "type": "string",
      "value": "Водяной карман: сломай (кирка, взрыв) — польётся вода. От воды растут грибные мосты"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "partition",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "I"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Офисная перегородка: ломается с одного удара, но каждая — штраф «перепланировка»"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "table",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "-"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Стол переговоров (как дерево: даёт дерево)"
     }
    ]
   }

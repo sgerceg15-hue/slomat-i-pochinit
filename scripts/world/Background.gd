@@ -71,7 +71,7 @@ func _add_layer(ld: Dictionary) -> void:
 		drawer.bg = self
 		px.add_child(drawer)
 		px.repeat_size = Vector2(drawer.pattern_width(), 0)
-		if drawer.style == "mid" or drawer.style == "cave_far":
+		if drawer.style in ["mid", "cave_far", "office_mid"]:
 			_mid = drawer
 	layers.append(px)
 	add_child(px)
@@ -91,8 +91,8 @@ class _Drawer extends Node2D:
 
 	func pattern_width() -> float:
 		match style:
-			"far", "cave_far": return 640.0
-			"mid", "cave_mid": return 512.0
+			"far", "cave_far", "office_far": return 640.0
+			"mid", "cave_mid", "office_mid": return 512.0
 		return 768.0
 
 	func _draw() -> void:
@@ -182,6 +182,33 @@ class _Drawer extends Node2D:
 					draw_colored_polygon(cap, Palette.BG_MID.lightened(0.04))
 					for k in 4:
 						draw_circle(Vector2(x - 30 + k * 18, base - hgt - 8 - (k % 2) * 6), 2.5, Color(Palette.BG_GLOW, 0.35))
+			"office_far":
+				# Этап 12в, подземные офисы: стена в панелях и ряды тёмных окон-кабинетов.
+				draw_rect(Rect2(0, top, w, bottom - top), Palette.BG_OFFICE)
+				for k in int((bottom - top) / 96.0) + 1:
+					var y := top + k * 96.0
+					draw_rect(Rect2(0, y, w, 4), Palette.BG_OFFICE_WALL)
+					for i in 5:
+						var x := 24.0 + i * 128.0
+						draw_rect(Rect2(x, y + 22, 80, 46), Palette.BG_OFFICE_WALL)
+						if rng.randf() < 0.3:
+							draw_rect(Rect2(x + 4, y + 26, 72, 38), Color(Palette.BG_OFFICE_LIGHT, 0.5))
+			"office_mid":
+				# Лампы дневного света (одна мигает) и шкафы с папками.
+				var t := bg._time if bg != null else 0.0
+				var floor_y := height - T * 2.0
+				for i in 2:
+					var x := 60.0 + i * 256.0
+					var on := i == 0 or fmod(t * 2.3, 3.0) > 0.4
+					draw_rect(Rect2(x, floor_y - T * 7.0, 120, 6), Palette.BG_OFFICE_LIGHT if on else Palette.BG_OFFICE_WALL)
+					if on:
+						draw_rect(Rect2(x - 10, floor_y - T * 7.0 + 6, 140, 40), Color(Palette.BG_OFFICE_LIGHT, 0.08))
+					# Шкаф: корпус и корешки папок.
+					var cx := x + 150.0
+					draw_rect(Rect2(cx, floor_y - T * 3.0, 50, T * 3.0), Palette.BG_OFFICE_WALL.lightened(0.05))
+					for r in 3:
+						for k in 6:
+							draw_rect(Rect2(cx + 4 + k * 7, floor_y - T * 3.0 + 6 + r * 26, 5, 18), Palette.BG_OFFICE_WALL.lightened(0.12 + 0.04 * (k % 2)))
 			_:
 				# Ближний слой: сталактиты сверху, сталагмиты-столбы и цепи.
 				for i in 7:

@@ -107,6 +107,22 @@ const BG_MID_WOOD := Color("3a2c26")
 const BG_NEAR := Color("15111a")
 const BG_LAMP := Color("8a6a3a")
 
+# --- Этап 12в: зона 3 «Подземные офисы» (scripts/world/Offices.gd) ---
+const PARTITION := Color("a8a294")           # I: офисная перегородка (гипсокартон)
+const PARTITION_DARK := Color("7d786c")
+const TABLE := Color("5b3a26")               # -: стол переговоров (полированное дерево)
+const TABLE_DARK := Color("3b2418")
+const DOOR := Color("8a6a4a")                # дверь кабинета
+const CHAIR := Color("2f3542")               # кресло на колёсиках
+const CHAIR_SEAT := Color("4b5568")
+const PORCELAIN := Color("eef2f5")           # унитаз-трон
+const GOLD := Color("f2c14e")
+const TRAP := Color("8d939c")                # капкан Гвоздева
+const TRAP_DARK := Color("5a5f68")
+const BG_OFFICE := Color("1d1c24")           # фон офисов
+const BG_OFFICE_WALL := Color("26252f")
+const BG_OFFICE_LIGHT := Color("4a4a3a")
+
 # --- Этап 12б: зона 2 «Грибные пещеры» (scripts/world/Caves.gd) ---
 const WATER_POCKET := Color("3c5f78")        # o: водяной карман (мокрая порода)
 const WATER_POCKET_DARK := Color("27405a")

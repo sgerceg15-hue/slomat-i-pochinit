@@ -10,7 +10,8 @@ signal dropped(kind: String, at: Vector2)
 signal collected(kind: String, hero: Node)
 
 ## Что выпадает из блока какого типа.
-const YIELD := {"wood": {"wood": 1}, "stone": {"stone": 1}}
+## Этап 12в: стол переговоров «-» — тоже дерево.
+const YIELD := {"wood": {"wood": 1}, "stone": {"stone": 1}, "table": {"wood": 1}}
 const PICK_RADIUS := 26.0
 ## Только что выпавший ресурс нельзя подобрать (чтобы было видно, что выпало).
 const PICK_DELAY := 0.25

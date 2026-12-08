@@ -24,6 +24,7 @@ var morale: Morale
 var enemies: Enemies
 var machines: Machines
 var caves: Caves
+var offices: Offices
 var collapsed := 0
 
 ## Чистый лист: статические переменные Main (перенос запаса, звёзды забега...).
@@ -56,6 +57,7 @@ func open_room(path: String) -> void:
 	enemies = main.get_node("Enemies")
 	machines = main.get_node("Machines")
 	caves = main.get_node("Caves")
+	offices = main.get_node("Offices")
 	collapsed = 0
 	stability.collapsed.connect(func(_c, _t): collapsed += 1)
 	after_open()
