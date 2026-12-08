@@ -31,6 +31,8 @@ var brain: Object = null
 @export var climb_speed := 140.0
 ## Лезет по лестнице прямо сейчас.
 var climbing := false
+## Этап 6б: героя тянут (верёвка из ямы) — физика и управление на паузе.
+var frozen := false
 
 @export_group("Бег (пиксели/сек)")
 @export var max_speed := 190.0
@@ -86,6 +88,9 @@ func _recalc_jump() -> void:
 	jump_velocity = -2.0 * h / time_to_apex
 
 func _physics_process(delta: float) -> void:
+	if frozen:
+		velocity = Vector2.ZERO
+		return
 	var axis := 0.0
 	var jump_held := false
 	match control:

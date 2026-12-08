@@ -9,7 +9,7 @@
 
 ## Как запустить (Windows)
 
-1. Скачайте Godot 4.5 или новее (обычная версия, не .NET): https://godotengine.org/download/windows/ — распакуйте архив, установка не нужна.
+1. Скачайте Godot 4.5 или новее (обычная версия, не .NET; проверено на 4.5 и 4.7.2): https://godotengine.org/download/windows/ — распакуйте архив, установка не нужна.
 2. Скачайте проект: на GitHub зелёная кнопка **Code → Download ZIP**, распакуйте (или `git clone`).
 3. Запустите Godot → **Импорт** → выберите файл `project.godot` в папке проекта → **Импорт и редактировать**.
 4. Нажмите **F5** (или треугольник «Запустить» справа вверху).
@@ -24,8 +24,9 @@ godot --headless --path . res://tests/test_stage1.tscn
 godot --headless --path . res://tests/test_stage2.tscn
 godot --headless --path . res://tests/test_stage4.tscn
 godot --headless --path . res://tests/test_stage6.tscn
+godot --headless --path . res://tests/test_stage6b.tscn
 ```
-В конце каждого должно быть «ЭТАП N: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» (тесты этапов 4 и 6 идут по паре минут: они сами копают, взрывают и обрушивают потолки).
+В конце каждого должно быть «ЭТАП N: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» (тесты этапов 4, 6 и 6б идут по паре минут: они сами копают, взрывают и обрушивают потолки).
 
 ## Что где лежит
 - `scenes/main.tscn` — тестовая сцена, `scenes/bahlan.tscn` и `scenes/gvozdev.tscn` — герои.
@@ -35,3 +36,4 @@ godot --headless --path . res://tests/test_stage6.tscn
 - Этап 4: `scripts/world/Blocks.gd` — прочность и вес блоков; `BlockFx.gd` — трещины, искры, звуки ударов; `DebrisSystem.gd` и `Debris.gd` — обломки (не больше 150); `Dynamite.gd` — шашка; `ExplosionSystem.gd` — взрывы; `scripts/actors/Demolisher.gd` — кирка и динамит Бахлана.
 - Этап 6: `scripts/world/StabilitySystem.gd` — устойчивость и обрушение; `Supports.gd` — крепи, мосты, лестницы, хрупкая доска; `ResourceDrops.gd` — ресурсы из обломков; `scripts/game/Stock.gd` — общий запас; `scripts/actors/Miner.gd` — кирка, динамит и кнопка «строить» обоих героев, `Builder.gd` — стройка Гвоздева. Комната «Подпорки» — `levels/test_r02.txt` (её открывает игра; F4 — другие комнаты).
 - `art/palette.gd` — цвета заглушек, `data/hero_sprites.json` — какие кадры у какой анимации героя.
+- Этап 6б: `scripts/world/SupplyCrates.gd` — аварийные ящики «R»; `scripts/game/Budget.gd` — отчётные монеты «$» и штрафы (только рейтинг); `scripts/game/Rescue.gd` — верёвка из ямы и спасение застрявшего напарника. Минимум материалов комнаты — "required_budget" в её .json; правила сохранения — docs/decisions.md.

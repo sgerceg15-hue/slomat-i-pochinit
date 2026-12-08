@@ -16,6 +16,13 @@ const WOOD_DARK := Color("7d5427")
 const BEDROCK := Color("2e2a33")     # X: коренная порода (не ломается)
 const BEDROCK_DARK := Color("1f1c23")
 const EXIT := Color("e8c547")        # E: выход из комнаты (пока просто метка)
+const MECHANISM := Color("4f6f86")   # M: неразрушимый ключевой механизм (сталь с заклёпками)
+const MECHANISM_DARK := Color("33495a")
+const CRATE := Color("c0392b")       # R: аварийный ящик снабжения (красный с белым крестом)
+const CRATE_DARK := Color("7e241b")
+const COIN := Color("f2c14e")        # отчётная монета
+const FINE := Color("d94a8c")        # штраф (печать-штамп)
+const ROPE := Color("d8c08a")        # верёвка «выход из ямы»
 
 # Герои-заглушки
 const DEMOLISHER_BODY := Color("8a4fb3")    # Подрывник: фиолетовая жилетка

@@ -14,6 +14,8 @@ var _toast_time := 0.0
 var stock: Stock
 var _stock_bar: Control
 var _blink := {}
+var budget: Budget
+var _budget_bar: Control
 
 func _ready() -> void:
 	layer = 10
@@ -69,6 +71,48 @@ func setup_stock(st: Stock) -> void:
 		_blink[kind] = 0.6
 		_stock_bar.queue_redraw())
 
+## Этап 6б: справа вверху «Бюджет» — отчётные монеты и штрафы (значки и цифры).
+func setup_budget(b: Budget) -> void:
+	budget = b
+	_budget_bar = Control.new()
+	_budget_bar.anchor_left = 1.0
+	_budget_bar.anchor_right = 1.0
+	_budget_bar.offset_left = -102
+	_budget_bar.offset_right = -6
+	_budget_bar.offset_top = 6
+	_budget_bar.offset_bottom = 26
+	_budget_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_budget_bar.draw.connect(_draw_budget)
+	add_child(_budget_bar)
+	budget.coins_changed.connect(func(_n):
+		_blink["coins"] = 0.6
+		_budget_bar.queue_redraw())
+	budget.fined.connect(func(_r, _a, _t):
+		_blink["fines"] = 0.6
+		_budget_bar.queue_redraw())
+
+func budget_text() -> String:
+	if budget == null:
+		return ""
+	return "%d %d" % [budget.coins, budget.fines]
+
+func _draw_budget() -> void:
+	var font := ThemeDB.fallback_font
+	var x := 0.0
+	for key in ["coins", "fines"]:
+		_budget_bar.draw_rect(Rect2(x, 0, 44, 20), Color(Palette.OUTLINE, 0.55))
+		if key == "coins":
+			Budget.draw_coin(_budget_bar, Vector2(x + 11, 10))
+		else:
+			Budget.draw_fine(_budget_bar, Vector2(x + 11, 11))
+		var n: int = budget.coins if key == "coins" else budget.fines
+		var col := Palette.WHITE
+		if _blink.get(key, 0.0) > 0.0 and fmod(_blink[key], 0.2) < 0.1:
+			col = Palette.FINE if key == "fines" else Palette.EXIT
+		_budget_bar.draw_string_outline(font, Vector2(x + 22, 15), str(n), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Palette.OUTLINE)
+		_budget_bar.draw_string(font, Vector2(x + 22, 15), str(n), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
+		x += 48.0
+
 func stock_text() -> String:
 	if stock == null:
 		return ""
@@ -94,6 +138,8 @@ func _process(delta: float) -> void:
 			if _blink[k] <= 0.0:
 				_blink.erase(k)
 		_stock_bar.queue_redraw()
+		if _budget_bar != null:
+			_budget_bar.queue_redraw()
 	if _toast_time > 0.0:
 		_toast_time -= delta
 		_toast.modulate.a = clampf(_toast_time / 0.5, 0.0, 1.0)
