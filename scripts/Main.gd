@@ -105,6 +105,7 @@ static var run_stars: Array = []
 @onready var machines: Machines = $Machines
 @onready var caves: Caves = $Caves
 @onready var offices: Offices = $Offices
+@onready var boss: Boss = $Boss
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Palette.BACKGROUND)
@@ -202,6 +203,10 @@ func _ready() -> void:
 	# Этап 12в: зона 3 — перегородки, двери, кресла, трон начальника и капканы.
 	offices.setup(level, heroes, explosions, budget, enemies, morale, gags)
 	flow.exit_entered.connect(func(): offices.enabled = false)
+	# Этап 13: босс Крот-Прораб на «Проходной» (только в комнате с «*»).
+	boss.setup(level, heroes, party, explosions, supports, offices, morale, budget, gags)
+	boss.shake_requested.connect(func(a): camera.shake(a))
+	flow.exit_entered.connect(func(): boss.enabled = false)
 
 ## Минимум материалов для основного маршрута комнаты ("required_budget" в .json).
 func required_budget() -> Dictionary:

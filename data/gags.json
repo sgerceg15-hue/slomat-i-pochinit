@@ -1984,6 +1984,141 @@
 					"pose": "proud"
 				}
 			]
+		},
+		{
+			"id": "boss_roar_hide",
+			"a": "actor",
+			"b": "boss_roar",
+			"always": true,
+			"cooldown": 2,
+			"do": [
+				{
+					"pose": "flinch"
+				},
+				{
+					"t": 0.2,
+					"emote": "!"
+				}
+			]
+		},
+		{
+			"id": "boss_roar_other",
+			"a": "other",
+			"b": "boss_roar",
+			"always": true,
+			"cooldown": 2,
+			"do": [
+				{
+					"t": 0.3,
+					"pose": "cover_head"
+				},
+				{
+					"t": 0.4,
+					"emote": "sweat"
+				}
+			]
+		},
+		{
+			"id": "boss_form_anger",
+			"a": "actor",
+			"b": "boss_form",
+			"cooldown": 2,
+			"do": [
+				{
+					"emote": "anger"
+				}
+			]
+		},
+		{
+			"id": "boss_ram_dizzy",
+			"a": "actor",
+			"b": "boss_ram",
+			"always": true,
+			"cooldown": 1.5,
+			"do": [
+				{
+					"pose": "dizzy"
+				},
+				{
+					"t": 0.1,
+					"fx": "stars"
+				}
+			]
+		},
+		{
+			"id": "boss_wall_laugh",
+			"a": "actor",
+			"b": "boss_wall",
+			"chance": 0.8,
+			"cooldown": 3,
+			"do": [
+				{
+					"t": 0.2,
+					"pose": "laugh"
+				}
+			]
+		},
+		{
+			"id": "boss_hit_proud",
+			"a": "actor",
+			"b": "boss_hit",
+			"always": true,
+			"do": [
+				{
+					"pose": "proud"
+				},
+				{
+					"t": 0.3,
+					"emote": "stars"
+				}
+			]
+		},
+		{
+			"id": "boss_hit_other_applaud",
+			"a": "other",
+			"b": "boss_hit",
+			"always": true,
+			"do": [
+				{
+					"t": 0.4,
+					"pose": "applaud"
+				}
+			]
+		},
+		{
+			"id": "boss_defeated_confetti",
+			"a": "actor",
+			"b": "boss_defeated",
+			"always": true,
+			"do": [
+				{
+					"fx": "confetti"
+				},
+				{
+					"t": 0.2,
+					"pose": "applaud"
+				},
+				{
+					"t": 0.6,
+					"emote": "heart"
+				}
+			]
+		},
+		{
+			"id": "boss_defeated_other",
+			"a": "other",
+			"b": "boss_defeated",
+			"always": true,
+			"do": [
+				{
+					"t": 0.3,
+					"pose": "proud"
+				},
+				{
+					"t": 0.5,
+					"emote": "notes"
+				}
+			]
 		}
 	]
 }

@@ -170,7 +170,7 @@ func _test_tiled_and_order() -> void:
 		"в «Блоках» есть перегородка «I» и стол «-»")
 	for s in ["N", "U", "J", "%"]:
 		check(tile_props("objects", s).has("description"), "в «Объектах» есть «%s»" % s)
-	check(MainScript.zone_rooms(3) == [R9, R10], "зона 3 — две комнаты по порядку (data/campaign.json)")
+	check(MainScript.zone_rooms(3).slice(0, 2) == [R9, R10], "зона 3 — «Кабинеты», потом «Совещание» (data/campaign.json)")
 	check(MainScript.CAMPAIGN.find(R9) == MainScript.CAMPAIGN.find(R8) + 1, "после «Туннеля» — «Кабинеты»")
 	check(MainScript.ROOMS.find(R9) == MainScript.ROOMS.find(R8) + 1, "F4: тот же порядок")
 	for path in [R9, R10]:

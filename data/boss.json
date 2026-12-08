@@ -1,0 +1,44 @@
+{
+	"_comment": "Этап 13. Босс Крот-Прораб на «Проходной» (scripts/world/Boss.gd, правила — scripts/logic/BossLogic.gd). Меняйте числа здесь — код трогать не нужно. Время в секундах, скорость в пикселях в секунду, расстояния: reach/half/height — пиксели, wake_reach — клетки, *_k — множитель радиуса взрыва. В разделе boss — правила (BossLogic.cfg), в adapter — сила толчков, мораль и награда (Boss.gd). catch_states — в каких состояниях капкан ловит крота (charge — только на таране).",
+	"boss": {
+		"hp": 3,
+		"intro": 1.2,
+		"walk": 70.0,
+		"prowl": [
+			2.2,
+			3.4
+		],
+		"form_every": 1.6,
+		"form_speed": 260.0,
+		"windup": 0.9,
+		"charge": 330.0,
+		"charge_max": 2.6,
+		"dizzy": 1.6,
+		"trap_time": 6.0,
+		"hurt": 1.4,
+		"hit_reach": 46.0,
+		"blast_reach": 1.3,
+		"dig": 0.8,
+		"tunnel": 150.0,
+		"pit_gap": 0.7,
+		"pits_per_cycle": 2,
+		"pit_width": 3,
+		"pit_depth": 2,
+		"emerge": 0.7,
+		"stomp_every": 2.2,
+		"warn": 1.5,
+		"boulder_blast_k": 2.3,
+		"regrow": 3.0,
+		"escape_grace": 1.2,
+		"catch_states": [
+			"charge"
+		]
+	},
+	"adapter": {
+		"ram_push": 320.0,
+		"ram_morale": 8,
+		"form_morale": 2,
+		"crush_morale": 10,
+		"reward_coins": 10
+	}
+}

@@ -49,6 +49,7 @@
 | `ChairLogic` — кресла на колёсиках, кегли | `Offices.gd` | `data/offices.json` → `chairs` | 12в |
 | `ThroneLogic` — трон начальника | `Offices.gd` | `data/offices.json` → `thrones` | 12в |
 | `TrapLogic` — заготовки и капканы | `Offices.gd` (ловит прораба через `Enemies.trap`) | `data/offices.json` → `traps` | 12в |
+| `BossLogic` — босс Крот-Прораб: фазы, таран, ямы, глыбы, бланки | `Boss.gd` (капкан — через `Offices.catch_at`) | `data/boss.json` | 13 |
 
 ## Что в старом коде (этапы 1–12) мешает переносу
 
