@@ -73,7 +73,7 @@ func setup(h: Player, idles: Array, after: float, gap: Vector2) -> void:
 ## Поза-реакция. Возвращает false, если такой позы нет или герой уже реагирует
 ## на что-то другое (force — продолжение того же гэга или механика вроде удара).
 func play_pose(p: String, dir: int = 0, force: bool = false) -> bool:
-	if not POSES.has(p) or (busy() and not force):
+	if not POSES.has(p) or (busy() and not force) or (hero != null and hero.fired):
 		return false
 	_start(p, POSES[p], false)
 	pose_dir = dir
@@ -83,7 +83,7 @@ func play_pose(p: String, dir: int = 0, force: bool = false) -> bool:
 
 ## Idle-сценка (без проверки «стоит ли без дела»).
 func play_idle(act: String) -> bool:
-	if not IDLES.has(act):
+	if not IDLES.has(act) or (hero != null and hero.fired):
 		return false
 	_start(act, IDLES[act], true)
 	_last_idle = act
@@ -114,15 +114,24 @@ func show_emote(kind: String, seconds: float = 1.2) -> void:
 	emote_t = 0.0
 	emote_len = seconds
 
+var _lost_at := -10.0
+
+## Этап 9: каска слетела только что (этим же ударом).
+func helmet_just_lost() -> bool:
+	return _time - _lost_at < 0.3
+
 func add_helmet() -> void:
 	extra_helmets = mini(extra_helmets + 1, 4)
 	_sfx.play("ding", 1.2)
 
 ## Верхняя каска слетает (удар, взрыв). Возвращает true, если было что терять.
+## Этап 9: за один удар слетает одна каска — и гэг, и мораль спрашивают об этом,
+## поэтому вторая потеря в течение 0,3 с не считается.
 func lose_helmet() -> bool:
-	if extra_helmets <= 0:
+	if extra_helmets <= 0 or helmet_just_lost():
 		return false
 	extra_helmets -= 1
+	_lost_at = _time
 	_drops.append({"kind": "helmet", "p": global_position + Vector2(0, HEAD_TOP - 6 - 7 * extra_helmets),
 		"v": Vector2(randf_range(-90, 90), -220), "rot": 0.0, "t": 0.0})
 	_sfx.play("ding", 0.9)

@@ -33,6 +33,8 @@ var brain: Object = null
 var climbing := false
 ## Этап 6б: героя тянут (верёвка из ямы) — физика и управление на паузе.
 var frozen := false
+## Этап 9: герой «уволен» (мораль на нуле) и ждёт «приёма на работу» (Morale).
+var fired := false
 
 @export_group("Бег (пиксели/сек)")
 @export var max_speed := 190.0
@@ -278,6 +280,8 @@ func play_action(anim: String, seconds: float, speed: float = 1.0) -> void:
 
 ## Отбросить героя (взрыв).
 func knockback(v: Vector2) -> void:
+	if fired:
+		return
 	climbing = false
 	velocity = v
 	_knock_time = 0.35

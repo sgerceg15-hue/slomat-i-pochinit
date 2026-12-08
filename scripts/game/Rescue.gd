@@ -73,6 +73,21 @@ func setup(lvl: LevelLoader, sup: Supports, stab: StabilitySystem, hero_list: Ar
 		add_child(p)
 		_sfx[n] = p
 
+## Этап 9: героя «приняли на работу» у флажка — яма и завал отсчитываются заново.
+func reset_hero(h: Player) -> void:
+	if not state.has(h):
+		return
+	var s: Dictionary = state[h]
+	s.floor_y = h.global_position.y
+	s.was_floor = true
+	s.pit = false
+	s.pit_t = 0.0
+	if s.trapped:
+		s.trapped = false
+		trapped_changed.emit(h, false)
+	s.trap_t = 0.0
+	s.help = 0.0
+
 func is_trapped(h: Player) -> bool:
 	return state.has(h) and state[h].trapped
 
@@ -94,7 +109,7 @@ func _physics_process(delta: float) -> void:
 	if level == null:
 		return
 	for h in heroes:
-		if is_instance_valid(h):
+		if is_instance_valid(h) and not h.fired:
 			_tick(h, state[h], delta)
 	queue_redraw()
 

@@ -2,8 +2,9 @@
 ##
 ## Чекпоинт — столбик с флажком (пиктограмма «Пункт охраны труда»). Герой подошёл —
 ## флажок взлетает вверх. Упавший за край уровня появляется у последнего
-## поднятого флажка (Party.respawn_fn), позже здесь же будет респаун после
-## «увольнения» (этап 9). Перезапуск комнаты — F3 / Start в любом месте.
+## поднятого флажка (Party.respawn_fn), здесь же «принимают на работу» после
+## «увольнения» (этап 9, Morale). Новый флажок восстанавливает мораль героя.
+## Перезапуск комнаты — F3 / Start в любом месте.
 ##
 ## Выход — жёлтый проём. В одиночной игре достаточно войти в него активным героем:
 ## напарник «пуф» появляется рядом (маршрут дважды проходить не надо).
@@ -105,6 +106,8 @@ func _check_checkpoints() -> void:
 	for i in checkpoints.size():
 		var cp: Dictionary = checkpoints[i]
 		for h in party.heroes:
+			if h.fired:
+				continue
 			var d: Vector2 = h.global_position - cp.pos
 			if absf(d.x) <= CP_DIST_X and absf(d.y) <= CP_DIST_Y:
 				if i != current:
@@ -127,6 +130,11 @@ func _in_door(h: Player) -> Dictionary:
 func _check_exit() -> void:
 	if exits.is_empty():
 		return
+	# Этап 9: пока кого-то «уволили», выход ждёт его «приёма на работу» (3 с).
+	for h in party.heroes:
+		if h.fired:
+			_door_half = 0.0
+			return
 	var need: Array = party.heroes if party.is_coop() else [party.active_hero()]
 	var inside := 0
 	var door := {}

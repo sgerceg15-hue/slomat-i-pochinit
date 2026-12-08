@@ -14,13 +14,19 @@
 ## развязка» (levels/z1_r02..z1_r04). Чекпоинты «C» и выход «E» (RoomFlow):
 ## вошли в выход — короткий отчёт и следующая комната, запас переносится с собой.
 ## Гнилой мост «~» (Supports), люк-ловушка «_» (Hatches).
-## F3 / Start — начать комнату заново, F4 — следующая комната (все, включая тестовые).
+## Этап 9: «Моральное состояние» (Morale): взрывы, обрушение и падения снижают
+## мораль, на нуле герой «увольняется» (анимация из data/firing.json) и через 3 с
+## «принимается на работу» у последнего флажка. Две шкалы морали с лицами в HUD.
+## Комната-витрина «Пункт охраны труда» (levels/test_r06) открывается первой.
+## F3 / Start — начать комнату заново, F4 — следующая комната (все, включая тестовые),
+## F5 — «уволить» активного героя (посмотреть анимации увольнения).
 extends Node2D
 
 ## Этап 8б: прототип — комнаты по порядку, игра начинается с первой.
 const PROTOTYPE := ["res://levels/z1_r02.txt", "res://levels/z1_r03.txt", "res://levels/z1_r04.txt"]
 ## Все комнаты по кнопке F4: сначала прототип, потом тестовые комнаты-витрины.
-const ROOMS := ["res://levels/z1_r02.txt", "res://levels/z1_r03.txt", "res://levels/z1_r04.txt",
+## Этап 9: первой открывается витрина «Пункт охраны труда», из неё выход ведёт в прототип.
+const ROOMS := ["res://levels/test_r06.txt", "res://levels/z1_r02.txt", "res://levels/z1_r03.txt", "res://levels/z1_r04.txt",
 	"res://levels/test_r05.txt", "res://levels/test_r04.txt", "res://levels/test_r03.txt",
 	"res://levels/test_r02.txt", "res://levels/test_r01.txt", "res://levels/test_r00.txt"]
 ## Комната, выбранная кнопкой F4 (переживает перезапуск сцены).
@@ -61,6 +67,7 @@ static var run_stars: Array = []
 @onready var chain_fx: ChainReaction = $ChainFx
 @onready var hatches: Hatches = $Hatches
 @onready var flow: RoomFlow = $Flow
+@onready var morale: Morale = $Morale
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Palette.BACKGROUND)
@@ -125,6 +132,15 @@ func _ready() -> void:
 	party.trapped_fn = rescue.is_trapped
 	flow.exit_entered.connect(_on_exit_entered)
 	flow.finished.connect(_on_room_finished)
+	# Этап 9: мораль, «увольнение» и «приём на работу» у последнего флажка.
+	morale.setup([bahlan, gvozdev] as Array[Player], party, explosions, stability)
+	morale.respawn_fn = flow.respawn_point
+	morale.rehired.connect(func(h): rescue.reset_hero(h))
+	morale.fired.connect(func(_h, _v): budget.fine("fired"))
+	flow.checkpoint_reached.connect(func(_i, h): morale.restore(h))
+	flow.exit_entered.connect(func(): morale.enabled = false)
+	$Hud.setup_morale(morale)
+	gags.watch_morale(morale)
 
 ## Минимум материалов для основного маршрута комнаты ("required_budget" в .json).
 func required_budget() -> Dictionary:
@@ -229,3 +245,5 @@ func _physics_process(_delta: float) -> void:
 		restart_room()
 	elif Input.is_action_just_pressed("next_room"):
 		next_room()
+	elif Input.is_action_just_pressed("debug_fire"):
+		morale.fire_hero(party.active_hero())
