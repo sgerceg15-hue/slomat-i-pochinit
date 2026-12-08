@@ -83,6 +83,8 @@ const MENU_SCENE := "res://scenes/menu.tscn"
 ## Этап 15: пауза и «Индекс Обрушения».
 var pause_menu: PauseMenu
 var collapse_index: CollapseIndexLogic
+## Этап 16: «лифтовая» музыка, которая ломается при обрушении.
+var music: Music
 
 ## Этап 15: новая смена из главного меню — кампания с первой комнаты, всё с нуля.
 static func new_run() -> void:
@@ -241,6 +243,15 @@ func _setup_ui() -> void:
 	explosions.chain_link.connect(func(_id, _n, _at, _peak): collapse_index.add("chain_link"))
 	stability.collapsed.connect(func(_c, _t): collapse_index.add("collapse"))
 	stability.shaking_started.connect(func(cells): collapse_index.add("shaking", mini(cells.size(), 5)))
+	# Этап 16: музыка фальшивит от взрывов и обрушений, чинится постройками и ремонтом.
+	music = Music.new()
+	music.name = "Music"
+	add_child(music)
+	explosions.exploded.connect(func(_at, _r): music.on("explosion"))
+	explosions.chain_link.connect(func(_id, _n, _at, _peak): music.on("chain"))
+	stability.collapsed.connect(func(_c, _t): music.on("collapse"))
+	supports.built.connect(func(_k, _c): music.on("built"))
+	machines.repaired.connect(func(_w, _h): music.on("repaired"))
 
 func _process(delta: float) -> void:
 	if collapse_index == null:
@@ -251,6 +262,7 @@ func _process(delta: float) -> void:
 
 func _unplanned_collapse() -> void:
 	camera.shake(3.0)
+	music.on("index_max")
 	$Hud.gauge.fly_off()
 	var a := party.active_hero()
 	var top := camera.get_screen_center_position() + Vector2(0, -170)

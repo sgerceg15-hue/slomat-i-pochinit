@@ -7,7 +7,8 @@ const RATE := 22050
 
 ## Все звуки по именам (для проверки data/gags.json).
 const NAMES := ["boing", "poof", "click", "thud", "knock", "clink", "crumble", "whoosh", "fizz", "boom",
-	"creak", "pickup", "ding", "pop", "squeak", "clap", "whistle", "sneeze", "slide", "fanfare"]
+	"creak", "pickup", "ding", "pop", "squeak", "clap", "whistle", "sneeze", "slide", "fanfare",
+	"stamp", "calc"]
 
 ## Звук по имени (для SfxBank).
 static func by_name(n: String) -> AudioStreamWAV:
@@ -32,6 +33,8 @@ static func by_name(n: String) -> AudioStreamWAV:
 		"sneeze": return sneeze()
 		"slide": return slide_whistle()
 		"fanfare": return fanfare()
+		"stamp": return stamp()
+		"calc": return calc()
 	push_warning("Нет звука «%s»" % n)
 	return click()
 
@@ -200,3 +203,38 @@ static func fanfare() -> AudioStreamWAV:
 				return v * env * 0.45
 			start += lens[i]
 		return 0.0)
+
+# --- Этап 16: звуки бюрократии и «лифтовая» музыка (GDD 7H) ----------------------
+
+## Штамп: глухой удар резины о бумагу с коротким «шлепком» бумаги.
+static func stamp() -> AudioStreamWAV:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 17
+	return _make(0.18, func(t: float, k: float) -> float:
+		var body := sin(TAU * (160.0 - 90.0 * k) * t) * pow(1.0 - k, 4.0)
+		var paper := rng.randf_range(-1.0, 1.0) * maxf(0.0, 1.0 - k * 6.0) * 0.5
+		return (body * 0.8 + paper) * 0.7)
+
+## «Пинг» калькулятора: короткий чистый писк (аудитор считает).
+static func calc() -> AudioStreamWAV:
+	return _make(0.07, func(t: float, k: float) -> float:
+		var sq := 1.0 if sin(TAU * 2350.0 * t) > 0.0 else -1.0
+		return sq * (1.0 - k) * 0.18)
+
+## Нота «электропиано» для лифтовой музыки — до первой октавы (MIDI 60), 0,9 с.
+## Другие ноты — та же запись с другим pitch_scale (scripts/audio/Music.gd).
+static func lift_key() -> AudioStreamWAV:
+	var f := 261.63
+	return _make(0.9, func(t: float, k: float) -> float:
+		var env := minf(1.0, t / 0.01) * pow(1.0 - k, 2.2)
+		var trem := 1.0 + 0.15 * sin(TAU * 5.0 * t)
+		var v := sin(TAU * f * t) * 0.6 + sin(TAU * f * 2.0 * t) * 0.22 * (1.0 - k) + sin(TAU * f * 3.0 * t) * 0.08 * (1.0 - k)
+		return v * env * trem * 0.5)
+
+## Мягкий бас — до малой октавы (MIDI 48), 0,6 с.
+static func lift_bass() -> AudioStreamWAV:
+	var f := 130.81
+	return _make(0.6, func(t: float, k: float) -> float:
+		var env := minf(1.0, t / 0.015) * pow(1.0 - k, 1.5)
+		return (sin(TAU * f * t) * 0.8 + sin(TAU * f * 2.0 * t) * 0.15) * env * 0.55)
+
