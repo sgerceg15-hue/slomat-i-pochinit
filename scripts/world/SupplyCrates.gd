@@ -23,6 +23,10 @@ var budget: Budget
 var heroes: Array = []
 ## Минимум комнаты: {"dynamite": n, "wood": n, "stone": n}.
 var minimum := {}
+## Этап 8б: если задано, минимум пересчитывается каждый кадр (Main.effective_minimum:
+## ресурсы, которые комната велит добыть самим, ящик выдаёт, только когда
+## их в комнате уже не осталось).
+var minimum_fn: Callable
 ## Ящики: {cell, pos (низ, середина), anim, flying: [{kind, p, v}]}.
 var crates: Array[Dictionary] = []
 var _time := 0.0
@@ -74,6 +78,8 @@ func use_crate(i: int) -> Dictionary:
 
 func _physics_process(delta: float) -> void:
 	_time += delta
+	if minimum_fn.is_valid():
+		minimum = minimum_fn.call()
 	for i in crates.size():
 		var c: Dictionary = crates[i]
 		c.anim = maxf(c.anim - delta, 0.0)

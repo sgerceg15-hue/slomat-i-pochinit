@@ -16,6 +16,14 @@
 
 Управление: [docs/CONTROLS.md](docs/CONTROLS.md).
 
+## Сборка для Windows (этап 8б)
+
+Готовый файл игры без Godot: в Godot 4.7.2 **Проект → Экспорт → Windows Desktop → Экспорт проекта** (шаблоны экспорта ставятся один раз: Редактор → Управление шаблонами экспорта → Загрузить). Или командой:
+```
+godot --headless --path . --export-release "Windows Desktop" builds/windows/slomat-i-pochinit.exe
+```
+Получится один файл `slomat-i-pochinit.exe` — его можно отдать друзьям для проверки прототипа.
+
 ## Проверка без окна (автотест)
 
 ```
@@ -27,8 +35,9 @@ godot --headless --path . res://tests/test_stage6.tscn
 godot --headless --path . res://tests/test_stage6b.tscn
 godot --headless --path . res://tests/test_stage6c.tscn
 godot --headless --path . res://tests/test_stage8.tscn
+godot --headless --path . res://tests/test_stage8b.tscn
 ```
-В конце каждого должно быть «ЭТАП N: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» (тесты этапов 4, 6, 6б, 6в и 8 идут по паре минут: они сами копают, взрывают, обрушивают потолки и ждут, пока герои заскучают).
+В конце каждого должно быть «ЭТАП N: ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ» (тесты этапов 4, 6, 6б, 6в, 8 и 8б идут по паре минут: они сами копают, взрывают, обрушивают потолки и ждут, пока герои заскучают).
 
 ## Что где лежит
 - `scenes/main.tscn` — тестовая сцена, `scenes/bahlan.tscn` и `scenes/gvozdev.tscn` — герои.
@@ -41,3 +50,4 @@ godot --headless --path . res://tests/test_stage8.tscn
 - Этап 6б: `scripts/world/SupplyCrates.gd` — аварийные ящики «R»; `scripts/game/Budget.gd` — отчётные монеты «$» и штрафы (только рейтинг); `scripts/game/Rescue.gd` — верёвка из ямы и спасение застрявшего напарника. Минимум материалов комнаты — "required_budget" в её .json; правила сохранения — docs/decisions.md.
 - Этап 6в: `data/gags.json` — все гэги таблицей «кто × событие → реакция» (новая запись — новый гэг, код не трогать); `scripts/game/GagSystem.gd` — читает таблицу и следит, чтобы гэги не накладывались и не было пауз; `scripts/art/HeroActs.gd` — позы-реакции, эмоции и idle-сценки героев; `scripts/world/Props.gd` — предметы-реакции (лампа, табличка, плакат, каска, кактус, летучая мышь, крот); `scripts/fx/GagFx.gd` — конфетти, «чих», пружинная перчатка, мышь в каске. Комната-витрина «Курилка» — `levels/test_r04.txt` (открывается первой); свои придуманные гэги — docs/humor_notes.md.
 - Этап 8: `scripts/world/Explosives.gd` — бочки «B», ящики с динамитом «D» и газ «G» в комнате (толкание, кирка, испуг, обвал); `ExplosiveBody.gd` — сама бочка или ящик; `GasPocket.gd` — клетка газа; `scripts/world/ExplosionSystem.gd` считает цепочки (звенья через 0,15 с, пик); `scripts/fx/ChainReaction.gd` — номера звеньев, тряска, замедление на пике, вспышка, пыль, конфетти и фанфары от 5 звеньев. Комната-витрина «Склад "Не взрывать"» — `levels/test_r05.txt` (открывается первой).
+- Этап 8б (контрольная точка): прототип из трёх комнат — `levels/z1_r02.txt` «Завал», `z1_r03.txt` «Гнилой мост», `z1_r04.txt` «Бочковая развязка» (игра начинается с «Завала»). `scripts/game/RoomFlow.gd` — флажки-чекпоинты «C», выход «E» и отчёт между комнатами; `scripts/world/Hatches.gd` — люк-ловушка «_»; гнилой мост «~» — в `Supports.gd`. "earn_first" в .json комнаты — что добывать самим (ящик не выдаёт, пока есть в комнате).

@@ -32,6 +32,12 @@ var active_index := 0
 var staying := false
 var brain := CompanionBrain.new()
 var level: LevelLoader
+## Этап 8б: куда вернуть упавшего за край героя (индекс героя → точка);
+## Main отдаёт сюда последний флажок-чекпоинт. Пусто — старт героя.
+var respawn_fn: Callable
+## Этап 8б: проверка «герой застрял и ждёт спасения» (Rescue.is_trapped).
+## Пока активный герой застрял, напарник к нему не телепортируется.
+var trapped_fn: Callable
 
 var _pad2_pressed := false  # нажата кнопка второго геймпада (он подключает игрока 2)
 var _prev := {}            # действие → было ли зажато в прошлом кадре
@@ -248,6 +254,8 @@ func _fall_check() -> void:
 			continue
 		var other := heroes[1 - heroes.find(h)]
 		var to := level.get_spawn("@" if h == heroes[0] else "&")
+		if respawn_fn.is_valid():
+			to = respawn_fn.call(heroes.find(h))
 		if other.is_on_floor() and other.global_position.y <= bottom:
 			to = other.global_position
 		_teleport(h, to)
@@ -258,6 +266,8 @@ func _fall_check() -> void:
 				brain.cursor = brain.trail.size()
 
 func _on_teleport_requested(hero: Player, to: Vector2) -> void:
+	if trapped_fn.is_valid() and trapped_fn.call(active_hero()):
+		return
 	_teleport(hero, to)
 	companion_teleported.emit(hero)
 

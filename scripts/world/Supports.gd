@@ -12,6 +12,10 @@
 ##     или другим куском моста. Устойчивость на мосты не действует.
 ##   Лестница (ladder, «H») — по ней лазают (прыжок — вверх, «вниз» — вниз).
 ##   Хрупкая доска Бахлана (fragile) — одна, живёт FRAGILE_TIME секунд.
+##   Гнилой мост (rotten, «~» в уровне, этап 8б) — старые доски над пропастью.
+##     Стоит любому герою встать на доску — мост трещит ROTTEN_DELAY секунды
+##     и осыпается доска за доской от того места, где наступили (ROTTEN_STEP
+##     между досками). Дерева не даёт (труха), штрафа нет — он и так гнилой.
 ## Все заглушки рисуются кодом.
 class_name Supports
 extends Node2D
@@ -32,12 +36,17 @@ const LADDER_MAX := 5
 ## На сколько досок вперёд Гвоздев может нарастить мост, стоя на краю.
 const BRIDGE_REACH := 6
 const FRAGILE_TIME := 3.0
+## Гнилой мост: через сколько секунд после шага осыпается первая доска
+## и через сколько — каждая следующая.
+const ROTTEN_DELAY := 0.25
+const ROTTEN_STEP := 0.07
 
 # Кадры атласа слоя.
 const TILE_BRIDGE := Vector2i(0, 0)
 const TILE_LADDER := Vector2i(1, 0)
 const TILE_LADDER_TOP := Vector2i(2, 0)
 const TILE_FRAGILE := Vector2i(3, 0)
+const TILE_ROTTEN := Vector2i(4, 0)
 
 var level: LevelLoader
 ## Счётчик изменений (для StabilitySystem).
@@ -53,6 +62,10 @@ var fragile_left := 0.0
 
 var layer: TileMapLayer
 var _time := 0.0
+## Этап 8б: герои (кто наступил на гнилой мост) и доски гнилого моста,
+## которые уже трещат: клетка → сколько секунд осталось до падения.
+var heroes: Array = []
+var rotten_timers := {}
 
 func setup(lvl: LevelLoader) -> void:
 	level = lvl
@@ -74,7 +87,7 @@ func is_ladder(cell: Vector2i) -> bool:
 ## На эту клетку можно встать сверху (мост, хрупкая доска, верх лестницы).
 func is_platform(cell: Vector2i) -> bool:
 	var k: String = kind_at.get(cell, "")
-	return k == "bridge" or k == "fragile" or (k == "ladder" and not is_ladder(cell + Vector2i.UP))
+	return k == "bridge" or k == "fragile" or k == "rotten" or (k == "ladder" and not is_ladder(cell + Vector2i.UP))
 
 ## Свободная клетка: нет ни блока, ни опоры.
 func is_free(cell: Vector2i) -> bool:
@@ -229,6 +242,8 @@ func check_footing(cell: Vector2i) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if not rotten_timers.is_empty() or not heroes.is_empty():
+		_tick_rotten(delta)
 	if kind_at.get(fragile_cell, "") == "fragile":
 		fragile_left -= delta
 		if fragile_left <= 0.0:
@@ -274,17 +289,57 @@ func _load_from_markers() -> void:
 		ladder.append(c)
 	if ladder.size() > 0:
 		add_ladder(ladder)
+	for c in level.markers.get("~", []):
+		kind_at[c] = "rotten"
+		layer.set_cell(c, 0, TILE_ROTTEN)
+
+# --- Гнилой мост (этап 8б) ---------------------------------------------------------
+
+## Кто-то наступил на гнилую доску cell: весь пролёт начинает осыпаться
+## от этого места в обе стороны.
+func crumble_rotten(cell: Vector2i) -> void:
+	if kind_at.get(cell, "") != "rotten" or rotten_timers.has(cell):
+		return
+	for dir in [Vector2i.LEFT, Vector2i.RIGHT]:
+		var c: Vector2i = cell
+		var i := 0
+		while kind_at.get(c, "") == "rotten":
+			if not rotten_timers.has(c):
+				rotten_timers[c] = ROTTEN_DELAY + ROTTEN_STEP * i
+			c += dir
+			i += 1
+	if not has_node("Creak"):
+		var p := AudioStreamPlayer.new()
+		p.name = "Creak"
+		p.stream = Synth.creak()
+		p.volume_db = -4.0
+		add_child(p)
+	get_node("Creak").play()
+
+func _tick_rotten(delta: float) -> void:
+	for h in heroes:
+		if is_instance_valid(h) and h.is_on_floor():
+			var under := level.world_to_cell(h.global_position + Vector2(0, 2))
+			if kind_at.get(under, "") == "rotten":
+				crumble_rotten(under)
+	for c in rotten_timers.keys():
+		rotten_timers[c] -= delta
+		if rotten_timers[c] <= 0.0:
+			rotten_timers.erase(c)
+			if kind_at.get(c, "") == "rotten":
+				remove_support(c)
 
 # --- Рисование заглушек ---------------------------------------------------------
 
 func _build_layer() -> void:
 	var T := Palette.TILE
-	var img := Image.create(T * 4, T, false, Image.FORMAT_RGBA8)
+	var img := Image.create(T * 5, T, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
 	_paint_plank(img, 0, Palette.WOOD, Palette.WOOD_DARK)
 	_paint_ladder(img, T, false)
 	_paint_ladder(img, T * 2, true)
 	_paint_plank(img, T * 3, Palette.WOOD.lightened(0.25), Palette.WOOD)
+	_paint_rotten(img, T * 4)
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(T, T)
 	ts.add_physics_layer()
@@ -296,7 +351,7 @@ func _build_layer() -> void:
 	var h := T / 2.0
 	# «Полка»: тонкая площадка сверху клетки, пропускает снизу.
 	var shelf := PackedVector2Array([Vector2(-h, -h), Vector2(h, -h), Vector2(h, -h + 6), Vector2(-h, -h + 6)])
-	for i in 4:
+	for i in 5:
 		var coords := Vector2i(i, 0)
 		src.create_tile(coords)
 		if coords == TILE_LADDER:
@@ -327,6 +382,28 @@ static func _paint_plank(img: Image, x0: int, fill: Color, dark: Color) -> void:
 	for i in 6:
 		img.set_pixel(x0 + 2 + i, 7 + i, dark)
 		img.set_pixel(x0 + T - 3 - i, 7 + i, dark)
+
+## Гнилая доска: серо-зелёная, с дырками и мхом, подкосы поломаны.
+static func _paint_rotten(img: Image, x0: int) -> void:
+	var T := Palette.TILE
+	var fill := Palette.WOOD.lerp(Color("6f7a5a"), 0.55)
+	var dark := fill.darkened(0.35)
+	for x in T:
+		for y in 7:
+			var c := fill
+			if y == 0:
+				c = fill.lightened(0.15)
+			elif y >= 5:
+				c = dark
+			# Дырки в трухлявой доске.
+			if (x in [6, 7, 19, 27] and y in [2, 3]) or (x == 13 and y >= 4):
+				c = Color(0, 0, 0, 0)
+			img.set_pixel(x0 + x, y, c)
+		if x % 5 == 1:
+			img.set_pixel(x0 + x, 0, Color("7fa04a"))
+	# Подкос остался только один, и тот надломлен.
+	for i in 4:
+		img.set_pixel(x0 + 3 + i, 7 + i, dark)
 
 static func _paint_ladder(img: Image, x0: int, top: bool) -> void:
 	var T := Palette.TILE

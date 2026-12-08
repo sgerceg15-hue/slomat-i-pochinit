@@ -2,7 +2,7 @@
 .godot/
 .import/
 export.cfg
-export_presets.cfg
+# export_presets.cfg хранится в git (этап 8б): в нём нет паролей, только настройки сборки для Windows.
 *.translation
 mono_crash.*.json
 .mono/

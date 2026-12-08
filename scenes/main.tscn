@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scripts/Main.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/LevelLoader.gd" id="2"]
@@ -22,13 +22,15 @@
 [ext_resource type="Script" path="res://scripts/game/GagSystem.gd" id="gags"]
 [ext_resource type="Script" path="res://scripts/world/Explosives.gd" id="explosives"]
 [ext_resource type="Script" path="res://scripts/fx/ChainReaction.gd" id="chain"]
+[ext_resource type="Script" path="res://scripts/world/Hatches.gd" id="hatches"]
+[ext_resource type="Script" path="res://scripts/game/RoomFlow.gd" id="flow"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1")
 
 [node name="Level" type="Node2D" parent="."]
 script = ExtResource("2")
-level_path = "res://levels/test_r05.txt"
+level_path = "res://levels/z1_r02.txt"
 
 [node name="Props" type="Node2D" parent="."]
 script = ExtResource("props")
@@ -50,6 +52,12 @@ script = ExtResource("drops")
 
 [node name="Explosives" type="Node2D" parent="."]
 script = ExtResource("explosives")
+
+[node name="Hatches" type="Node2D" parent="."]
+script = ExtResource("hatches")
+
+[node name="Flow" type="Node2D" parent="."]
+script = ExtResource("flow")
 
 [node name="Crates" type="Node2D" parent="."]
 script = ExtResource("crates")

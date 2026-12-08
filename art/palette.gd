@@ -13,6 +13,7 @@ const STONE := Color("6d6f78")       # #: камень (прочный)
 const STONE_DARK := Color("4b4d55")
 const WOOD := Color("a8743a")        # w: дерево
 const WOOD_DARK := Color("7d5427")
+const HATCH := Color("8f6331")        # _: крышка люка-ловушки (этап 8б)
 const BEDROCK := Color("2e2a33")     # X: коренная порода (не ломается)
 const BEDROCK_DARK := Color("1f1c23")
 const EXIT := Color("e8c547")        # E: выход из комнаты (пока просто метка)

@@ -21,6 +21,7 @@ const SOLID_TILES := {
 	"w": ["wood", Palette.WOOD, Palette.WOOD_DARK],
 	"X": ["bedrock", Palette.BEDROCK, Palette.BEDROCK_DARK],
 	"M": ["mechanism", Palette.MECHANISM, Palette.MECHANISM_DARK],
+	"_": ["hatch", Palette.HATCH, Palette.WOOD_DARK],
 }
 
 ## Символы, которые понадобятся на следующих этапах. Пока их просто пропускаем
@@ -31,7 +32,8 @@ const SOLID_TILES := {
 ## Этап 6в: предметы-реакции (scripts/world/Props.gd): L лампа, T табличка,
 ## p плакат, h каска, c кактус, b летучая мышь, m норка крота.
 ## Этап 8: B бочка, D ящик с динамитом, G газовый карман (scripts/world/Explosives.gd).
-const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD"
+## Этап 8б: C чекпоинт и E выход (scripts/game/RoomFlow.gd), ~ гнилой мост (Supports.gd).
+const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD~"
 
 @export_file("*.txt") var level_path := "res://levels/test_r00.txt"
 
@@ -71,6 +73,7 @@ func load_from_file(path: String) -> bool:
 		push_error("Не найден файл уровня: %s" % path)
 		return false
 	var text := f.get_as_text()
+	level_path = path
 	meta = _load_meta(path.get_basename() + ".json")
 	load_from_text(text)
 	return true
