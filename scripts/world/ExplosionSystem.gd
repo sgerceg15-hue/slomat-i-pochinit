@@ -50,9 +50,14 @@ func throw_dynamite(at: Vector2, vel: Vector2, by: Node = null) -> Dynamite:
 	_sfx.play("fizz", randf_range(0.95, 1.1))
 	return d
 
-## damage — урон блокам (газ слабее: 2), push_scale — сила толчка.
+## Этап 12б: насколько текущий взрыв бьёт по морали (1 — как обычно). Читает
+## Morale в обработчике сигнала exploded; хлопок спор — «пф», он слабее.
+var hurt_scale := 1.0
+
+## damage — урон блокам (газ слабее: 2), push_scale — сила толчка,
+## hurt — во сколько раз слабее (или сильнее) взрыв бьёт по морали.
 func explode(at: Vector2, radius: float, source: Node = null, damage: int = Blocks.EXPLOSION_DAMAGE,
-		push_scale: float = 1.0) -> void:
+		push_scale: float = 1.0, hurt: float = 1.0) -> void:
 	var cid := 0
 	if source != null and source.get("chain_id") != null:
 		cid = int(source.chain_id)
@@ -72,7 +77,9 @@ func explode(at: Vector2, radius: float, source: Node = null, damage: int = Bloc
 	_push(at, radius, source, push_scale)
 	ExplosionFx.spawn(self, at, radius)
 	_sfx.play("boom", randf_range(0.85, 1.05) * (1.25 if damage < Blocks.EXPLOSION_DAMAGE else 1.0))
+	hurt_scale = hurt
 	exploded.emit(at, radius)
+	hurt_scale = 1.0
 	blasted.emit(at, radius, by)
 	var ch: Dictionary = chains.get(cid, {"count": 0})
 	ch.count += 1

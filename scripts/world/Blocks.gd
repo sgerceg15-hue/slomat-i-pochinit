@@ -38,6 +38,11 @@ const DEFS := {
 				"color": Palette.TAPE, "dark": Palette.TAPE_DARK},
 	"conveyor": {"symbol": "Z", "hp": -1, "weight": 3.0, "debris": 0, "sound": "clink",
 				"color": Palette.CONVEYOR, "dark": Palette.CONVEYOR_DARK},
+	# Этап 12б (scripts/world/Caves.gd): водяной карман «o» — мягкая мокрая порода.
+	# Ломается как земля; сломали — из клетки льётся вода (грибы растут от воды).
+	# Ресурсов не даёт.
+	"water_pocket": {"symbol": "o", "hp": 2, "weight": 1.0, "debris": 2, "sound": "thud",
+				"color": Palette.WATER_POCKET, "dark": Palette.WATER_POCKET_DARK},
 }
 
 ## Урон одного удара кирки Бахлана.

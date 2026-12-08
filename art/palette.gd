@@ -106,3 +106,23 @@ const BG_MID := Color("2a222c")
 const BG_MID_WOOD := Color("3a2c26")
 const BG_NEAR := Color("15111a")
 const BG_LAMP := Color("8a6a3a")
+
+# --- Этап 12б: зона 2 «Грибные пещеры» (scripts/world/Caves.gd) ---
+const WATER_POCKET := Color("3c5f78")        # o: водяной карман (мокрая порода)
+const WATER_POCKET_DARK := Color("27405a")
+const WATER := Color("5fb4e8")               # струя и лужа
+const WATER_LIGHT := Color("bfe6ff")
+const MUSHROOM_CAP := Color("3fb7a6")        # грибной мост: шляпка
+const MUSHROOM_GILLS := Color("e8dcc0")      # пластинки под шляпкой
+const MUSHROOM_SPOT := Color("eafff8")
+const MUSHROOM_STEM := Color("d9cfb4")
+const SPORE := Color("c9a3e8")               # гроздь спор
+const SPORE_HOT := Color("ff8a3c")           # раздулась от тепла
+const FUSE := Color("8a6a3a")                # бикфордов шнур
+const FUSE_BURNT := Color("2a2226")
+const SPARK := Color("ffe08a")
+const PLUNGER := Color("b8452e")             # взрывная машинка
+const BG_CAVE := Color("17141f")             # фон пещер
+const BG_CAVE_ROCK := Color("1f1a2a")
+const BG_GLOW := Color("3fb7a6")             # светящиеся грибы на фоне
+

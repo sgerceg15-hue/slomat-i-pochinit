@@ -271,4 +271,5 @@ func _on_explosion(at: Vector2, radius: float) -> void:
 		if dist > reach:
 			continue
 		var k := 1.0 - dist / reach
-		damage(h, lerpf(BLAST_MIN, BLAST_MAX, k), "blast")
+		var scale := explosions.hurt_scale if explosions != null else 1.0
+		damage(h, lerpf(BLAST_MIN, BLAST_MAX, k) * scale, "blast")

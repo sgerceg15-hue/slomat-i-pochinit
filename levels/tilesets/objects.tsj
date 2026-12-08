@@ -4,12 +4,12 @@
  "tiledversion": "1.11.0",
  "name": "Объекты",
  "image": "objects.png",
- "imagewidth": 960,
+ "imagewidth": 1120,
  "imageheight": 32,
  "tilewidth": 32,
  "tileheight": 32,
- "tilecount": 30,
- "columns": 30,
+ "tilecount": 35,
+ "columns": 35,
  "margin": 0,
  "spacing": 0,
  "tiles": [
@@ -545,6 +545,126 @@
      "name": "description",
      "type": "string",
      "value": "Шестерёнка для лебёдки (можно спрятать в блоке: появится, когда блок сломают)"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "type": "spores",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "s"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Грибные споры: от тепла (взрыв, горящий шнур, искрящая шашка рядом) раздуваются и хлопают — подбрасывают героев и поджигают соседние споры и бочки. regrow — через сколько секунд вырастут снова (0 — никогда)"
+    },
+    {
+     "name": "regrow",
+     "type": "float",
+     "value": 12.0
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "type": "mushroom_sprout",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "f"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Грибница (ставить на пол у края пропасти): намокла — растит грибной мост на уровне пола. dir — куда (left/right), length — сколько клеток"
+    },
+    {
+     "name": "dir",
+     "type": "string",
+     "value": "right"
+    },
+    {
+     "name": "length",
+     "type": "int",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "type": "fuse",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "j"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Бикфордов шнур (удобно прямоугольником): горит клетка за клеткой и поджигает бочки, ящики, газ и споры рядом. Кирка перерубает. Поджигают взрывная машинка или взрыв"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "type": "plunger",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "x"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Взрывная машинка: «строить» рядом — поджигает шнур в соседних клетках"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "type": "cave_in",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "Q"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Начало обвала (ставить на пол туннеля): герой прошёл — потолок рушится следом столбец за столбцом. speed — клеток/с, delay — пауза перед обвалом (с), length — сколько столбцов, depth — толщина обвала, dir — left/right. Крепь держит свой столбец"
+    },
+    {
+     "name": "speed",
+     "type": "float",
+     "value": 1.4
+    },
+    {
+     "name": "delay",
+     "type": "float",
+     "value": 1.0
+    },
+    {
+     "name": "length",
+     "type": "int",
+     "value": 30
+    },
+    {
+     "name": "depth",
+     "type": "int",
+     "value": 2
+    },
+    {
+     "name": "dir",
+     "type": "string",
+     "value": "right"
     }
    ]
   }

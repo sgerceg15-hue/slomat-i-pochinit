@@ -1616,6 +1616,189 @@
 					"emote": "sweat"
 				}
 			]
+		},
+		{
+			"id": "spores_puff",
+			"a": "actor",
+			"b": "spores",
+			"near": 160,
+			"always": true,
+			"cooldown": 2,
+			"do": [
+				{
+					"emote": "!"
+				},
+				{
+					"t": 0.5,
+					"pose": "sneeze"
+				},
+				{
+					"t": 0.5,
+					"fx": "sneeze"
+				}
+			]
+		},
+		{
+			"id": "spores_other_laugh",
+			"a": "other",
+			"b": "spores",
+			"chance": 0.6,
+			"cooldown": 4,
+			"do": [
+				{
+					"t": 0.3,
+					"pose": "laugh"
+				}
+			]
+		},
+		{
+			"id": "water_look",
+			"a": "actor",
+			"b": "water",
+			"always": true,
+			"do": [
+				{
+					"emote": "!"
+				},
+				{
+					"t": 0.2,
+					"pose": "look_up"
+				}
+			]
+		},
+		{
+			"id": "mushroom_wow",
+			"a": "actor",
+			"b": "mushroom",
+			"always": true,
+			"do": [
+				{
+					"emote": "heart"
+				},
+				{
+					"t": 0.3,
+					"pose": "applaud"
+				}
+			]
+		},
+		{
+			"id": "mushroom_other_proud",
+			"a": "other",
+			"b": "mushroom",
+			"chance": 0.6,
+			"cooldown": 4,
+			"do": [
+				{
+					"t": 0.6,
+					"pose": "proud"
+				}
+			]
+		},
+		{
+			"id": "fuse_cut_sweat",
+			"a": "actor",
+			"b": "fuse_cut",
+			"always": true,
+			"do": [
+				{
+					"emote": "sweat"
+				}
+			]
+		},
+		{
+			"id": "fuse_cut_other_applaud",
+			"a": "other",
+			"b": "fuse_cut",
+			"chance": 0.5,
+			"cooldown": 4,
+			"do": [
+				{
+					"t": 0.3,
+					"pose": "applaud"
+				}
+			]
+		},
+		{
+			"id": "plunger_proud",
+			"a": "actor",
+			"b": "plunger",
+			"always": true,
+			"do": [
+				{
+					"pose": "proud"
+				}
+			]
+		},
+		{
+			"id": "plunger_other_cover",
+			"a": "other",
+			"b": "plunger",
+			"always": true,
+			"do": [
+				{
+					"t": 0.1,
+					"pose": "cover_eyes"
+				},
+				{
+					"t": 0.1,
+					"emote": "sweat"
+				}
+			]
+		},
+		{
+			"id": "cave_in_alarm",
+			"a": "actor",
+			"b": "cave_in",
+			"always": true,
+			"interrupt": true,
+			"do": [
+				{
+					"emote": "!"
+				},
+				{
+					"t": 0.15,
+					"pose": "look_up"
+				}
+			]
+		},
+		{
+			"id": "cave_in_other_cover",
+			"a": "other",
+			"b": "cave_in",
+			"always": true,
+			"do": [
+				{
+					"t": 0.3,
+					"pose": "cover_head"
+				}
+			]
+		},
+		{
+			"id": "cave_in_held_proud",
+			"a": "gvozdev",
+			"b": "cave_in_held",
+			"near": 260,
+			"cooldown": 3,
+			"do": [
+				{
+					"pose": "proud"
+				},
+				{
+					"t": 0.2,
+					"emote": "stars"
+				}
+			]
+		},
+		{
+			"id": "cave_in_held_sweat",
+			"a": "actor",
+			"b": "cave_in_held",
+			"cooldown": 3,
+			"do": [
+				{
+					"emote": "sweat"
+				}
+			]
 		}
 	]
 }
