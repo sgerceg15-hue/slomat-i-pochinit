@@ -148,7 +148,7 @@ func chain_links(id: int) -> Array:
 
 func _test_room() -> void:
 	print("Комната «Склад \"Не взрывать\"»:")
-	check(MainScript.ROOMS[0] == ROOM, "игра открывается со склада")
+	check(MainScript.ROOMS.has(ROOM), "склад есть среди комнат (F4)")
 	check(explosives.alive_bodies("barrel").size() == 8 and explosives.alive_bodies("crate").size() == 1
 		and explosives.alive_gas().size() == 4, "8 бочек, ящик с динамитом и 4 клетки газа (%d, %d, %d)"
 		% [explosives.alive_bodies("barrel").size(), explosives.alive_bodies("crate").size(), explosives.alive_gas().size()])

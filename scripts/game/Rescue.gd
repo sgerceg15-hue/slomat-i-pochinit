@@ -292,10 +292,15 @@ func _helper(h: Player) -> Player:
 	for by in heroes:
 		if by == h or is_trapped(by) or by.frozen:
 			continue
-		if by.control == Player.Ctrl.PLAYER and by.tool_held("build") \
-				and by.global_position.distance_to(h.global_position) <= RESCUE_REACH:
+		if by.control == Player.Ctrl.PLAYER and by.tool_held("build") and _reach(by, h) <= RESCUE_REACH:
 			return by
 	return null
+
+## Этап 8б: тянут за ноги или за каску — что ближе. Так из погреба под люком
+## (герой ниже пола) напарника можно вытащить, стоя на крышке или рядом с ней.
+func _reach(by: Player, h: Player) -> float:
+	var p := by.global_position
+	return minf(p.distance_to(h.global_position), p.distance_to(h.global_position + Vector2(0, -50)))
 
 func _pull_out(h: Player, s: Dictionary, by: Player) -> void:
 	var to := by.global_position

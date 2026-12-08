@@ -10,11 +10,19 @@
 ## (GagSystem + data/gags.json), позы, эмоции и idle-сценки героев (HeroActs).
 ## Этап 8: бочки, ящики с динамитом и газ (Explosives), красота цепной реакции
 ## (ChainReaction: номера звеньев, тряска, замедление на пике, конфетти от 5 звеньев).
-## F3 — начать комнату заново, F4 — следующая тестовая комната.
+## Этап 8б: прототип из трёх комнат зоны 1 — «Завал», «Гнилой мост», «Бочковая
+## развязка» (levels/z1_r02..z1_r04). Чекпоинты «C» и выход «E» (RoomFlow):
+## вошли в выход — короткий отчёт и следующая комната, запас переносится с собой.
+## Гнилой мост «~» (Supports), люк-ловушка «_» (Hatches).
+## F3 / Start — начать комнату заново, F4 — следующая комната (все, включая тестовые).
 extends Node2D
 
-## Тестовые комнаты по кнопке F4 (первая открывается при запуске).
-const ROOMS := ["res://levels/test_r05.txt", "res://levels/test_r04.txt", "res://levels/test_r03.txt", "res://levels/test_r02.txt", "res://levels/test_r01.txt", "res://levels/test_r00.txt"]
+## Этап 8б: прототип — комнаты по порядку, игра начинается с первой.
+const PROTOTYPE := ["res://levels/z1_r02.txt", "res://levels/z1_r03.txt", "res://levels/z1_r04.txt"]
+## Все комнаты по кнопке F4: сначала прототип, потом тестовые комнаты-витрины.
+const ROOMS := ["res://levels/z1_r02.txt", "res://levels/z1_r03.txt", "res://levels/z1_r04.txt",
+	"res://levels/test_r05.txt", "res://levels/test_r04.txt", "res://levels/test_r03.txt",
+	"res://levels/test_r02.txt", "res://levels/test_r01.txt", "res://levels/test_r00.txt"]
 ## Комната, выбранная кнопкой F4 (переживает перезапуск сцены).
 static var room_override := ""
 ## Этап 6б. Запас, с которым команда пришла в следующую комнату (F4 / выход);
@@ -25,6 +33,11 @@ static var entry_path := ""
 static var entry_stock := {}
 ## Следующая загрузка сцены — перезапуск той же комнаты.
 static var restarting := false
+## Сцена вот-вот перезагрузится с комнатой room_override (выход, F3, F4).
+signal room_change_requested
+
+## Этап 8б: звёзды за пройденные комнаты прототипа в этом забеге.
+static var run_stars: Array = []
 
 @onready var level: LevelLoader = $Level
 @onready var bahlan: Player = $Bahlan
@@ -46,6 +59,8 @@ static var restarting := false
 @onready var gags: GagSystem = $Gags
 @onready var explosives: Explosives = $Explosives
 @onready var chain_fx: ChainReaction = $ChainFx
+@onready var hatches: Hatches = $Hatches
+@onready var flow: RoomFlow = $Flow
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Palette.BACKGROUND)
@@ -93,12 +108,52 @@ func _ready() -> void:
 	# Штрафы — только для рейтинга: обрушение и порча построенного.
 	stability.collapsed.connect(func(_c, _t): budget.fine("collapse"))
 	supports.broken.connect(func(kind, _cells):
-		if kind != "fragile":
+		if kind != "fragile" and kind != "rotten":
 			budget.fine("property"))
+	# Этап 8б: гнилой мост, люк-ловушка, чекпоинты и выход.
+	supports.heroes = heroes
+	supports.broken.connect(func(kind, cells):
+		if kind == "rotten":
+			for c in cells:
+				for i in 3:
+					debris.spawn("wood", level.cell_center(c) + Vector2(randf_range(-10, 10), -8),
+						Vector2(randi_range(8, 14), 4), Vector2(randf_range(-40, 40), randf_range(-60, 0))))
+	hatches.setup(level, heroes)
+	crates.minimum_fn = effective_minimum
+	flow.setup(level, party, budget)
+	party.respawn_fn = flow.respawn_point
+	party.trapped_fn = rescue.is_trapped
+	flow.exit_entered.connect(_on_exit_entered)
+	flow.finished.connect(_on_room_finished)
 
 ## Минимум материалов для основного маршрута комнаты ("required_budget" в .json).
 func required_budget() -> Dictionary:
 	return level.meta.get("required_budget", {})
+
+## Этап 8б. Минимум, до которого пополняют запас вход в комнату и аварийный ящик.
+## Ресурсы из "earn_first" (например, дерево в «Гнилом мосту») комната велит добыть
+## самим: ящик выдаёт их, только если в комнате уже не осталось столько,
+## сколько нужно (целых блоков, из которых они выпадают, и лежащих ресурсов).
+## Так урок «обломки → дерево → мост» не пропадает, а тупика всё равно нет.
+func effective_minimum() -> Dictionary:
+	var need := required_budget().duplicate()
+	for kind in level.meta.get("earn_first", []):
+		if not need.has(kind):
+			continue
+		need[kind] = maxi(int(need[kind]) - room_reserve(kind), 0)
+	return need
+
+## Сколько ресурса kind ещё можно добыть в комнате: целые нарисованные блоки
+## (поставленные героями ресурсов не дают) плюс ресурсы, лежащие на земле.
+func room_reserve(kind: String) -> int:
+	var n := 0
+	for cell in level.cells:
+		var y: Dictionary = ResourceDrops.YIELD.get(level.cells[cell], {})
+		if y.has(kind) and not level.built.has(cell) and not level.is_protected(cell):
+			n += int(y[kind])
+	if drops != null:
+		n += drops.count(kind)
+	return n
 
 ## Запас при входе в комнату (docs/decisions.md, этап 6б):
 ##   перезапуск (F3) — ровно тот запас, с которым вошли в комнату;
@@ -114,7 +169,7 @@ func _enter_room() -> void:
 			stock.reset(level.meta.get("start_resources", {}))
 		else:
 			stock.reset(carry_stock)
-		stock.top_up(required_budget())
+		stock.top_up(effective_minimum())
 		entry_path = path
 		entry_stock = stock.snapshot()
 	restarting = false
@@ -124,7 +179,7 @@ func _enter_room() -> void:
 ## штрафы и монеты комнаты обнуляются.
 func restart_room() -> void:
 	restarting = true
-	get_tree().reload_current_scene()
+	_reload()
 
 ## F4 (позже — выход «E»): следующая комната, запас переносится с собой.
 func next_room() -> void:
@@ -132,9 +187,44 @@ func next_room() -> void:
 	room_override = ROOMS[(ROOMS.find(cur) + 1) % ROOMS.size()]
 	carry_stock = stock.snapshot()
 	restarting = false
-	get_tree().reload_current_scene()
+	_reload()
+
+## Этап 8б: вошли в выход — звёзды комнаты в копилку забега.
+func _on_exit_entered() -> void:
+	var proto := PROTOTYPE.has(level.level_path)
+	if proto:
+		run_stars.append(flow.stars)
+	flow.set_run(run_stars, proto and level.level_path == PROTOTYPE[-1])
+
+## Отчёт показан: следующая комната прототипа (запас с собой). После последней —
+## прототип начинается сначала. Из тестовой комнаты выход ведёт, как F4.
+func _on_room_finished() -> void:
+	var path := level.level_path
+	var i := PROTOTYPE.find(path)
+	if i == PROTOTYPE.size() - 1:
+		room_override = PROTOTYPE[0]
+		carry_stock = {}
+		run_stars = []
+		entry_path = ""
+	elif i >= 0:
+		room_override = PROTOTYPE[i + 1]
+		carry_stock = stock.snapshot()
+	else:
+		room_override = ROOMS[(ROOMS.find(path) + 1) % ROOMS.size()]
+		carry_stock = stock.snapshot()
+	restarting = false
+	_reload()
+
+## Перезагрузка сцены с новой комнатой. В автотестах главная сцена — сам тест:
+## тогда сцену не трогаем, только сообщаем (room_override уже выставлен).
+func _reload() -> void:
+	room_change_requested.emit()
+	if get_tree().current_scene == self:
+		get_tree().reload_current_scene()
 
 func _physics_process(_delta: float) -> void:
+	if flow.state != "play":
+		return
 	if Input.is_action_just_pressed("restart_room"):
 		restart_room()
 	elif Input.is_action_just_pressed("next_room"):

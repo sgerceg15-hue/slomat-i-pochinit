@@ -631,7 +631,9 @@ func _test_exhaustion_r02() -> void:
 	Input.action_release("p1_jump")
 	var exit_x: float = (level.markers["E"][0].x + 0.5) * T
 	await walk_right(gvozdev, "p1", exit_x, 15.0, false)
-	check(gvozdev.global_position.x >= exit_x - 4.0 and absf(gvozdev.global_position.y - 12 * T) < 2.0,
+	# Этап 8б: выход «E» работает — герой, вошедший в проём, замирает чуть раньше середины.
+	var entered: bool = main.get_node("Flow").state != "play"
+	check((gvozdev.global_position.x >= exit_x - 4.0 or entered) and absf(gvozdev.global_position.y - 12 * T) < 2.0,
 		"Гвоздев дошёл до выхода (%.1f, %.1f)" % [gvozdev.global_position.x / T, gvozdev.global_position.y / T])
 
 ## Комната-витрина «Аварийный выход»: всё новое видно сразу.

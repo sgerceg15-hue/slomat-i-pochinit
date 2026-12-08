@@ -21,6 +21,10 @@ const DEFS := {
 	# маршрута). Не ломается ничем и, как коренная порода, служит опорой.
 	"mechanism": {"symbol": "M", "hp": -1, "weight": 3.0, "debris": 0, "sound": "clink",
 				"color": Palette.MECHANISM, "dark": Palette.MECHANISM_DARK},
+	# Этап 8б: крышка люка-ловушки «_» (scripts/world/Hatches.gd). Не ломается,
+	# служит опорой; люк сам открывается под героем и захлопывается.
+	"hatch": {"symbol": "_", "hp": -1, "weight": 1.0, "debris": 0, "sound": "knock",
+				"color": Palette.HATCH, "dark": Palette.WOOD_DARK},
 }
 
 ## Урон одного удара кирки Бахлана.
@@ -38,6 +42,6 @@ static func max_hp(type_name: String) -> int:
 static func is_breakable(type_name: String) -> bool:
 	return max_hp(type_name) > 0
 
-## Опора для устойчивости: коренная порода и ключевые механизмы.
+## Опора для устойчивости: коренная порода, ключевые механизмы и крышка люка.
 static func is_anchor(type_name: String) -> bool:
-	return type_name == "bedrock" or type_name == "mechanism"
+	return type_name == "bedrock" or type_name == "mechanism" or type_name == "hatch"
