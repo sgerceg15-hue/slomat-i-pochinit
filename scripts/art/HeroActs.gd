@@ -28,6 +28,14 @@ const POSES := {
 const IDLES := {
 	"juggle": 3.2, "sandwich": 3.0, "whistle": 2.4, "yawn": 2.0, "flex": 2.0,
 	"blueprint": 3.2, "helmet_slip": 2.4, "measure": 2.6, "doodle": 3.0,
+	# Этап 14: ещё по пять сценок на героя (GDD 7J1, цель — 10 на героя).
+	# Бахлан: ковыряет в носу ручкой кирки, чешет затылок каской, чиркает спичкой
+	# и обжигает пальцы, засыпает стоя, любуется своей шашкой.
+	"nose_pick": 2.6, "scratch": 2.4, "match_burn": 2.8, "nap": 3.2, "admire": 2.6,
+	# Гвоздев: ватерпас (пузырёк убегает, он клонится следом), пересчёт досок на
+	# пальцах (сбился), термос (обжёгся), полирует каску (блик слепит), гвоздь
+	# в воздух — молотком по пальцу.
+	"level_tool": 3.0, "count_planks": 3.0, "tea": 3.0, "polish": 2.6, "hammer_thumb": 2.6,
 }
 const EMOTES := ["!", "?", "...", "skull", "stars", "heart", "notes", "sweat", "zzz", "coin", "anger"]
 
@@ -61,7 +69,7 @@ var _sfx: SfxBank
 
 func _ready() -> void:
 	z_index = 6
-	_sfx = SfxBank.new().setup(["clap", "whistle", "pop", "ding", "sneeze", "squeak", "slide"], -12.0)
+	_sfx = SfxBank.new().setup(["clap", "whistle", "pop", "ding", "sneeze", "squeak", "slide", "fizz", "boing", "knock"], -12.0)
 	add_child(_sfx)
 
 func setup(h: Player, idles: Array, after: float, gap: Vector2) -> void:
@@ -210,6 +218,44 @@ func _moments() -> void:
 			_at(0.85, func(): show_emote("heart", 1.0))
 		"flex":
 			_at(0.2, func(): show_emote("notes", 1.2))
+		"nose_pick":
+			_at(0.7, func(): show_emote("sweat", 0.8))
+			_at(0.85, func(): _sfx.play("sneeze", 1.5))
+		"scratch":
+			_at(0.35, func(): show_emote("?", 1.2))
+		"match_burn":
+			_at(0.3, func(): _sfx.play("fizz", 1.6))
+			_at(0.55, func():
+				show_emote("anger", 0.9)
+				_sfx.play("squeak", 1.4))
+		"nap":
+			_at(0.1, func(): show_emote("zzz", 1.8))
+			_at(0.72, func():
+				show_emote("!", 0.8)
+				_sfx.play("boing", 1.4))
+		"admire":
+			_at(0.25, func(): show_emote("heart", 1.4))
+		"level_tool":
+			_at(0.55, func(): show_emote("?", 0.9))
+		"count_planks":
+			_at(0.3, func(): _sfx.play("pop", 1.3))
+			_at(0.45, func(): _sfx.play("pop", 1.4))
+			_at(0.6, func(): _sfx.play("pop", 1.5))
+			_at(0.75, func(): show_emote("?", 1.0))
+		"tea":
+			_at(0.55, func():
+				show_emote("sweat", 0.9)
+				_sfx.play("squeak", 1.6))
+		"polish":
+			_at(0.6, func():
+				show_emote("stars", 0.8)
+				_sfx.play("ding", 1.8))
+		"hammer_thumb":
+			_at(0.3, func(): _sfx.play("knock", 1.4))
+			_at(0.5, func(): _sfx.play("knock", 1.4))
+			_at(0.7, func():
+				_sfx.play("knock", 0.9)
+				show_emote("anger", 1.0))
 		"applaud":
 			for i in 6:
 				_at(0.12 + i * 0.13, func(): _sfx.play("clap", randf_range(0.9, 1.2)))
@@ -304,6 +350,36 @@ func _apply_pose() -> void:
 		"doodle":
 			var c := minf(k * 5.0, 1.0) * (1.0 - maxf(k - 0.8, 0.0) / 0.2)
 			scl = Vector2(1.0 + 0.1 * c, 1.0 - 0.22 * c)
+		"nose_pick":
+			if k > 0.85:
+				rot = -f * 0.2 * sin((k - 0.85) / 0.15 * PI)   # чих назад
+		"scratch":
+			rot = sin(t * 14.0) * 0.03
+		"match_burn":
+			if k > 0.55:
+				off.y = -absf(sin(t * 18.0)) * 4.0 * (1.0 - k)   # подпрыгивает, трясёт рукой
+		"nap":
+			# Медленно клонится вперёд, клюёт носом, вздрагивает и выпрямляется.
+			var lean := minf(k / 0.7, 1.0) if k < 0.72 else maxf(1.0 - (k - 0.72) * 8.0, 0.0)
+			rot = f * 0.32 * lean
+			off.y = 3.0 * lean
+		"admire":
+			rot = -f * 0.05 * sin(minf(k * 3.0, 1.0) * PI * 0.5)
+		"level_tool":
+			# Пузырёк уходит в сторону — Гвоздев клонится за ним всё сильнее.
+			var lean := sin(clampf(k / 0.8, 0.0, 1.0) * PI * 0.5) * (1.0 - maxf(k - 0.85, 0.0) / 0.15)
+			rot = f * 0.22 * lean
+			off.x = f * 4.0 * lean
+		"count_planks":
+			off.y = -absf(sin(t * 10.0)) * 1.0
+		"tea":
+			if k > 0.55 and k < 0.8:
+				off.x = sin(t * 60.0) * 1.2
+		"polish":
+			rot = sin(t * 12.0) * 0.02
+		"hammer_thumb":
+			if k > 0.7:
+				off.y = -absf(sin(t * 20.0)) * 5.0 * (1.0 - k) / 0.3
 	v.position = off
 	v.rotation = rot
 	v.scale = Vector2(scl.x * flip, scl.y)
@@ -486,6 +562,82 @@ func _draw_pose(p: String, k: float, f: float, off: Vector2, sy: float) -> void:
 				draw_line(pts[i], pts[i + 1], Palette.WHITE, 1.5)
 			if k < 0.8:
 				_hand(pts[mini(n + 1, pts.size() - 1)] + Vector2(0, -3))
+
+		"nose_pick":
+			# Ручка кирки у носа (кирка в руке, рукоять вверх).
+			var nose := face + Vector2(f * 9, 2)
+			var dig := sin(t * 14.0) * 1.5 if k < 0.8 else 0.0
+			draw_line(hand + Vector2(f * 10, 4), nose + Vector2(0, dig), Palette.WOOD_DARK, 2.5)
+			_hand(hand + Vector2(f * 10, 4))
+		"scratch":
+			# Снял каску и чешет ею затылок.
+			var top := Vector2(off.x, HEAD_TOP * sy + off.y)
+			var sp := top + Vector2(-f * 8, 6 + sin(t * 16.0) * 3.0)
+			_draw_helmet(sp, Palette.DEMOLISHER_HELMET)
+			_hand(sp + Vector2(0, 4))
+		"match_burn":
+			var mp := hand + Vector2(f * 12, -10)
+			if k < 0.55:
+				draw_line(mp, mp + Vector2(0, -8), Palette.WOOD, 1.5)
+				var fl := Palette.LAMP_GLOW if fmod(t * 14.0, 1.0) < 0.6 else Palette.SPARK
+				draw_circle(mp + Vector2(0, -10 + 4.0 * k), 3.0, fl)   # огонёк ползёт к пальцам
+			_hand(mp + Vector2(0, 2) + (Vector2(sin(t * 30.0) * 4.0, 0) if k > 0.55 else Vector2.ZERO))
+		"nap":
+			_hand(hand + Vector2(-4, 6))
+			_hand(hand + Vector2(4, 6))
+		"admire":
+			# Держит шашку перед собой и сияет.
+			var dp := hand + Vector2(f * 12, -8)
+			draw_rect(Rect2(dp - Vector2(6, 2.5), Vector2(12, 5)).grow(1), Palette.OUTLINE)
+			draw_rect(Rect2(dp - Vector2(6, 2.5), Vector2(12, 5)), Palette.CRATE)
+			_draw_sparkle(dp + Vector2(f * 4, -6), 2.0 + absf(sin(t * 8.0)) * 2.0)
+			_hand(dp + Vector2(-f * 5, 3))
+			_hand(dp + Vector2(f * 5, 3))
+		"level_tool":
+			# Ватерпас на вытянутых руках, пузырёк убегает к краю.
+			var lp := hand + Vector2(f * 10, -6)
+			var r := Rect2(lp - Vector2(14, 3), Vector2(28, 6))
+			draw_rect(r.grow(1), Palette.OUTLINE)
+			draw_rect(r, Palette.SIGN)
+			var bub := lp + Vector2(f * 10.0 * clampf(k / 0.6, 0.0, 1.0), 0)
+			draw_circle(bub, 2.2, Palette.CACTUS.lightened(0.4))
+			_hand(lp + Vector2(-12, 3))
+			_hand(lp + Vector2(12, 3))
+		"count_planks":
+			# Пальцы по одному: 1, 2, 3... и сбился.
+			var n := clampi(int(k / 0.15), 0, 4)
+			var hp := face + Vector2(f * 12, -4)
+			_hand(hp)
+			for i in mini(n, 3):
+				draw_line(hp + Vector2(-3 + i * 3, -2), hp + Vector2(-3 + i * 3, -7), Palette.SKIN, 1.5)
+		"tea":
+			# Термос и кружка; пар столбиком, на «обжёгся» кружка дрожит.
+			var cp := hand + Vector2(f * 12, -4)
+			draw_rect(Rect2(cp - Vector2(4, 5), Vector2(8, 9)).grow(1), Palette.OUTLINE)
+			draw_rect(Rect2(cp - Vector2(4, 5), Vector2(8, 9)), Palette.WHITE)
+			for i in 3:
+				var q := fmod(t * 1.5 + i * 0.33, 1.0)
+				draw_circle(cp + Vector2(sin(q * 9.0 + i) * 2.0, -8 - q * 14.0), 1.5 + q * 2.0, Color(Palette.WHITE, 0.6 * (1.0 - q)))
+			_hand(cp + Vector2(-f * 5, 1))
+			if k < 0.5:
+				var th := hand + Vector2(-f * 6, -2)
+				draw_rect(Rect2(th - Vector2(3, 8), Vector2(6, 12)), Palette.PLAYER1_MARK)   # термос
+		"polish":
+			# Каска в руках, тряпочка кругами, в конце — блик.
+			var hp := hand + Vector2(f * 12, -6)
+			_draw_helmet(hp, Palette.BUILDER_HELMET)
+			_hand(hp + Vector2(cos(t * 14.0) * 5.0, 3 + sin(t * 14.0) * 2.0))
+			if k > 0.6 and k < 0.8:
+				_draw_sparkle(hp + Vector2(0, -4), 6.0 * sin((k - 0.6) / 0.2 * PI))
+		"hammer_thumb":
+			var nail := hand + Vector2(f * 14, -4)
+			draw_line(nail, nail + Vector2(f * 6, 0), Palette.STONE.lightened(0.3), 1.5)
+			_hand(nail)
+			var swing := absf(sin(t * 7.0)) if k < 0.7 else 0.0
+			var hp := hand + Vector2(f * 6, -14 + 8.0 * swing)
+			draw_line(hp, hp + Vector2(0, -8), Palette.WOOD_DARK, 2.0)
+			draw_rect(Rect2(hp + Vector2(-4, -12), Vector2(8, 4)), Palette.STONE)
+			_hand(hp)
 
 func _draw_drop(d: Dictionary) -> void:
 	var p := to_local(d.p)
