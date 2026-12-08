@@ -215,8 +215,9 @@ func _test_rooms() -> void:
 		await secs(2.0)
 		check(collapsed == 0 and stability.shaking.is_empty(), "«%s»: сама по себе ничего не рушится" % names[path])
 		await _close()
-	check(InputMap.action_get_events("restart_room").any(func(e): return e is InputEventJoypadButton and e.button_index == JOY_BUTTON_START),
-		"перезапуск комнаты есть и на геймпаде (Start)")
+	# Этап 15: Start на геймпаде открывает паузу, а в ней — кнопка «начать комнату заново».
+	check(InputMap.action_get_events("pause").any(func(e): return e is InputEventJoypadButton and e.button_index == JOY_BUTTON_START),
+		"перезапуск комнаты есть и на геймпаде (Start → пауза → «заново»)")
 
 # --- 2. «Завал» -------------------------------------------------------------------
 
@@ -291,7 +292,7 @@ func _test_zaval_with_prop() -> void:
 		"напарник «пуф» появился в проёме, оба замерли")
 	check(flow.stars == 3 and MainScript.run_stars == [3], "отчёт: 3 звезды")
 	var left_stock: Dictionary = stock.snapshot()
-	await secs(3.4)
+	await secs(4.4)   # этап 15: отчёт длиннее (3,4 с + 0,6 с ухода)
 	check(room_changes == 1 and MainScript.room_override == R_BRIDGE and MainScript.carry_stock == left_stock,
 		"после отчёта — «Гнилой мост», запас с собой (%s)" % str(MainScript.carry_stock))
 	await _close()
@@ -534,7 +535,7 @@ func _test_barrels_right() -> void:
 	await frames(30)
 	# Этап 12: после «Бочковой развязки» — комната 5 «Сломанный лифт», финал теперь там.
 	check(flow.state != "play" and not flow.final_card and MainScript.run_stars.size() == 3, "вышли — отчёт комнаты (звёзды в копилку)")
-	await secs(3.4)
+	await secs(4.4)   # этап 15: отчёт длиннее (3,4 с + 0,6 с ухода)
 	check(MainScript.room_override == "res://levels/z1_r05.tmj" and not MainScript.carry_stock.is_empty(),
 		"дальше — комната 5 «Сломанный лифт», запас с собой")
 	await _close()

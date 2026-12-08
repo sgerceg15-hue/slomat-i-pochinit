@@ -50,6 +50,10 @@
 | `ThroneLogic` — трон начальника | `Offices.gd` | `data/offices.json` → `thrones` | 12в |
 | `TrapLogic` — заготовки и капканы | `Offices.gd` (ловит прораба через `Enemies.trap`) | `data/offices.json` → `traps` | 12в |
 | `BossLogic` — босс Крот-Прораб: фазы, таран, ямы, глыбы, бланки | `Boss.gd` (капкан — через `Offices.catch_at`) | `data/boss.json` | 13 |
+| `MenuLogic` — кнопки меню и паузы: убегают от курсора, устают, шлагбаум, выбор с клавиатуры | `scripts/ui/MainMenu.gd`, `PauseMenu.gd` | `data/ui.json` → `menu`, `pause` | 15 |
+| `ReportLogic` — отчёт об эффективности как функция времени (столбик, звёзды, печать) | `RoomFlow.gd` + рисунок `scripts/ui/ReportCard.gd` | `data/ui.json` → `report` | 15 |
+| `CollapseIndexLogic` — «Индекс Обрушения» | `Main.gd` + шкала `scripts/ui/CollapseGauge.gd` | `data/ui.json` → `collapse_index` | 15 |
+| настройки (громкость, экран) | `scripts/game/Settings.gd` (шины звука Godot, user://settings.json) | `data/ui.json` → `settings` | 15 |
 
 ## Что в старом коде (этапы 1–12) мешает переносу
 
@@ -91,4 +95,10 @@
     штамп вместо бланка — в `Machines.gd`, гонка бочек — в `Explosives.gd`, «подкинуло взрывом» — в
     `GagSystem.gd`, кофемашина — в `Props.gd`. Это короткие ветки в уже существующих машинах состояний;
     при переносе они переедут вместе со своими системами (см. пункт 1).
+12. **Интерфейс (этап 15).** Правила меню, отчёта и индекса — в `scripts/logic/`, но экраны нарисованы
+    кодом через `CanvasItem.draw_*` (`scripts/ui/UiDraw.gd` — общие пиктограммы), а переходы — сценами
+    Godot (`scenes/menu.tscn` → `scenes/loading.tscn` → `scenes/main.tscn`, `change_scene_to_file`,
+    фоновая загрузка `ResourceLoader.load_threaded_request`). Пауза — `SceneTree.paused` и
+    `process_mode = ALWAYS` у меню паузы. Громкость — шины `Master`/`Music`/`Sfx` (`default_bus_layout.tres`).
+    В другом движке это заменяется его системой интерфейса, сцен и звука; логику и данные трогать не нужно.
 

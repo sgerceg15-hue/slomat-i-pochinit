@@ -328,6 +328,7 @@ func crumble_rotten(cell: Vector2i) -> void:
 		p.name = "Creak"
 		p.stream = Synth.creak()
 		p.volume_db = -4.0
+		p.bus = &"Sfx"
 		add_child(p)
 	get_node("Creak").play()
 

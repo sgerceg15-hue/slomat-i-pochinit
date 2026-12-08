@@ -1,0 +1,55 @@
+{
+	"_comment": "Этап 15. Интерфейс без текста: меню, пауза, отчёт, экран загрузки, «Индекс Обрушения», настройки. Позиции и размеры — пиксели экрана 640×360 (центр кнопки). Подписи кнопок — ключи data/strings_ru.json (GDD: в меню допустимы только названия кнопок). flee — радиус испуга (0 — кнопка не убегает), speed — пикс/с, stamina — сколько секунд бежит, потом устаёт на rest секунд. style \"barrier\" — кнопка поднимается шлагбаумом, действие после подъёма.",
+	"menu": {
+		"rest": 1.6,
+		"margin": 10,
+		"barrier_time": 0.7,
+		"buttons": [
+			{"id": "start", "label": "menu_start", "icon": "helmet", "style": "barrier", "pos": [320, 178], "size": [200, 34], "flee": 0},
+			{"id": "settings", "label": "menu_settings", "icon": "gear", "pos": [320, 226], "size": [150, 28], "flee": 50, "speed": 150, "stamina": 1.2},
+			{"id": "quit", "label": "menu_quit", "icon": "door", "pos": [320, 268], "size": [250, 28], "flee": 110, "speed": 270, "stamina": 3.0}
+		]
+	},
+	"pause": {
+		"buttons": [
+			{"id": "resume", "icon": "play", "pos": [236, 200], "size": [44, 44]},
+			{"id": "restart", "icon": "restart", "pos": [292, 200], "size": [44, 44]},
+			{"id": "settings", "icon": "gear", "pos": [348, 200], "size": [44, 44]},
+			{"id": "menu", "icon": "home", "pos": [404, 200], "size": [44, 44]}
+		]
+	},
+	"settings": {
+		"defaults": {"master": 0.8, "music": 0.6, "sfx": 0.8, "fullscreen": false},
+		"step": 0.1,
+		"rows": ["master", "music", "sfx", "fullscreen", "back"]
+	},
+	"report": {
+		"bar_time": 1.2,
+		"escape_time": 0.5,
+		"star_from": 1.4,
+		"star_every": 0.35,
+		"stamp_at": 2.4,
+		"stamp_fall": 0.25,
+		"break_after": 0.45,
+		"length": 3.4,
+		"skip_after": 0.8,
+		"plan_default": 25
+	},
+	"loading": {
+		"min_time": 1.4,
+		"room_min_time": 0.6,
+		"belt_speed": 46,
+		"mole_speed": 7
+	},
+	"collapse_index": {
+		"explosion": 8,
+		"chain_link": 3,
+		"collapse": 4,
+		"shaking": 2,
+		"decay": 4,
+		"calm_after": 2.5,
+		"after_max": 40,
+		"max_cooldown": 6,
+		"kick": 0.35
+	}
+}
