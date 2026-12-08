@@ -2444,6 +2444,47 @@
 				}
 			],
 			"also": true
+		},
+		{
+			"id": "index_max_dust",
+			"a": "spot",
+			"b": "index_max",
+			"do": [
+				{
+					"fx": "dust_rain"
+				},
+				{
+					"sound": "crumble"
+				}
+			]
+		},
+		{
+			"id": "index_max_look_up",
+			"a": "actor",
+			"b": "index_max",
+			"always": true,
+			"interrupt": true,
+			"do": [
+				{
+					"pose": "look_up"
+				},
+				{
+					"t": 0.4,
+					"emote": "sweat"
+				}
+			]
+		},
+		{
+			"id": "index_max_other_hides",
+			"a": "other",
+			"b": "index_max",
+			"also": true,
+			"do": [
+				{
+					"t": 0.2,
+					"pose": "cover_head"
+				}
+			]
 		}
 	]
 }

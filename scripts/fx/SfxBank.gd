@@ -7,11 +7,13 @@ var _players := {}
 
 ## names: имена функций из Synth (например, ["thud", "boom"]).
 func setup(names: Array, volume_db: float = -6.0) -> SfxBank:
+	Settings.ensure()
 	for n in names:
 		var p := AudioStreamPlayer.new()
 		p.stream = Synth.by_name(n)
 		p.volume_db = volume_db
 		p.max_polyphony = 4
+		p.bus = &"Sfx"   # этап 15: громкость звуков — в настройках (Settings)
 		add_child(p)
 		_players[n] = p
 	return self

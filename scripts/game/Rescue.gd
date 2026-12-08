@@ -70,6 +70,7 @@ func setup(lvl: LevelLoader, sup: Supports, stab: StabilitySystem, hero_list: Ar
 		var p := AudioStreamPlayer.new()
 		p.stream = {"boing": Synth.boing(), "poof": Synth.poof(), "click": Synth.click()}[n]
 		p.volume_db = -6.0
+		p.bus = &"Sfx"
 		add_child(p)
 		_sfx[n] = p
 

@@ -48,6 +48,7 @@ func setup(lvl: LevelLoader, st: Stock, bud: Budget, hero_list: Array, min_budge
 	boing.name = "Boing"
 	boing.stream = Synth.boing()
 	boing.volume_db = -8.0
+	boing.bus = &"Sfx"
 	add_child(boing)
 
 ## Ближайший ящик к точке (индекс) или -1.

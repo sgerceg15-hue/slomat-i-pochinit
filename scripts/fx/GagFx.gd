@@ -7,14 +7,16 @@
 ##   mouse_run — мышь в каске пробегает по полу (оживляет тихие моменты);
 ##   gnawer    — этап 14 (GDD 7K-3): у новой крепи вылезает кротик и грызёт её
 ##               (щепки летят), потом убегает — крепь цела, это только шутка;
+##   dust_rain — этап 15: «внеплановое обрушение» (Индекс Обрушения на максимуме):
+##               с потолка сыплются пыль и камешки по ширине экрана (не ранят);
 ##   rivals    — этап 14 (GDD 7K-15): между двумя горящими бочками сверкает
 ##               «молния соперничества» — кто взорвётся первой.
 class_name GagFx
 extends Node2D
 
-const KINDS := ["confetti", "sneeze", "sigh", "glove", "stars", "mouse_run", "gnawer", "rivals"]
+const KINDS := ["confetti", "sneeze", "sigh", "glove", "stars", "mouse_run", "gnawer", "rivals", "dust_rain"]
 const LIFE := {"confetti": 1.8, "sneeze": 0.7, "sigh": 1.1, "glove": 1.4, "stars": 0.6, "mouse_run": 3.2,
-	"gnawer": 3.0, "rivals": 1.3}
+	"gnawer": 3.0, "rivals": 1.3, "dust_rain": 1.8}
 
 var kind := ""
 var dir := 1.0
@@ -44,6 +46,10 @@ func _init_parts() -> void:
 			for i in 6:
 				var a := TAU * i / 6.0
 				_parts.append({"p": Vector2.ZERO, "v": Vector2(cos(a), sin(a)) * 90.0, "c": Palette.COIN, "r": 0.0})
+		"dust_rain":
+			for i in 60:
+				_parts.append({"p": Vector2(randf_range(-330, 330), randf_range(-60, 0)), "v": Vector2(randf_range(-10, 10), randf_range(60, 200)),
+					"c": Palette.DUST if i % 3 != 0 else Palette.STONE, "r": randf() * TAU})
 		"glove":
 			_sfx = SfxBank.new().setup(["boing"], -8.0)
 			add_child(_sfx)
@@ -72,7 +78,7 @@ func _process(delta: float) -> void:
 		queue_free()
 		return
 	for p in _parts:
-		p.v.y += (500.0 if kind == "confetti" else 0.0) * delta
+		p.v.y += (500.0 if kind == "confetti" or kind == "dust_rain" else 0.0) * delta
 		p.v.x *= pow(0.4, delta)
 		p.p += p.v * delta
 		p.r += delta * 8.0
@@ -183,6 +189,11 @@ func _draw() -> void:
 			draw_set_transform(Vector2.ZERO)
 			for p in _parts:
 				draw_rect(Rect2(p.p, Vector2(3, 2)), p.c)
+		"dust_rain":
+			for p in _parts:
+				var c: Color = p.c
+				c.a = 1.0 - maxf(k - 0.6, 0.0) / 0.4
+				draw_rect(Rect2(p.p, Vector2(3, 3)), c)
 		"rivals":
 			# Молния «соперничества» и два «!» по бокам.
 			var a := 1.0 - k

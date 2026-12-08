@@ -328,3 +328,18 @@ func _refresh() -> void:
 
 func hint_text() -> String:
 	return _hint.text
+
+## Этап 15: шкала «Индекс Обрушения» вверху посередине.
+var gauge: CollapseGauge
+
+func setup_index(l: CollapseIndexLogic) -> void:
+	gauge = CollapseGauge.new()
+	gauge.setup(l)
+	gauge.anchor_left = 0.5
+	gauge.anchor_right = 0.5
+	gauge.offset_left = -32
+	gauge.offset_right = 32
+	gauge.offset_top = 2
+	gauge.offset_bottom = 38
+	add_child(gauge)
+
