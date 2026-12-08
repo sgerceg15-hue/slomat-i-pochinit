@@ -7,7 +7,7 @@ const RATE := 22050
 
 ## Все звуки по именам (для проверки data/gags.json).
 const NAMES := ["boing", "poof", "click", "thud", "knock", "clink", "crumble", "whoosh", "fizz", "boom",
-	"creak", "pickup", "ding", "pop", "squeak", "clap", "whistle", "sneeze", "slide"]
+	"creak", "pickup", "ding", "pop", "squeak", "clap", "whistle", "sneeze", "slide", "fanfare"]
 
 ## Звук по имени (для SfxBank).
 static func by_name(n: String) -> AudioStreamWAV:
@@ -31,6 +31,7 @@ static func by_name(n: String) -> AudioStreamWAV:
 		"whistle": return whistle()
 		"sneeze": return sneeze()
 		"slide": return slide_whistle()
+		"fanfare": return fanfare()
 	push_warning("Нет звука «%s»" % n)
 	return click()
 
@@ -177,3 +178,25 @@ static func _make(seconds: float, fn: Callable) -> AudioStreamWAV:
 	s.mix_rate = RATE
 	s.data = data
 	return s
+
+## Этап 8. Фанфары из «лифтовой музыки» за цепочку от 5 звеньев: бодрое
+## арпеджио до-ми-соль-до с дрожащей «трубой» и чуть фальшивой последней нотой.
+static func fanfare() -> AudioStreamWAV:
+	var notes: Array[float] = [523.25, 659.25, 783.99, 1046.5 * 0.985]
+	var lens: Array[float] = [0.13, 0.13, 0.13, 0.55]
+	var total := 0.0
+	for l in lens:
+		total += l
+	return _make(total, func(t: float, _k: float) -> float:
+		var start := 0.0
+		for i in notes.size():
+			if t < start + lens[i]:
+				var lt: float = t - start
+				var lk: float = lt / lens[i]
+				var f: float = notes[i] * (1.0 + 0.012 * sin(TAU * 6.0 * lt))
+				# «Труба»: несколько гармоник, мягкая атака, затухание.
+				var v: float = sin(TAU * f * t) * 0.5 + sin(TAU * f * 2.0 * t) * 0.25 + sin(TAU * f * 3.0 * t) * 0.12
+				var env: float = minf(1.0, lt / 0.02) * (1.0 - lk * (0.3 if i < 3 else 1.0))
+				return v * env * 0.45
+			start += lens[i]
+		return 0.0)

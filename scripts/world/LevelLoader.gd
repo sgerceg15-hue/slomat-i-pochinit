@@ -30,7 +30,8 @@ const SOLID_TILES := {
 ## «$» — отчётная монета (этап 6б), «R» — аварийный ящик снабжения.
 ## Этап 6в: предметы-реакции (scripts/world/Props.gd): L лампа, T табличка,
 ## p плакат, h каска, c кактус, b летучая мышь, m норка крота.
-const FUTURE_SYMBOLS := "BTCEKASP=^GRH$Lphcbm"
+## Этап 8: B бочка, D ящик с динамитом, G газовый карман (scripts/world/Explosives.gd).
+const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD"
 
 @export_file("*.txt") var level_path := "res://levels/test_r00.txt"
 
