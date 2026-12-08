@@ -56,6 +56,9 @@ const EVENTS := {
 	"chain_bonus": "цепочка от 5 звеньев: конфетти и фанфары (count)",
 	"fired": "героя «уволили» — мораль на нуле (actor — уволенный, variant)",
 	"rehired": "героя «приняли на работу» у флажка (actor)",
+	"wall_gone": "этап 10: стену, на которую показывал знак «выход», сломали",
+	"lever_hit": "этап 10: герой ударил киркой по рычагу «не вскрывать» (actor)",
+	"secret": "этап 10: герой нашёл секрет (actor)",
 }
 ## Кто реагирует (поле "a"), кроме видов предметов из Props.REACTIONS.
 const HERO_SUBJECTS := ["actor", "other", "companion", "bahlan", "gvozdev", "hero", "spot"]
@@ -475,7 +478,7 @@ func _run_step(st: Dictionary, ctx: Dictionary) -> void:
 	elif target is Dictionary:
 		var it: Dictionary = target
 		if st.has("react"):
-			props.react(it, st.react, signf(it.pos.x - at.x))
+			props.react(it, st.react, signf(it.pos.x - at.x), at)
 		if st.has("fx"):
 			GagFx.spawn(get_parent(), st.fx, it.pos, signf(it.pos.x - at.x), level)
 	elif st.has("fx"):

@@ -14,7 +14,7 @@
 extends Node
 
 const T := Palette.TILE
-const ROOM := "res://levels/test_r06.txt"
+const ROOM := "res://levels/test_r06.tmj"
 
 var MainScript := load("res://scripts/Main.gd")
 var failures := 0
@@ -139,8 +139,8 @@ func _test_room() -> void:
 			for k in st.get_node_property_count(i):
 				if st.get_node_property_name(i, k) == "level_path":
 					scene_level = st.get_node_property_value(i, k)
-	check(scene_level == ROOM and MainScript.ROOMS[0] == ROOM, "открывается первой (и первая в списке F4)")
-	check(MainScript.ROOMS[1] == MainScript.PROTOTYPE[0], "следующая за ней — прототип («Завал»)")
+	# Этап 10: первой открывается комната 1 «Вводный инструктаж», витрина — в списке F4 после зоны 1.
+	check(scene_level == MainScript.ZONE1[0] and MainScript.ROOMS.has(ROOM), "витрина есть в списке F4 (первой теперь открывается комната 1)")
 	await _open()
 	check(level.meta.get("name", "") == "Пункт охраны труда", "имя комнаты")
 	check(flow.checkpoints.size() == 2 and flow.exits.size() == 1, "два флажка и выход")

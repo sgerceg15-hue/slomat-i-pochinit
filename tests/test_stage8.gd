@@ -13,7 +13,7 @@
 extends Node
 
 const T := Palette.TILE
-const ROOM := "res://levels/test_r05.txt"
+const ROOM := "res://levels/test_r05.tmj"
 const FLOOR_Y := 9 * T   # пол склада — ряд 9
 
 var MainScript := load("res://scripts/Main.gd")

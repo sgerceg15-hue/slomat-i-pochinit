@@ -2,6 +2,7 @@
 ## плюс короткое сообщение посередине, когда режим меняется.
 ## Этап 6: слева вверху общий запас — шашки, дерево, камень (значки и цифры,
 ## без слов). Число мигает, когда меняется.
+## Этап 10: справа под монетами — секреты комнаты (сундучок и точки).
 ## Этап 9: под запасом — «Моральное состояние» обоих героев: лицо (4 настроения:
 ## улыбка до ушей, улыбка, тревога с каплей пота, слёзы), полоска цвета каски героя.
 ## При низкой морали лицо плачет, а под шкалой растёт лужица. «Уволенный» герой —
@@ -24,6 +25,9 @@ var morale: Morale
 var _morale_bar: Control
 var _shake := {}
 var _puddle := 0.0
+## Этап 10: секреты комнаты — значок-сундучок и точки (найдено / всего).
+var secrets: Secrets
+var _secret_bar: Control
 var _time := 0.0
 
 func _ready() -> void:
@@ -111,6 +115,43 @@ func setup_morale(m: Morale) -> void:
 	add_child(_morale_bar)
 	morale.hurt.connect(func(h, _a, _c): _shake[h] = 0.35)
 	morale.shielded.connect(func(h, _c): _shake[h] = 0.2)
+
+## Этап 10: справа вверху под «Бюджетом» — секреты: сундучок и по точке на каждый
+## тайник комнаты (найденный загорается). Нет секретов — ничего не показываем.
+func setup_secrets(s: Secrets) -> void:
+	secrets = s
+	_secret_bar = Control.new()
+	_secret_bar.anchor_left = 1.0
+	_secret_bar.anchor_right = 1.0
+	_secret_bar.offset_left = -102
+	_secret_bar.offset_right = -6
+	_secret_bar.offset_top = 30
+	_secret_bar.offset_bottom = 50
+	_secret_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_secret_bar.draw.connect(_draw_secrets)
+	add_child(_secret_bar)
+	secrets.found.connect(func(_i, _h): _blink["secrets"] = 1.2)
+
+## Найдено секретов и всего (для автотестов): "1/2"; пусто, если секретов нет.
+func secrets_text() -> String:
+	if secrets == null or secrets.total() == 0:
+		return ""
+	return "%d/%d" % [secrets.found_count(), secrets.total()]
+
+func _draw_secrets() -> void:
+	if secrets == null or secrets.total() == 0:
+		return
+	var n := secrets.total()
+	var w := 26.0 + n * 10.0
+	var x0 := 96.0 - w
+	_secret_bar.draw_rect(Rect2(x0, 0, w, 20), Color(Palette.OUTLINE, 0.55))
+	var blink: bool = _blink.get("secrets", 0.0) > 0.0 and fmod(_blink["secrets"], 0.2) < 0.1
+	Secrets.draw_icon(_secret_bar, Vector2(x0 + 12, 13), 1.0, secrets.found_count() > 0 and not blink, _time)
+	for i in n:
+		var lit := i < secrets.found_count()
+		var c := Vector2(x0 + 26 + i * 10, 10)
+		_secret_bar.draw_circle(c, 4.0, Palette.OUTLINE)
+		_secret_bar.draw_circle(c, 3.0, Palette.SECRET_GLINT if lit else Color(0.3, 0.3, 0.35))
 
 ## Настроение по шкале: "grin" > 75, "smile" > 50, "worried" > 25, "cry" > 0, "fired".
 static func mood(value: float, is_fired: bool = false) -> String:
@@ -273,6 +314,8 @@ func _process(delta: float) -> void:
 		_stock_bar.queue_redraw()
 		if _budget_bar != null:
 			_budget_bar.queue_redraw()
+		if _secret_bar != null:
+			_secret_bar.queue_redraw()
 	if _toast_time > 0.0:
 		_toast_time -= delta
 		_toast.modulate.a = clampf(_toast_time / 0.5, 0.0, 1.0)

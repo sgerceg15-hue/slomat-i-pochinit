@@ -41,7 +41,7 @@ func _ready() -> void:
 	await _test_rubble_falls()
 	await _test_debris_settles()
 	await _close()
-	await _open("res://levels/test_r01.txt")
+	await _open("res://levels/test_r01.tmj")
 	await _test_room_tunnel()
 	await _test_room_wall()
 	await _close()

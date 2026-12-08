@@ -34,6 +34,8 @@ const SKIP_AFTER := 0.8
 var level: LevelLoader
 var party: Party
 var budget: Budget
+## Этап 10: секреты комнаты — в отчёте сундучок и точки найденных.
+var secrets: Secrets
 ## Флажки: {cell, pos (низ, середина), raised: bool, t}.
 var checkpoints: Array[Dictionary] = []
 var current := -1
@@ -231,6 +233,14 @@ func _draw_card() -> void:
 		_card.draw_string(ThemeDB.fallback_font, c + Vector2(-36, 31), str(budget.coins), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Palette.WHITE)
 		Budget.draw_fine(_card, c + Vector2(22, 24), 1.6)
 		_card.draw_string(ThemeDB.fallback_font, c + Vector2(36, 31), str(budget.fines), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Palette.WHITE)
+	if secrets != null and secrets.total() > 0:
+		var n := secrets.total()
+		var x0 := -((n - 1) * 16.0 + 30.0) / 2.0
+		Secrets.draw_icon(_card, c + Vector2(x0, 72), 1.4, secrets.found_count() > 0, _time)
+		for i in n:
+			var p := c + Vector2(x0 + 30 + i * 16, 66)
+			_card.draw_circle(p, 6.0, Palette.OUTLINE)
+			_card.draw_circle(p, 5.0, Palette.SECRET_GLINT if i < secrets.found_count() else Color(0.3, 0.3, 0.35))
 
 func _draw_stars(at: Vector2, n: int, s: float) -> void:
 	for i in 3:

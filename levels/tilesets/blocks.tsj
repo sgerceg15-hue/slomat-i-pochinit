@@ -1,0 +1,145 @@
+{
+ "type": "tileset",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "name": "Блоки",
+ "image": "blocks.png",
+ "imagewidth": 256,
+ "imageheight": 32,
+ "tilewidth": 32,
+ "tileheight": 32,
+ "tilecount": 8,
+ "columns": 8,
+ "margin": 0,
+ "spacing": 0,
+ "tiles": [
+  {
+   "id": 0,
+   "type": "dirt",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "d"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Земля (мягкая, ломается легко)"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "type": "stone",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "#"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Камень (прочный, Гвоздев киркой не берёт)"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "wood",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "w"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Дерево (балки, даёт дерево)"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "bedrock",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "X"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Коренная порода (не ломается)"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "mechanism",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "M"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Ключевой механизм (не ломается)"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "hatch",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "_"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Крышка люка-ловушки"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "cracked",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "q"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Трещиноватая стена (секрет: ломается с одного удара)"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "secret_door",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "O"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Дверь тайника (открывает рычаг «не вскрывать»)"
+    }
+   ]
+  }
+ ]
+}

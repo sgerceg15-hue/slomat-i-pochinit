@@ -1,7 +1,17 @@
-## Загрузчик ASCII-уровней (формат из docs/GDD.md, раздел 8).
-## Читает текстовый файл уровня и строит из него тайлы.
-## Строки, начинающиеся с «;», считаются комментариями.
-## Метаданные комнаты лежат рядом в файле с тем же именем и расширением .json.
+## Загрузчик уровней. Два формата, результат одинаковый:
+##   1) Карта Tiled (.tmj, этап 10) — основной формат комнат. Слой тайлов «Блоки»
+##      (земля, камень, дерево...), слой тайлов «Постройки» (крепи, мосты, лестницы,
+##      гнилой мост) и слой объектов «Объекты» (герои, флажки, выход, бочки, знаки,
+##      секреты...). Какой символ у тайла, игра узнаёт из набора тайлов
+##      (levels/tilesets/*.tsj, свойство "symbol"), так что карту можно рисовать
+##      в Tiled как угодно. Прямоугольный объект закрывает все клетки под собой
+##      (например, секрет «secret» на всю комнату-тайник). Свойства объекта
+##      (например, dir у знака «выход») доступны через object_props.
+##      Метаданные комнаты — свойства карты (docs/TILED.md).
+##   2) ASCII-текст (формат из docs/GDD.md, раздел 8) — для автотестов и быстрых
+##      набросков. Строки, начинающиеся с «;», — комментарии.
+## Метаданные можно положить и рядом в .json с тем же именем (свойства карты Tiled
+## важнее).
 class_name LevelLoader
 extends Node2D
 
@@ -22,6 +32,10 @@ const SOLID_TILES := {
 	"X": ["bedrock", Palette.BEDROCK, Palette.BEDROCK_DARK],
 	"M": ["mechanism", Palette.MECHANISM, Palette.MECHANISM_DARK],
 	"_": ["hatch", Palette.HATCH, Palette.WOOD_DARK],
+	# Этап 10, секреты: трещиноватая стена (ломается с одного удара) и дверь тайника
+	# (не ломается, открывается рычагом «не вскрывать»). Подсказки рисует Secrets.gd.
+	"q": ["cracked", Palette.CRACKED, Palette.CRACKED_DARK],
+	"O": ["secret_door", Palette.SECRET_DOOR, Palette.BEDROCK_DARK],
 }
 
 ## Символы, которые понадобятся на следующих этапах. Пока их просто пропускаем
@@ -33,9 +47,12 @@ const SOLID_TILES := {
 ## p плакат, h каска, c кактус, b летучая мышь, m норка крота.
 ## Этап 8: B бочка, D ящик с динамитом, G газовый карман (scripts/world/Explosives.gd).
 ## Этап 8б: C чекпоинт и E выход (scripts/game/RoomFlow.gd), ~ гнилой мост (Supports.gd).
-const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD~"
+## Этап 10: знаки-пиктограммы (scripts/world/Props.gd): n «не взрывать», e «выход»
+## со стрелкой, k «перекур» с гномами, v рычаг «не вскрывать», u плакат «охрана
+## труда», z спящий крот; S — секрет (scripts/world/Secrets.gd).
+const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD~nekvuz"
 
-@export_file("*.txt") var level_path := "res://levels/test_r00.txt"
+@export_file("*.tmj", "*.txt") var level_path := "res://levels/test_r00.tmj"
 
 var tile_layer: TileMapLayer
 var size_tiles := Vector2i.ZERO
@@ -48,6 +65,8 @@ var damage_hp := {}
 ## Прочие метки (выход, чекпоинты и т. д.): символ → массив клеток.
 var markers := {}
 var meta := {}
+## Этап 10: свойства объектов из Tiled: клетка → {имя свойства: значение}.
+var object_props := {}
 ## Этап 6б, защита от блокировки: клетки, которые не ломаются ничем
 ## (пол под выходом «E» и под аварийным ящиком «R»). Как и коренная порода,
 ## они служат опорой для устойчивости.
@@ -75,6 +94,8 @@ func load_from_file(path: String) -> bool:
 	var text := f.get_as_text()
 	level_path = path
 	meta = _load_meta(path.get_basename() + ".json")
+	if path.get_extension().to_lower() == "tmj":
+		return load_from_tiled(text, path.get_base_dir())
 	load_from_text(text)
 	return true
 
@@ -99,9 +120,160 @@ func load_from_text(text: String) -> void:
 		for x in line.length():
 			_place(line[x], Vector2i(x, y))
 	size_tiles = Vector2i(width, rows.size())
+	_finish_load()
+
+func _finish_load() -> void:
+	# Метки — в порядке чтения (сверху вниз, слева направо), как в ASCII:
+	# от этого зависит, например, какой флажок первый.
+	for sym in markers:
+		markers[sym].sort_custom(func(a, b): return a.y < b.y or (a.y == b.y and a.x < b.x))
 	_protect_key_floors()
 	queue_redraw()
 	level_loaded.emit()
+
+# --- Карты Tiled (этап 10) --------------------------------------------------------
+
+## Читает карту Tiled в формате JSON (.tmj). base_dir — папка карты (для наборов тайлов).
+func load_from_tiled(text: String, base_dir: String = "res://levels") -> bool:
+	var map = JSON.parse_string(text)
+	if not (map is Dictionary) or map.get("orientation", "orthogonal") != "orthogonal":
+		push_error("Карта Tiled не читается (нужен JSON .tmj, ортогональная): %s" % level_path)
+		return false
+	_clear()
+	_build_layer()
+	var tw := float(map.get("tilewidth", Palette.TILE))
+	var th := float(map.get("tileheight", Palette.TILE))
+	if int(tw) != Palette.TILE or int(th) != Palette.TILE:
+		push_warning("Размер тайла в карте %dx%d, игра ждёт %d" % [tw, th, Palette.TILE])
+	# Наборы тайлов: gid → символ, и класс → символ (для прямоугольников и точек).
+	var gid_symbol := {}
+	var class_symbol := {}
+	for ts in map.get("tilesets", []):
+		var first := int(ts.get("firstgid", 1))
+		var data: Dictionary = ts
+		if ts.has("source"):
+			var src_path := base_dir.path_join(String(ts.source))
+			var parsed = JSON.parse_string(FileAccess.get_file_as_string(src_path)) if FileAccess.file_exists(src_path) else null
+			if not (parsed is Dictionary):
+				push_error("Не найден набор тайлов: %s" % src_path)
+				continue
+			data = parsed
+		for tile in data.get("tiles", []):
+			var sym := String(_props_of(tile).get("symbol", ""))
+			if sym == "":
+				continue
+			gid_symbol[first + int(tile.get("id", 0))] = sym
+			var cls := String(tile.get("type", tile.get("class", "")))
+			if cls != "":
+				class_symbol[cls] = sym
+	meta.merge(_meta_from_props(_props_of(map)), true)
+	var w := int(map.get("width", 0))
+	var h := int(map.get("height", 0))
+	size_tiles = Vector2i(w, h)
+	for layer in map.get("layers", []):
+		_tiled_layer(layer, gid_symbol, class_symbol, w)
+	_finish_load()
+	return true
+
+const GID_MASK := 0x0FFFFFFF   # без битов отражения/поворота
+
+func _tiled_layer(layer: Dictionary, gid_symbol: Dictionary, class_symbol: Dictionary, w: int) -> void:
+	if not layer.get("visible", true):
+		return
+	match String(layer.get("type", "")):
+		"group":
+			for sub in layer.get("layers", []):
+				_tiled_layer(sub, gid_symbol, class_symbol, w)
+		"tilelayer":
+			var data = layer.get("data", [])
+			if not (data is Array):
+				push_error("Слой «%s»: сохраняйте тайлы как CSV (Карта → Свойства → Формат слоя)" % layer.get("name", ""))
+				return
+			var lw := int(layer.get("width", w))
+			var off := Vector2i(int(layer.get("x", 0)), int(layer.get("y", 0)))
+			for i in data.size():
+				var g := int(data[i]) & GID_MASK
+				if g == 0:
+					continue
+				var sym: String = gid_symbol.get(g, "")
+				if sym == "":
+					push_warning("Слой «%s»: у тайла %d нет свойства symbol" % [layer.get("name", ""), g])
+					continue
+				_place(sym, off + Vector2i(i % lw, i / lw))
+		"objectgroup":
+			for obj in layer.get("objects", []):
+				_tiled_object(obj, gid_symbol, class_symbol)
+
+func _tiled_object(obj: Dictionary, gid_symbol: Dictionary, class_symbol: Dictionary) -> void:
+	if not obj.get("visible", true):
+		return
+	var T := float(Palette.TILE)
+	var sym := ""
+	var cls := String(obj.get("type", obj.get("class", "")))
+	var props := _props_of(obj)
+	if props.has("symbol"):
+		sym = String(props.symbol)
+	elif obj.has("gid"):
+		sym = gid_symbol.get(int(obj.gid) & GID_MASK, "")
+	if sym == "" and cls != "":
+		sym = class_symbol.get(cls, "")
+	if sym == "":
+		push_warning("Объект «%s» (%s): неизвестный вид" % [obj.get("name", ""), cls])
+		return
+	var x := float(obj.get("x", 0))
+	var y := float(obj.get("y", 0))
+	var ow := float(obj.get("width", 0))
+	var oh := float(obj.get("height", 0))
+	var cells_to: Array[Vector2i] = []
+	if obj.has("gid"):
+		# Тайл-объект: x, y — левый нижний угол.
+		cells_to.append(Vector2i(floori((x + ow * 0.5) / T), floori((y - oh * 0.5) / T)))
+	elif ow > 1.0 and oh > 1.0:
+		# Прямоугольник — все клетки, которые он закрывает больше чем наполовину.
+		for cy in range(roundi(y / T), maxi(roundi((y + oh) / T), roundi(y / T) + 1)):
+			for cx in range(roundi(x / T), maxi(roundi((x + ow) / T), roundi(x / T) + 1)):
+				cells_to.append(Vector2i(cx, cy))
+	else:
+		cells_to.append(Vector2i(floori(x / T), floori(y / T)))
+	for c in cells_to:
+		_place(sym, c)
+		if not props.is_empty():
+			object_props[c] = props
+
+static func _props_of(d: Dictionary) -> Dictionary:
+	var out := {}
+	var p = d.get("properties", [])
+	if p is Array:
+		for e in p:
+			if e is Dictionary and e.has("name"):
+				out[String(e.name)] = e.get("value")
+	elif p is Dictionary:
+		out = p.duplicate()
+	return out
+
+## Свойства карты → метаданные комнаты: start_dynamite → start_resources.dynamite,
+## need_wood → required_budget.wood, earn_first — через запятую; строки в виде
+## JSON ({...} или [...]) читаются как JSON.
+static func _meta_from_props(props: Dictionary) -> Dictionary:
+	var out := {}
+	for k in props:
+		var v = props[k]
+		if k.begins_with("start_") or k.begins_with("need_"):
+			var key := "start_resources" if k.begins_with("start_") else "required_budget"
+			if not out.has(key):
+				out[key] = {}
+			out[key][k.substr(k.find("_") + 1)] = float(v)   # как числа из .json
+		elif k == "earn_first" and v is String:
+			var arr: Array = []
+			for part in v.split(",", false):
+				arr.append(part.strip_edges())
+			out[k] = arr
+		elif v is String and (v.begins_with("{") or v.begins_with("[")):
+			var parsed = JSON.parse_string(v)
+			out[k] = parsed if parsed != null else v
+		else:
+			out[k] = v
+	return out
 
 ## Выход «E» пока рисуется простой жёлтой рамкой-проёмом (арт появится позже).
 func _draw() -> void:
@@ -244,6 +416,7 @@ func _clear() -> void:
 	_removed_built.clear()
 	spawns.clear()
 	markers.clear()
+	object_props.clear()
 	if tile_layer:
 		tile_layer.queue_free()
 		tile_layer = null

@@ -25,6 +25,13 @@ const DEFS := {
 	# служит опорой; люк сам открывается под героем и захлопывается.
 	"hatch": {"symbol": "_", "hp": -1, "weight": 1.0, "debris": 0, "sound": "knock",
 				"color": Palette.HATCH, "dark": Palette.WOOD_DARK},
+	# Этап 10, секреты (scripts/world/Secrets.gd). Трещиноватая стена «q» ломается
+	# с одного удара кирки (и Гвоздева тоже), ресурсов не даёт. Дверь тайника «O»
+	# не ломается ничем и служит опорой; открывает её рычаг «не вскрывать» «v».
+	"cracked": {"symbol": "q", "hp": 1, "weight": 1.0, "debris": 3, "sound": "thud",
+				"color": Palette.CRACKED, "dark": Palette.CRACKED_DARK},
+	"secret_door": {"symbol": "O", "hp": -1, "weight": 3.0, "debris": 0, "sound": "clink",
+				"color": Palette.SECRET_DOOR, "dark": Palette.BEDROCK_DARK},
 }
 
 ## Урон одного удара кирки Бахлана.
@@ -44,4 +51,4 @@ static func is_breakable(type_name: String) -> bool:
 
 ## Опора для устойчивости: коренная порода, ключевые механизмы и крышка люка.
 static func is_anchor(type_name: String) -> bool:
-	return type_name == "bedrock" or type_name == "mechanism" or type_name == "hatch"
+	return type_name == "bedrock" or type_name == "mechanism" or type_name == "hatch" or type_name == "secret_door"
