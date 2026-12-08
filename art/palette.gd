@@ -39,3 +39,17 @@ const WHITE := Color("f4efe6")
 const RUBBER_BAND := Color("e86a9a")        # «корпоративная резинка» между героями
 const DUST := Color("c9b79c")
 const OUTLINE := Color("0d0b0f")
+
+# Этап 6в: гэги и предметы-реакции (заглушки кодом).
+const SKIN := Color("e8b48a")               # руки героев в позах-реакциях
+const LAMP_GLOW := Color("ffe08a")          # лампа «L»
+const LAMP_WIRE := Color("3a3540")
+const SIGN := Color("f2c230")               # табличка «осторожно, падает» «T»
+const POSTER := Color("d9cfb8")             # плакат «человечек на вершине» «p»
+const CACTUS := Color("4f9a4a")             # кактус в горшке «c»
+const POT := Color("b5603a")
+const BAT := Color("4a3b5c")                # летучая мышь «b»
+const MOLE := Color("8a6a55")               # крот в норке «m»
+const MOUSE := Color("9a9aa6")              # мышь в каске (пробегает в тишине)
+const SANDWICH := Color("e8c27a")
+const CONFETTI := [Color("e8c547"), Color("e86a9a"), Color("45c8ff"), Color("7bd46a"), Color("ff7a45")]

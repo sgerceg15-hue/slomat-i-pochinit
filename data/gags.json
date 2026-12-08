@@ -1,0 +1,895 @@
+{
+	"_comment": "Этап 6в. Матрица гэгов «кто (a) × событие (b) → реакции (do)». Формат и правила — в начале scripts/game/GagSystem.gd. Новая запись здесь = новый гэг, код менять не нужно.",
+	"settings": {
+		"quiet_after": 7.0,
+		"hero_gap": 1.0,
+		"idle_after": 3.0,
+		"idle_gap": [
+			2.5,
+			4.5
+		],
+		"chain_window": 0.7
+	},
+	"idle": {
+		"bahlan": [
+			"juggle",
+			"sandwich",
+			"whistle",
+			"yawn",
+			"flex"
+		],
+		"gvozdev": [
+			"blueprint",
+			"helmet_slip",
+			"measure",
+			"doodle",
+			"yawn"
+		]
+	},
+	"gags": [
+		{
+			"id": "boom_other_flinch",
+			"a": "other",
+			"b": "explosion",
+			"near": 320,
+			"pool": "boom_other",
+			"chance": 0.75,
+			"do": [
+				{
+					"pose": "flinch"
+				},
+				{
+					"emote": "!"
+				}
+			]
+		},
+		{
+			"id": "boom_other_cover_head",
+			"a": "other",
+			"b": "explosion",
+			"near": 320,
+			"pool": "boom_other",
+			"chance": 0.75,
+			"do": [
+				{
+					"pose": "cover_head"
+				},
+				{
+					"emote": "sweat",
+					"t": 0.2
+				}
+			]
+		},
+		{
+			"id": "boom_other_hide",
+			"a": "other",
+			"b": "explosion",
+			"near": 220,
+			"pool": "boom_other",
+			"chance": 0.75,
+			"do": [
+				{
+					"pose": "hide"
+				},
+				{
+					"emote": "skull",
+					"t": 0.1
+				}
+			]
+		},
+		{
+			"id": "boom_actor_innocent",
+			"a": "actor",
+			"b": "explosion",
+			"near": 520,
+			"cooldown": 3,
+			"do": [
+				{
+					"pose": "look_back",
+					"t": 0.15
+				},
+				{
+					"emote": "notes",
+					"t": 0.2
+				},
+				{
+					"sound": "whistle",
+					"t": 0.25
+				}
+			]
+		},
+		{
+			"id": "boom_lamp_pop",
+			"a": "lamp",
+			"b": "explosion",
+			"near": 72,
+			"do": [
+				{
+					"react": "pop"
+				}
+			]
+		},
+		{
+			"id": "boom_lamp_swing",
+			"a": "lamp",
+			"b": "explosion",
+			"near": 420,
+			"do": [
+				{
+					"react": "swing"
+				}
+			]
+		},
+		{
+			"id": "boom_sign_fall",
+			"a": "sign",
+			"b": "explosion",
+			"near": 200,
+			"do": [
+				{
+					"react": "fall"
+				}
+			]
+		},
+		{
+			"id": "boom_poster_crumble",
+			"a": "poster",
+			"b": "explosion",
+			"near": 220,
+			"do": [
+				{
+					"react": "crumble"
+				}
+			]
+		},
+		{
+			"id": "boom_poster_tilt",
+			"a": "poster",
+			"b": "explosion",
+			"near": 420,
+			"do": [
+				{
+					"react": "tilt"
+				}
+			]
+		},
+		{
+			"id": "boom_helmet_bounce",
+			"a": "helmet",
+			"b": "explosion",
+			"near": 220,
+			"do": [
+				{
+					"react": "bounce"
+				}
+			]
+		},
+		{
+			"id": "boom_cactus_fly",
+			"a": "cactus",
+			"b": "explosion",
+			"near": 200,
+			"do": [
+				{
+					"react": "fly"
+				}
+			]
+		},
+		{
+			"id": "boom_bat_wake",
+			"a": "bat",
+			"b": "explosion",
+			"near": 520,
+			"do": [
+				{
+					"react": "wake"
+				}
+			]
+		},
+		{
+			"id": "boom_mole_faint",
+			"a": "mole",
+			"b": "explosion",
+			"near": 320,
+			"do": [
+				{
+					"react": "faint"
+				}
+			]
+		},
+		{
+			"id": "chain_confetti",
+			"a": "spot",
+			"b": "chain",
+			"cooldown": 3,
+			"if": {
+				"count_min": 2
+			},
+			"do": [
+				{
+					"fx": "confetti",
+					"t": 0.2
+				},
+				{
+					"sound": "clap",
+					"t": 0.25
+				}
+			]
+		},
+		{
+			"id": "chain_applaud",
+			"a": "other",
+			"b": "chain",
+			"near": 700,
+			"cooldown": 3,
+			"if": {
+				"count_min": 2
+			},
+			"interrupt": true,
+			"do": [
+				{
+					"pose": "applaud",
+					"t": 0.3
+				},
+				{
+					"emote": "heart",
+					"t": 0.4
+				}
+			]
+		},
+		{
+			"id": "chain_cactus_bloom",
+			"a": "cactus",
+			"b": "chain",
+			"near": 500,
+			"if": {
+				"count_min": 2
+			},
+			"do": [
+				{
+					"react": "bloom",
+					"t": 0.3
+				}
+			]
+		},
+		{
+			"id": "fuse_gvozdev_covers_eyes",
+			"a": "gvozdev",
+			"b": "fuse",
+			"near": 420,
+			"cooldown": 4,
+			"chance": 0.85,
+			"if": {
+				"actor": "bahlan"
+			},
+			"do": [
+				{
+					"pose": "cover_eyes"
+				},
+				{
+					"emote": "sweat",
+					"t": 0.3
+				}
+			]
+		},
+		{
+			"id": "fuse_bahlan_applauds",
+			"a": "bahlan",
+			"b": "fuse",
+			"near": 420,
+			"cooldown": 6,
+			"chance": 0.7,
+			"if": {
+				"actor": "gvozdev"
+			},
+			"do": [
+				{
+					"pose": "applaud"
+				},
+				{
+					"emote": "!"
+				}
+			]
+		},
+		{
+			"id": "pick_bedrock_shiver",
+			"a": "actor",
+			"b": "pick",
+			"cooldown": 2,
+			"if": {
+				"material": [
+					"bedrock",
+					"mechanism"
+				]
+			},
+			"do": [
+				{
+					"pose": "shiver",
+					"t": 0.05
+				},
+				{
+					"emote": "anger",
+					"t": 0.1
+				}
+			]
+		},
+		{
+			"id": "pick_stone_gvozdev",
+			"a": "actor",
+			"b": "pick",
+			"cooldown": 3,
+			"chance": 0.7,
+			"if": {
+				"material": "stone",
+				"actor": "gvozdev"
+			},
+			"do": [
+				{
+					"emote": "?"
+				},
+				{
+					"pose": "look_up"
+				}
+			]
+		},
+		{
+			"id": "pick_dirt_sneeze",
+			"a": "actor",
+			"b": "pick",
+			"cooldown": 7,
+			"chance": 0.25,
+			"if": {
+				"material": "dirt"
+			},
+			"do": [
+				{
+					"pose": "sneeze"
+				}
+			]
+		},
+		{
+			"id": "pick_wood_stuck",
+			"a": "actor",
+			"b": "pick",
+			"cooldown": 6,
+			"chance": 0.3,
+			"if": {
+				"material": "wood"
+			},
+			"do": [
+				{
+					"pose": "tug"
+				},
+				{
+					"emote": "sweat",
+					"t": 0.4
+				}
+			]
+		},
+		{
+			"id": "pick_lamp_flicker",
+			"a": "lamp",
+			"b": "pick",
+			"near": 130,
+			"cooldown": 2,
+			"chance": 0.6,
+			"do": [
+				{
+					"react": "flicker"
+				}
+			]
+		},
+		{
+			"id": "pick_bat_wake",
+			"a": "bat",
+			"b": "pick",
+			"near": 200,
+			"do": [
+				{
+					"react": "wake"
+				}
+			]
+		},
+		{
+			"id": "pick_mole_hide",
+			"a": "mole",
+			"b": "pick",
+			"near": 200,
+			"do": [
+				{
+					"react": "hide"
+				}
+			]
+		},
+		{
+			"id": "shaking_other_looks_up",
+			"a": "other",
+			"b": "shaking",
+			"near": 260,
+			"cooldown": 4,
+			"do": [
+				{
+					"pose": "look_up"
+				},
+				{
+					"emote": "?"
+				},
+				{
+					"pose": "hide",
+					"t": 1.0
+				}
+			]
+		},
+		{
+			"id": "shaking_bat_wake",
+			"a": "bat",
+			"b": "shaking",
+			"near": 320,
+			"do": [
+				{
+					"react": "wake"
+				}
+			]
+		},
+		{
+			"id": "crash_dirt_sneezes",
+			"a": "spot",
+			"b": "crash",
+			"cooldown": 0.8,
+			"if": {
+				"material": "dirt"
+			},
+			"do": [
+				{
+					"fx": "sneeze"
+				},
+				{
+					"sound": "sneeze"
+				}
+			]
+		},
+		{
+			"id": "crash_stone_sighs",
+			"a": "spot",
+			"b": "crash",
+			"cooldown": 0.8,
+			"if": {
+				"material": "stone"
+			},
+			"do": [
+				{
+					"fx": "sigh"
+				}
+			]
+		},
+		{
+			"id": "crash_lamp_swing",
+			"a": "lamp",
+			"b": "crash",
+			"near": 200,
+			"do": [
+				{
+					"react": "swing"
+				}
+			]
+		},
+		{
+			"id": "sign_falls_on_head",
+			"a": "sign",
+			"b": "under",
+			"big": true,
+			"do": [
+				{
+					"react": "fall"
+				}
+			]
+		},
+		{
+			"id": "bonk_sign_dizzy",
+			"a": "actor",
+			"b": "bonk",
+			"always": true,
+			"if": {
+				"by": "sign"
+			},
+			"do": [
+				{
+					"pose": "dizzy"
+				},
+				{
+					"emote": "stars",
+					"seconds": 1.4
+				},
+				{
+					"helmet": "lose"
+				}
+			]
+		},
+		{
+			"id": "bonk_sign_partner_laughs",
+			"a": "other",
+			"b": "bonk",
+			"near": 500,
+			"if": {
+				"by": "sign"
+			},
+			"do": [
+				{
+					"pose": "laugh",
+					"t": 0.35
+				},
+				{
+					"emote": "notes",
+					"t": 0.35
+				}
+			]
+		},
+		{
+			"id": "bonk_block_dizzy",
+			"a": "actor",
+			"b": "bonk",
+			"always": true,
+			"cooldown": 1,
+			"if": {
+				"by": "block"
+			},
+			"do": [
+				{
+					"pose": "dizzy"
+				},
+				{
+					"emote": "stars"
+				},
+				{
+					"helmet": "lose"
+				}
+			]
+		},
+		{
+			"id": "knocked_helmet_flies",
+			"a": "actor",
+			"b": "knocked",
+			"always": true,
+			"do": [
+				{
+					"helmet": "lose"
+				}
+			]
+		},
+		{
+			"id": "hard_landing_stars",
+			"a": "actor",
+			"b": "hard_landing",
+			"cooldown": 1.5,
+			"do": [
+				{
+					"pose": "dizzy"
+				},
+				{
+					"emote": "stars"
+				},
+				{
+					"helmet": "lose"
+				}
+			]
+		},
+		{
+			"id": "helmet_put_on_top",
+			"a": "helmet",
+			"b": "touch",
+			"do": [
+				{
+					"react": "vanish"
+				},
+				{
+					"who": "actor",
+					"helmet": "add"
+				},
+				{
+					"who": "actor",
+					"emote": "?",
+					"t": 0.1
+				},
+				{
+					"who": "actor",
+					"pose": "proud",
+					"t": 0.2
+				}
+			]
+		},
+		{
+			"id": "cactus_prickles",
+			"a": "cactus",
+			"b": "touch",
+			"cooldown": 1,
+			"do": [
+				{
+					"react": "wobble"
+				},
+				{
+					"who": "actor",
+					"pose": "flinch"
+				},
+				{
+					"who": "actor",
+					"emote": "!"
+				},
+				{
+					"sound": "pop"
+				}
+			]
+		},
+		{
+			"id": "crate_spring_glove",
+			"a": "spot",
+			"b": "crate",
+			"big": true,
+			"cooldown": 2,
+			"do": [
+				{
+					"fx": "glove"
+				}
+			]
+		},
+		{
+			"id": "crate_hero_startled",
+			"a": "actor",
+			"b": "crate",
+			"near": 200,
+			"cooldown": 2,
+			"do": [
+				{
+					"pose": "flinch",
+					"t": 0.15
+				},
+				{
+					"emote": "!",
+					"t": 0.15
+				}
+			]
+		},
+		{
+			"id": "coin_eyes_shine",
+			"a": "actor",
+			"b": "coin",
+			"cooldown": 0.4,
+			"do": [
+				{
+					"emote": "coin",
+					"seconds": 0.9
+				}
+			]
+		},
+		{
+			"id": "pickup_stone_heavy",
+			"a": "actor",
+			"b": "pickup",
+			"cooldown": 4,
+			"chance": 0.35,
+			"if": {
+				"kind": "stone"
+			},
+			"do": [
+				{
+					"emote": "sweat",
+					"seconds": 0.8
+				}
+			]
+		},
+		{
+			"id": "pickup_wood_happy",
+			"a": "actor",
+			"b": "pickup",
+			"cooldown": 4,
+			"chance": 0.35,
+			"if": {
+				"kind": "wood"
+			},
+			"do": [
+				{
+					"emote": "notes",
+					"seconds": 0.8
+				}
+			]
+		},
+		{
+			"id": "fine_sweat",
+			"a": "actor",
+			"b": "fine",
+			"cooldown": 3,
+			"do": [
+				{
+					"emote": "sweat"
+				}
+			]
+		},
+		{
+			"id": "built_prop_proud",
+			"a": "actor",
+			"b": "built",
+			"cooldown": 6,
+			"chance": 0.4,
+			"if": {
+				"kind": "prop"
+			},
+			"do": [
+				{
+					"pose": "proud"
+				},
+				{
+					"emote": "heart",
+					"t": 0.2
+				}
+			]
+		},
+		{
+			"id": "overload_partner_covers_eyes",
+			"a": "other",
+			"b": "overload",
+			"near": 360,
+			"cooldown": 4,
+			"do": [
+				{
+					"pose": "cover_eyes"
+				},
+				{
+					"emote": "!"
+				}
+			]
+		},
+		{
+			"id": "prop_broken_gvozdev_sad",
+			"a": "gvozdev",
+			"b": "support_broken",
+			"near": 500,
+			"cooldown": 4,
+			"if": {
+				"kind": [
+					"prop",
+					"bridge",
+					"ladder"
+				]
+			},
+			"do": [
+				{
+					"emote": "..."
+				},
+				{
+					"pose": "cover_eyes",
+					"t": 0.2
+				}
+			]
+		},
+		{
+			"id": "rope_dizzy",
+			"a": "actor",
+			"b": "rope",
+			"cooldown": 2,
+			"do": [
+				{
+					"pose": "dizzy"
+				},
+				{
+					"emote": "..."
+				}
+			]
+		},
+		{
+			"id": "rescued_proud",
+			"a": "actor",
+			"b": "rescued",
+			"cooldown": 2,
+			"do": [
+				{
+					"pose": "proud"
+				},
+				{
+					"emote": "heart"
+				}
+			]
+		},
+		{
+			"id": "teleport_confused",
+			"a": "actor",
+			"b": "teleport",
+			"cooldown": 2,
+			"do": [
+				{
+					"emote": "?"
+				},
+				{
+					"pose": "dizzy",
+					"t": 0.1
+				}
+			]
+		},
+		{
+			"id": "band_annoyed",
+			"a": "actor",
+			"b": "band",
+			"cooldown": 3,
+			"chance": 0.6,
+			"do": [
+				{
+					"emote": "anger"
+				}
+			]
+		},
+		{
+			"id": "switch_ready",
+			"a": "actor",
+			"b": "switch",
+			"cooldown": 2,
+			"chance": 0.5,
+			"do": [
+				{
+					"pose": "flinch"
+				},
+				{
+					"emote": "!"
+				}
+			]
+		},
+		{
+			"id": "quiet_mouse_runs",
+			"a": "spot",
+			"b": "quiet",
+			"pool": "quiet",
+			"do": [
+				{
+					"fx": "mouse_run"
+				}
+			]
+		},
+		{
+			"id": "quiet_mole_peeks",
+			"a": "mole",
+			"b": "quiet",
+			"near": 500,
+			"pool": "quiet",
+			"do": [
+				{
+					"react": "peek"
+				}
+			]
+		},
+		{
+			"id": "quiet_spider_electrician",
+			"a": "lamp",
+			"b": "quiet",
+			"near": 460,
+			"pool": "quiet",
+			"do": [
+				{
+					"react": "spider"
+				}
+			]
+		},
+		{
+			"id": "quiet_bat_stretch",
+			"a": "bat",
+			"b": "quiet",
+			"near": 460,
+			"pool": "quiet",
+			"do": [
+				{
+					"react": "wake"
+				}
+			]
+		},
+		{
+			"id": "quiet_companion_idle",
+			"a": "companion",
+			"b": "quiet",
+			"pool": "quiet",
+			"if": {
+				"solo": true
+			},
+			"do": [
+				{
+					"act": "random"
+				}
+			]
+		}
+	]
+}

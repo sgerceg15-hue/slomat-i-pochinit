@@ -41,6 +41,8 @@ var stock: Stock
 ## Этап 6б: если рядом застрял напарник, «строить» означает «тянуть его» (Rescue.gd).
 var rescue: Rescue
 var sticks: Array[Dynamite] = []
+## Этап 6в: материал, по которому только что ударила кирка ("" — мимо). Для гэгов.
+var last_hit_type := ""
 
 var _swing_cd := 0.0
 var _hit_pending := -1.0
@@ -152,6 +154,7 @@ func pick_target() -> Vector2i:
 func strike() -> void:
 	var c := pick_target()
 	var hit := c != NO_CELL
+	last_hit_type = level.block_type(c) if hit else ""
 	if hit:
 		var t := level.block_type(c)
 		if t == "stone" and not pick_breaks_stone:

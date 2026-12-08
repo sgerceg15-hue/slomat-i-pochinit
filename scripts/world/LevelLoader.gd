@@ -28,7 +28,9 @@ const SOLID_TILES := {
 ## Крепи «^», мосты «=» и лестницы «H» тоже попадают в markers: их строит
 ## scripts/world/Supports.gd (этап 6).
 ## «$» — отчётная монета (этап 6б), «R» — аварийный ящик снабжения.
-const FUTURE_SYMBOLS := "BTCEKASP=^GRH$"
+## Этап 6в: предметы-реакции (scripts/world/Props.gd): L лампа, T табличка,
+## p плакат, h каска, c кактус, b летучая мышь, m норка крота.
+const FUTURE_SYMBOLS := "BTCEKASP=^GRH$Lphcbm"
 
 @export_file("*.txt") var level_path := "res://levels/test_r00.txt"
 

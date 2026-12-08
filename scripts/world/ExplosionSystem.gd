@@ -8,6 +8,8 @@ class_name ExplosionSystem
 extends Node2D
 
 signal exploded(at: Vector2, radius: float)
+## Этап 6в: то же, плюс кто устроил взрыв (герой, бросивший шашку, или null).
+signal blasted(at: Vector2, radius: float, by: Node)
 
 ## Во сколько раз дальше радиуса разрушения достаёт толчок.
 @export var push_reach := 1.7
@@ -42,6 +44,8 @@ func explode(at: Vector2, radius: float, source: Node = null) -> void:
 	ExplosionFx.spawn(self, at, radius)
 	_sfx.play("boom", randf_range(0.85, 1.05))
 	exploded.emit(at, radius)
+	var by: Node = source.owner_hero if source is Dynamite else source
+	blasted.emit(at, radius, by if is_instance_valid(by) else null)
 
 ## Клетки, центр которых попал в круг взрыва.
 func cells_in_radius(at: Vector2, radius: float) -> Array[Vector2i]:
