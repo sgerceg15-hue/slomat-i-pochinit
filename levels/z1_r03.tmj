@@ -1908,6 +1908,19 @@
    "name": "Объекты",
    "objects": [
     {
+     "gid": 225,
+     "height": 32,
+     "id": 21,
+     "name": "",
+     "opacity": 1,
+     "rotation": 0,
+     "type": "auditor",
+     "visible": true,
+     "width": 32,
+     "x": 544,
+     "y": 256
+    },
+    {
      "gid": 217,
      "height": 32,
      "id": 1,
@@ -2176,7 +2189,7 @@
   }
  ],
  "nextlayerid": 4,
- "nextobjectid": 21,
+ "nextobjectid": 22,
  "orientation": "orthogonal",
  "properties": [
   {

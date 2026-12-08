@@ -94,6 +94,11 @@ const MUG := Color("f4efe6")
 const LEVER := Color("9aa3ad")
 const SAFETY := Color("3f8fd0")              # плакат «охрана труда»
 const PILLOW := Color("cfd8e3")              # подушка спящего крота
+# Этап 12: ограждающая лента «t» и конвейер «оптимизации» «Z».
+const TAPE := Color("5a3a3a")
+const TAPE_DARK := Color("3a2626")
+const CONVEYOR := Color("4a4652")
+const CONVEYOR_DARK := Color("2f2c36")
 # Параллакс-фон верхних штолен (тёмные и приглушённые, чтобы герои не сливались).
 const BG_FAR := Color("1c1720")
 const BG_FAR_ROCK := Color("231d28")

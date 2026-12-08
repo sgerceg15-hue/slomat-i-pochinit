@@ -40,6 +40,9 @@ var explosions: ExplosionSystem
 var stock: Stock
 ## Этап 6б: если рядом застрял напарник, «строить» означает «тянуть его» (Rescue.gd).
 var rescue: Rescue
+## Этап 12: «строить» у окошка «Форма 27-Б» или у лебёдки лифта (Machines.try_interact).
+## Возвращает true, если нажатие занято (тогда крепь не ставится).
+var interact_fn: Callable
 var sticks: Array[Dynamite] = []
 ## Этап 6в: материал, по которому только что ударила кирка ("" — мимо). Для гэгов.
 var last_hit_type := ""
@@ -97,7 +100,8 @@ func _use_tools(delta: float) -> void:
 
 	if tool_pressed("build") and supports != null:
 		if rescue == null or rescue.rescue_target(self) == null:
-			_build()
+			if not (interact_fn.is_valid() and interact_fn.call(self)):
+				_build()
 
 ## Что строит герой по кнопке «строить». Переопределяют наследники.
 func _build() -> void:

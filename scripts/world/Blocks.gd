@@ -32,6 +32,12 @@ const DEFS := {
 				"color": Palette.CRACKED, "dark": Palette.CRACKED_DARK},
 	"secret_door": {"symbol": "O", "hp": -1, "weight": 3.0, "debris": 0, "sound": "clink",
 				"color": Palette.SECRET_DOOR, "dark": Palette.BEDROCK_DARK},
+	# Этап 12 (scripts/world/Machines.gd): ограждающая лента «t» и конвейер «Z».
+	# Не ломаются ничем и служат опорой; ленту убирает принятая «Форма 27-Б».
+	"tape": {"symbol": "t", "hp": -1, "weight": 0.2, "debris": 0, "sound": "thud",
+				"color": Palette.TAPE, "dark": Palette.TAPE_DARK},
+	"conveyor": {"symbol": "Z", "hp": -1, "weight": 3.0, "debris": 0, "sound": "clink",
+				"color": Palette.CONVEYOR, "dark": Palette.CONVEYOR_DARK},
 }
 
 ## Урон одного удара кирки Бахлана.
@@ -49,6 +55,7 @@ static func max_hp(type_name: String) -> int:
 static func is_breakable(type_name: String) -> bool:
 	return max_hp(type_name) > 0
 
-## Опора для устойчивости: коренная порода, ключевые механизмы и крышка люка.
+## Опора для устойчивости: коренная порода, ключевые механизмы, крышка люка,
+## дверь тайника, лента и конвейер (этап 12).
 static func is_anchor(type_name: String) -> bool:
-	return type_name == "bedrock" or type_name == "mechanism" or type_name == "hatch" or type_name == "secret_door"
+	return type_name in ["bedrock", "mechanism", "hatch", "secret_door", "tape", "conveyor"]
