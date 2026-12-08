@@ -43,6 +43,14 @@ const DEFS := {
 	# Ресурсов не даёт.
 	"water_pocket": {"symbol": "o", "hp": 2, "weight": 1.0, "debris": 2, "sound": "thud",
 				"color": Palette.WATER_POCKET, "dark": Palette.WATER_POCKET_DARK},
+	# Этап 12в (scripts/world/Offices.gd): офисная перегородка «I» — гипсокартон, ломается
+	# с одного удара любым героем, ресурсов не даёт; каждая сломанная — штраф
+	# «перепланировка» (только рейтинг). Стол переговоров «-» — полированное дерево:
+	# как дерево, даёт дерево.
+	"partition": {"symbol": "I", "hp": 1, "weight": 0.3, "debris": 2, "sound": "knock",
+				"color": Palette.PARTITION, "dark": Palette.PARTITION_DARK},
+	"table": {"symbol": "-", "hp": 3, "weight": 0.6, "debris": 3, "sound": "knock",
+				"color": Palette.TABLE, "dark": Palette.TABLE_DARK},
 }
 
 ## Урон одного удара кирки Бахлана.

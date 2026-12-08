@@ -1799,6 +1799,191 @@
 					"emote": "sweat"
 				}
 			]
+		},
+		{
+			"id": "remodel_oops",
+			"a": "actor",
+			"b": "remodel",
+			"always": true,
+			"cooldown": 3,
+			"do": [
+				{
+					"emote": "sweat"
+				},
+				{
+					"t": 0.3,
+					"pose": "cover_eyes"
+				}
+			]
+		},
+		{
+			"id": "door_smack_dizzy",
+			"a": "actor",
+			"b": "door_smack",
+			"always": true,
+			"cooldown": 2,
+			"do": [
+				{
+					"pose": "dizzy"
+				},
+				{
+					"t": 0.1,
+					"fx": "stars"
+				},
+				{
+					"t": 0.3,
+					"emote": "anger"
+				}
+			]
+		},
+		{
+			"id": "door_smack_other_laugh",
+			"a": "other",
+			"b": "door_smack",
+			"chance": 0.7,
+			"cooldown": 4,
+			"do": [
+				{
+					"t": 0.4,
+					"pose": "laugh"
+				}
+			]
+		},
+		{
+			"id": "chair_bowl_dizzy",
+			"a": "actor",
+			"b": "chair_bowl",
+			"always": true,
+			"cooldown": 2,
+			"do": [
+				{
+					"pose": "dizzy"
+				},
+				{
+					"t": 0.2,
+					"emote": "stars"
+				}
+			]
+		},
+		{
+			"id": "chair_bowl_other_applaud",
+			"a": "other",
+			"b": "chair_bowl",
+			"chance": 0.6,
+			"cooldown": 4,
+			"do": [
+				{
+					"t": 0.5,
+					"pose": "applaud"
+				}
+			]
+		},
+		{
+			"id": "chair_broken_sigh",
+			"a": "actor",
+			"b": "chair_broken",
+			"always": true,
+			"cooldown": 3,
+			"do": [
+				{
+					"emote": "sweat"
+				},
+				{
+					"t": 0.4,
+					"fx": "sigh"
+				}
+			]
+		},
+		{
+			"id": "throne_proud",
+			"a": "actor",
+			"b": "throne",
+			"always": true,
+			"do": [
+				{
+					"pose": "proud"
+				},
+				{
+					"t": 0.6,
+					"emote": "coin"
+				}
+			]
+		},
+		{
+			"id": "throne_other_cover",
+			"a": "other",
+			"b": "throne",
+			"always": true,
+			"do": [
+				{
+					"t": 0.2,
+					"pose": "cover_eyes"
+				}
+			]
+		},
+		{
+			"id": "trap_kit_look",
+			"a": "actor",
+			"b": "trap_kit",
+			"always": true,
+			"cooldown": 3,
+			"do": [
+				{
+					"emote": "!"
+				},
+				{
+					"t": 0.3,
+					"pose": "proud"
+				}
+			]
+		},
+		{
+			"id": "trap_set_proud",
+			"a": "actor",
+			"b": "trap_set",
+			"always": true,
+			"cooldown": 2,
+			"do": [
+				{
+					"pose": "proud"
+				},
+				{
+					"t": 0.4,
+					"emote": "notes"
+				}
+			]
+		},
+		{
+			"id": "trap_caught_applaud",
+			"a": "actor",
+			"b": "trap_caught",
+			"always": true,
+			"cooldown": 2,
+			"do": [
+				{
+					"emote": "!"
+				},
+				{
+					"t": 0.3,
+					"pose": "applaud"
+				}
+			]
+		},
+		{
+			"id": "trap_whack_stars",
+			"a": "actor",
+			"b": "trap_whack",
+			"always": true,
+			"cooldown": 2,
+			"do": [
+				{
+					"fx": "stars"
+				},
+				{
+					"t": 0.3,
+					"pose": "proud"
+				}
+			]
 		}
 	]
 }

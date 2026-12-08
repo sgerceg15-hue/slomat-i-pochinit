@@ -4,12 +4,12 @@
  "tiledversion": "1.11.0",
  "name": "Объекты",
  "image": "objects.png",
- "imagewidth": 1120,
+ "imagewidth": 1248,
  "imageheight": 32,
  "tilewidth": 32,
  "tileheight": 32,
- "tilecount": 35,
- "columns": 35,
+ "tilecount": 39,
+ "columns": 39,
  "margin": 0,
  "spacing": 0,
  "tiles": [
@@ -665,6 +665,70 @@
      "name": "dir",
      "type": "string",
      "value": "right"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "type": "office_door",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "N"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Дверь кабинета (в проёме перегородки, на полу): распахивается в сторону идущего — кто стоит за ней, получает по лбу"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "type": "throne",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "U"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Унитаз-трон начальника (гэг тайника): сесть — смыв, фонтан и «премия»"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "type": "office_chair",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "J"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Кресло на колёсиках: катается от пинка и взрыва, сбивает героев, как кегли; близкий взрыв ломает (штраф)"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "type": "trap_kit",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "%"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Заготовка капкана: подбирает Гвоздев, «строить» — капкан на пол перед собой. Ловит прораба и босса. Возвращается на место через несколько секунд"
     }
    ]
   }

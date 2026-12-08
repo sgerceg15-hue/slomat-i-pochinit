@@ -104,6 +104,7 @@ static var run_stars: Array = []
 @onready var enemies: Enemies = $Enemies
 @onready var machines: Machines = $Machines
 @onready var caves: Caves = $Caves
+@onready var offices: Offices = $Offices
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Palette.BACKGROUND)
@@ -198,6 +199,9 @@ func _ready() -> void:
 	caves.setup(level, heroes, explosions, stability, supports, gags)
 	caves.cave_in_started.connect(func(_f): camera.shake(2.0))
 	flow.exit_entered.connect(func(): caves.enabled = false)
+	# Этап 12в: зона 3 — перегородки, двери, кресла, трон начальника и капканы.
+	offices.setup(level, heroes, explosions, budget, enemies, morale, gags)
+	flow.exit_entered.connect(func(): offices.enabled = false)
 
 ## Минимум материалов для основного маршрута комнаты ("required_budget" в .json).
 func required_budget() -> Dictionary:

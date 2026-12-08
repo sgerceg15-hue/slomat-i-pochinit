@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="Script" path="res://scripts/Main.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/world/LevelLoader.gd" id="2"]
@@ -30,6 +30,7 @@
 [ext_resource type="Script" path="res://scripts/world/Enemies.gd" id="enemies"]
 [ext_resource type="Script" path="res://scripts/world/Machines.gd" id="machines"]
 [ext_resource type="Script" path="res://scripts/world/Caves.gd" id="caves"]
+[ext_resource type="Script" path="res://scripts/world/Offices.gd" id="offices"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1")
@@ -86,6 +87,9 @@ script = ExtResource("machines")
 
 [node name="Caves" type="Node2D" parent="."]
 script = ExtResource("caves")
+
+[node name="Offices" type="Node2D" parent="."]
+script = ExtResource("offices")
 
 [node name="Enemies" type="Node2D" parent="."]
 script = ExtResource("enemies")

@@ -156,6 +156,21 @@ func add_enemy(kind: String, cell: Vector2i) -> Dictionary:
 	enemies.append(e)
 	return e
 
+## Этап 12в: капкан Гвоздева (scripts/logic/TrapLogic.gd) поймал прораба — стоит
+## seconds секунд, никого не штрафует. Ударить его — бумаги разлетаются (как от взрыва).
+func trap(e: Dictionary, seconds: float) -> void:
+	e.vel = Vector2.ZERO
+	e.trap_time = seconds
+	_set_state(e, "trapped")
+
+func is_trapped(e: Dictionary) -> bool:
+	return e.state == "trapped"
+
+## Удар киркой по пойманному прорабу: бумаги разлетаются, штраф отменён.
+func whack(e: Dictionary, by: Node) -> void:
+	var from: Vector2 = _center(e) + Vector2(-signf(_center(e).x - by.global_position.x) * 12.0, 0)
+	_blast_hit(e, from, by)
+
 func of_kind(kind: String) -> Array:
 	return enemies.filter(func(e): return e.kind == kind)
 
@@ -241,7 +256,8 @@ func _blast_hit(e: Dictionary, at: Vector2, by: Node) -> void:
 		dir = 1.0
 	var cancelled := false
 	if e.kind == "foreman":
-		cancelled = e.state in ["alarm", "run", "dig", "tunnel", "emerge"] or (e.state == "serve" and e.t < POKE_AT)
+		cancelled = e.state in ["alarm", "run", "dig", "tunnel", "emerge"] or (e.state == "serve" and e.t < POKE_AT) \
+			or (e.state == "trapped" and int(e.pages) > 0)
 		e.pages = 0
 		e.target = null
 		for i in 14:
@@ -375,6 +391,12 @@ func _tick_foreman(e: Dictionary, delta: float) -> void:
 			_fall_only(e, delta)
 			if e.t >= DAZED_TIME:
 				e.cooldown = float(e.cfg.rest) * 2.0
+				_go_home(e)
+		"trapped":
+			# Этап 12в: в капкане — стоит и дёргает ногой; вырвался — домой.
+			_fall_only(e, delta)
+			if e.t >= float(e.get("trap_time", 6.0)):
+				e.cooldown = float(e.cfg.rest)
 				_go_home(e)
 
 func _start_run(e: Dictionary, goal: String) -> void:

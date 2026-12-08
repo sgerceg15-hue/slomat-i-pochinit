@@ -45,6 +45,10 @@
 | `FuseLogic` — бикфордов шнур, взрывная машинка | `Caves.gd` | `data/caves.json` → `fuse` | 12б |
 | `CaveInLogic` — обвал туннеля по таймеру | `Caves.gd` | `data/caves.json` → `cave_in` | 12б |
 | порядок комнат | `scripts/Main.gd` | `data/campaign.json` | 12б |
+| `DoorLogic` — двери кабинетов (бьют по лбу) | `Offices.gd` | `data/offices.json` → `doors` | 12в |
+| `ChairLogic` — кресла на колёсиках, кегли | `Offices.gd` | `data/offices.json` → `chairs` | 12в |
+| `ThroneLogic` — трон начальника | `Offices.gd` | `data/offices.json` → `thrones` | 12в |
+| `TrapLogic` — заготовки и капканы | `Offices.gd` (ловит прораба через `Enemies.trap`) | `data/offices.json` → `traps` | 12в |
 
 ## Что в старом коде (этапы 1–12) мешает переносу
 
