@@ -138,7 +138,7 @@ func setup(lvl: LevelLoader, hero_list: Array, p: Party, ex: ExplosionSystem, bu
 	supports = sup
 	z_index = 3
 	_sfx = SfxBank.new().setup(["click", "thud", "knock", "ding", "whistle", "pop", "pickup", "boing",
-		"creak", "fizz", "whoosh", "clink", "squeak", "slide"], -6.0)
+		"creak", "fizz", "whoosh", "clink", "squeak", "slide", "stamp"], -6.0)
 	add_child(_sfx)
 	for cell in level.markers.get("F", []):
 		var pr: Dictionary = level.object_props.get(cell, {})
@@ -242,7 +242,7 @@ func stamp(d: Dictionary, force: int = -1) -> void:
 	d.t = 0.0
 	d.ok = ok
 	d.stamp_x = needle_pos(d)
-	_sfx.play("thud", 1.2)
+	_sfx.play("stamp", 1.0)
 
 func _finish_stamp(d: Dictionary) -> void:
 	var h: Player = d.hero
@@ -770,7 +770,7 @@ func _tick_bits(delta: float) -> void:
 					b.pos += b.vel * delta
 					if b.pos.y >= b.land:
 						b.pos.y = b.land
-						_sfx.play("thud", 1.3)
+						_sfx.play("stamp", 0.7)
 						var sh: Player = b.hero if is_instance_valid(b.get("hero")) else null
 						if sh != null and gags != null:
 							gags.fire("bonk", sh.global_position, sh, {"by": "stamp"})

@@ -29,6 +29,10 @@ func _ready() -> void:
 	settings = SettingsPanel.new()
 	add_child(settings)
 	settings.closed.connect(func(): _sfx.play("click"))
+	# Этап 16: в меню — та же «лифтовая» музыка, пока ещё целая.
+	var music := Music.new()
+	music.name = "Music"
+	add_child(music)
 
 func _process(delta: float) -> void:
 	_time += delta

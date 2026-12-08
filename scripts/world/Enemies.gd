@@ -101,7 +101,7 @@ func setup(lvl: LevelLoader, hero_list: Array, ex: ExplosionSystem, stab: Stabil
 	morale = mor
 	gags = gag
 	z_index = 4
-	_sfx = SfxBank.new().setup(["knock", "pickup", "click", "pop", "boing", "thud", "whoosh", "crumble", "squeak", "ding"], -7.0)
+	_sfx = SfxBank.new().setup(["knock", "pickup", "click", "pop", "boing", "thud", "whoosh", "crumble", "squeak", "ding", "calc"], -7.0)
 	add_child(_sfx)
 	enemies.clear()
 	for cell in level.markers.get("K", []):
@@ -484,7 +484,7 @@ func _tick_auditor(e: Dictionary, delta: float) -> void:
 					e.pending -= 1
 					e.tally += 1
 					e.beads += 1.0
-					_sfx.play("click", 1.6 + minf(float(e.tally) * 0.05, 0.8))
+					_sfx.play("calc", 1.0 + minf(float(e.tally) * 0.05, 0.8))   # этап 16: «пинг» калькулятора
 				if int(e.tally) >= int(e.cfg.break_at):
 					_break_abacus(e)
 					return

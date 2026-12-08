@@ -75,6 +75,10 @@ func _test_idles_play() -> void:
 				all_ok = false
 				print("    сценка %s у %s не сыграла" % [act, h.name])
 	check(all_ok, "все 20 сценок начинаются и заканчиваются")
+	# Сразу может начаться следующая сценка (тишина) — останавливаем и смотрим, что поза сброшена.
+	for h in [bahlan, gvozdev]:
+		h.get_node("Acts").stop()
+	await frames(2)
 	check(bahlan.visual.position == Vector2.ZERO and gvozdev.visual.rotation == 0.0, "после сценок герой стоит как обычно")
 	await close_room()
 
