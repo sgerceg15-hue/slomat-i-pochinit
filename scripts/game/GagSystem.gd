@@ -51,6 +51,9 @@ const EVENTS := {
 	"quiet": "тишина: давно ничего смешного",
 	"touch": "герой коснулся предмета (prop — вид)",
 	"under": "герой встал под табличкой",
+	"lit": "загорелась бочка, ящик или газ (kind: barrel, crate, gas; actor — кто поджёг)",
+	"scared": "бочка испугалась огня и отпрыгнула",
+	"chain_bonus": "цепочка от 5 звеньев: конфетти и фанфары (count)",
 }
 ## Кто реагирует (поле "a"), кроме видов предметов из Props.REACTIONS.
 const HERO_SUBJECTS := ["actor", "other", "companion", "bahlan", "gvozdev", "hero", "spot"]
@@ -80,6 +83,7 @@ var _pending: Array = []
 var _booms: Array = []
 var _air := {}
 var _sfx: SfxBank
+var _last_by: Node = null
 
 func _ready() -> void:
 	load_data(data_path)
@@ -165,6 +169,15 @@ func setup(lvl: LevelLoader, hero_list: Array, p: Party, prp: Props, sys: Dictio
 		cr.refilled.connect(func(i, _added):
 			var at: Vector2 = cr.crates[i].pos
 			fire("crate", at, nearest_hero(at)))
+	var exs: Explosives = sys.get("explosives")
+	if exs != null:
+		exs.lit.connect(func(kind, at, by): fire("lit", at, by, {"kind": kind}))
+		exs.scared.connect(func(at): fire("scared", at, null))
+	var chf: ChainReaction = sys.get("chain")
+	if chf != null:
+		# Автор цепочки — тот, кто устроил последний взрыв (шашку бросил или бочку поджёг).
+		chf.bonus.connect(func(count, at):
+			fire("chain_bonus", at, _last_by if is_instance_valid(_last_by) else null, {"count": count}))
 	var rs: Rescue = sys.get("rescue")
 	if rs != null:
 		rs.rope_finished.connect(func(h): fire("rope", h.global_position, h))
@@ -210,6 +223,7 @@ func _on_landed(h: Player) -> void:
 		fire("hard_landing", h.global_position, h, {"height_tiles": height})
 
 func _on_blast(at: Vector2, radius: float, by: Node) -> void:
+	_last_by = by if by is Player else null
 	fire("explosion", at, by, {"radius": radius})
 	_booms = _booms.filter(func(t): return _time - t <= float(settings.chain_window))
 	_booms.append(_time)

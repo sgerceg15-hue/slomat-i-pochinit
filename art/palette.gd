@@ -53,3 +53,13 @@ const MOLE := Color("8a6a55")               # крот в норке «m»
 const MOUSE := Color("9a9aa6")              # мышь в каске (пробегает в тишине)
 const SANDWICH := Color("e8c27a")
 const CONFETTI := [Color("e8c547"), Color("e86a9a"), Color("45c8ff"), Color("7bd46a"), Color("ff7a45")]
+
+# Этап 8: бочки, газ, ящики с динамитом (заглушки кодом).
+const BARREL := Color("b8452e")             # бочка «Не взрывать» «B»
+const BARREL_DARK := Color("7a2a1c")
+const BARREL_RING := Color("3a3540")
+const WARNING := Color("f2c230")            # жёлтый треугольник-пиктограмма
+const GAS := Color("8fd16a")                # газовый карман «G»
+const DYN_CRATE := Color("9a6b3a")          # ящик с динамитом «D»
+const DYN_CRATE_DARK := Color("63421f")
+const DYNAMITE := Color("c8342b")

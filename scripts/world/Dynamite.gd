@@ -16,6 +16,10 @@ const CHAIN_DELAY := 0.15
 var fuse_left := 0.0
 var system: ExplosionSystem
 var owner_hero: Node = null
+## Этап 8: номер цепочки, в которую попала шашка (0 — ни в какую).
+var chain_id := 0
+## Насколько дальше радиуса взрыва соседа шашку ещё задевает (цепочка).
+var chain_margin := 0.0
 var _blink := 0.0
 var _done := false
 
@@ -43,6 +47,7 @@ static func create(sys: ExplosionSystem, at: Vector2, vel: Vector2, by: Node = n
 	d.add_child(shape)
 	d.add_to_group("dynamite")
 	d.add_to_group("pushable")
+	d.add_to_group("chainable")
 	d.z_index = 4
 	d.position = at
 	d.linear_velocity = vel
@@ -50,8 +55,19 @@ static func create(sys: ExplosionSystem, at: Vector2, vel: Vector2, by: Node = n
 	return d
 
 ## Поджечь быстрее (цепная реакция). Фитиль только укорачивается.
-func ignite_soon(delay: float = CHAIN_DELAY) -> void:
+## cid — номер цепочки (этап 8), чтобы взрывы считались звеньями одной цепочки.
+func ignite_soon(delay: float = CHAIN_DELAY, cid: int = 0) -> void:
 	fuse_left = minf(fuse_left, delay)
+	if cid != 0:
+		chain_id = cid
+
+## Этап 8 (общий порядок для всего, что взрывается по цепочке): можно ли ещё
+## поджечь и горит ли фитиль прямо сейчас.
+func can_chain() -> bool:
+	return not _done
+
+func is_lit() -> bool:
+	return not _done
 
 func _physics_process(delta: float) -> void:
 	if _done:

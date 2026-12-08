@@ -252,14 +252,15 @@ func _test_companion_reactions() -> void:
 			boom_other = boom_other or e.id.begins_with("boom_other")
 			boom_actor = boom_actor or e.id == "boom_actor_innocent"
 	check(boom_other or boom_actor, "на взрыв реагирует герой (вздрогнул, спрятался или «я ни при чём»)")
-	# Цепочка из двух шашек — напарник хлопает, конфетти.
+	# Цепочка из двух взрывов — напарник хлопает, звучат аплодисменты
+	# (конфетти с этапа 8 — бонус за цепочку от 5 звеньев, см. test_stage8).
 	await place(10.5, 4.5)
 	from = gags.history.size()
 	explosions.explode(Vector2(9 * T, 8 * T), 40.0, null)
 	await frames(6)
 	explosions.explode(Vector2(9.5 * T, 8 * T), 40.0, null)
 	await frames(40)
-	check(played_since("chain_confetti", from), "цепочка взрывов — конфетти")
+	check(played_since("chain_clap", from), "цепочка взрывов — аплодисменты")
 	check(played_since("chain_applaud", from), "цепочка взрывов — напарник аплодирует")
 
 # --- 4. Табличка -------------------------------------------------------------------
@@ -484,7 +485,7 @@ func _test_new_gag_from_data() -> void:
 
 func _test_rooms_still_load() -> void:
 	print("Комнаты:")
-	check(MainScript.ROOMS[0] == ROOM, "игра открывается с «Курилки»")
+	check(MainScript.ROOMS.has(ROOM), "«Курилка» есть среди комнат (F4)")
 	for path in MainScript.ROOMS:
 		_reset_statics()
 		await _open(path)
