@@ -1,0 +1,32 @@
+{
+	"_comment": "Этап 12б. Настройки зоны 2 «Грибные пещеры» (scripts/world/Caves.gd, логика — scripts/logic/). Меняйте числа здесь — код трогать не нужно. Расстояния в клетках (32 px), время в секундах. Отдельному объекту в Tiled можно задать свои значения свойствами (regrow у спор, dir и length у грибницы, speed, delay, length, depth, dir у начала обвала).",
+	"spores": {
+		"swell_time": 0.45,
+		"regrow": 12.0,
+		"heat_radius": 1.3,
+		"blast_radius": 1.4,
+		"blast_damage": 2,
+		"push": 1.3,
+		"chain_margin": 0.5,
+		"spark_radius": 1.6,
+		"hurt": 0.3
+	},
+	"water": {
+		"spread": 1,
+		"grow_step": 0.18,
+		"regrow_after": 3.0,
+		"max_fall": 40
+	},
+	"fuse": {
+		"burn_time": 0.3,
+		"ignite_reach": 0.9
+	},
+	"cave_in": {
+		"speed": 1.4,
+		"delay": 1.0,
+		"length": 30,
+		"depth": 2,
+		"warn": 2,
+		"look_up": 8
+	}
+}

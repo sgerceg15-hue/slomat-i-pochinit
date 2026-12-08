@@ -165,7 +165,7 @@ func _test_tiled() -> void:
 	check(int(tile_props("objects", "Y").get("height", 0)) == 8, "лифт «Y»: настройка height (8)")
 	check(tile_props("objects", "W").get("broken") == true, "лебёдка «W»: настройка broken (да)")
 	check(not tile_props("objects", "g").is_empty(), "шестерёнка «g» в наборе «Объекты»")
-	check(MainScript.ZONE1.size() == 5 and MainScript.ZONE1[-1] == R5, "зона 1 — 5 комнат, «Сломанный лифт» последняя")
+	check(MainScript.ZONE1.size() == 5 and MainScript.ZONE1[-1] == R5, "зона 1 — 5 комнат, «Сломанный лифт» последняя в зоне")
 	check(MainScript.ROOMS.find(R5) == MainScript.ROOMS.find(R4) + 1, "F4: «Сломанный лифт» сразу после «Бочковой развязки»")
 	await _open()
 	check(level.meta.get("name", "") == "Сломанный лифт", "комната 5 открывается")
@@ -360,7 +360,9 @@ func _test_lift_approved() -> void:
 	gvozdev.teleport(feet(3, 5))
 	var out := await wait_for(func(): return flow.state != "play", 3.0)
 	check(out, "выход «E» наверху срабатывает")
-	check(flow.final_card, "это последняя комната зоны 1 — финальная карточка")
+	# Этап 12б: после зоны 1 идёт зона 2 — финальная карточка теперь в конце кампании.
+	check(not flow.final_card and MainScript.CAMPAIGN[MainScript.CAMPAIGN.find(R5) + 1] == "res://levels/z2_r06.tmj",
+		"после «Сломанного лифта» — зона 2 (финальная карточка — в конце кампании)")
 	await _close()
 
 func _test_lift_blown() -> void:

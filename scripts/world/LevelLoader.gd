@@ -42,6 +42,8 @@ const SOLID_TILES := {
 	# её только принятая «Форма 27-Б») и конвейер «оптимизации» «Z» (пол, который возит).
 	"t": ["tape", Palette.TAPE, Palette.TAPE_DARK],
 	"Z": ["conveyor", Palette.CONVEYOR, Palette.CONVEYOR_DARK],
+	# Этап 12б (scripts/world/Caves.gd): водяной карман «o» — сломали, полилась вода.
+	"o": ["water_pocket", Palette.WATER_POCKET, Palette.WATER_POCKET_DARK],
 }
 
 ## Символы, которые понадобятся на следующих этапах. Пока их просто пропускаем
@@ -57,7 +59,9 @@ const SOLID_TILES := {
 ## со стрелкой, k «перекур» с гномами, v рычаг «не вскрывать», u плакат «охрана
 ## труда», z спящий крот; S — секрет (scripts/world/Secrets.gd).
 ## Этап 12: F окошко «Форма 27-Б», Y лифт, W лебёдка, g шестерёнка (scripts/world/Machines.gd).
-const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD~nekvuzFYWg"
+## Этап 12б: s споры, f грибница, j бикфордов шнур, x взрывная машинка, Q начало обвала
+## (scripts/world/Caves.gd).
+const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD~nekvuzFYWgsfjxQ"
 
 @export_file("*.tmj", "*.txt") var level_path := "res://levels/test_r00.tmj"
 

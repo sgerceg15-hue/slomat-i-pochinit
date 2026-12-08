@@ -4,12 +4,12 @@
  "tiledversion": "1.11.0",
  "name": "Блоки",
  "image": "blocks.png",
- "imagewidth": 320,
+ "imagewidth": 352,
  "imageheight": 32,
  "tilewidth": 32,
  "tileheight": 32,
- "tilecount": 10,
- "columns": 10,
+ "tilecount": 11,
+ "columns": 11,
  "margin": 0,
  "spacing": 0,
  "tiles": [
@@ -170,6 +170,22 @@
      "name": "description",
      "type": "string",
      "value": "Конвейер «оптимизации» (возит, по свистку меняет направление)"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "water_pocket",
+   "properties": [
+    {
+     "name": "symbol",
+     "type": "string",
+     "value": "o"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "value": "Водяной карман: сломай (кирка, взрыв) — польётся вода. От воды растут грибные мосты"
     }
    ]
   }

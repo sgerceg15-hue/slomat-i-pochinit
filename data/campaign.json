@@ -1,0 +1,18 @@
+{
+	"_comment": "Порядок комнат игры (этап 12б). zones — зоны по порядку, в каждой комнаты по порядку: выход ведёт в следующую, после последней комнаты последней зоны — финальная карточка и снова первая комната. first_showcase — тестовая комната-витрина, которой открывается игра (её выход ведёт в первую комнату кампании). showcases — остальные витрины (только по F4). Новая комната = строка здесь, код трогать не нужно.",
+	"first_showcase": "res://levels/test_r07.tmj",
+	"zones": [
+		{"id": 1, "name": "upper_adits", "rooms": [
+			"res://levels/z1_r01.tmj", "res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj",
+			"res://levels/z1_r04.tmj", "res://levels/z1_r05.tmj"
+		]},
+		{"id": 2, "name": "mushroom_caves", "rooms": [
+			"res://levels/z2_r06.tmj", "res://levels/z2_r07.tmj", "res://levels/z2_r08.tmj"
+		]}
+	],
+	"showcases": [
+		"res://levels/test_r06.tmj", "res://levels/test_r05.tmj", "res://levels/test_r04.tmj",
+		"res://levels/test_r03.tmj", "res://levels/test_r02.tmj", "res://levels/test_r01.tmj",
+		"res://levels/test_r00.tmj"
+	]
+}

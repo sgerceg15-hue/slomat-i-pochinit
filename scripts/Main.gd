@@ -25,23 +25,41 @@
 ## Этап 11: враги (Enemies) — крот-прораб «K» штрафует за взрывы и обрушения,
 ## летучий аудитор «A» считает разрушения, ломает счёты и падает на голову.
 ## Комната-витрина «Бухгалтерия» (levels/test_r07) открывается первой.
+## Этап 12: «Форма 27-Б», лифт «на согласовании», конвейер (Machines), комната 5.
+## Этап 12б: зона 2 «Грибные пещеры» (Caves: споры, вода и грибные мосты, бикфордов
+## шнур, обвал туннеля; правила — scripts/logic/). Порядок комнат — data/campaign.json.
 ## F3 / Start — начать комнату заново, F4 — следующая комната (все, включая тестовые),
 ## F5 — «уволить» активного героя (посмотреть анимации увольнения).
 extends Node2D
 
 ## Этап 8б: прототип из трёх комнат (комнаты 2–4 зоны 1).
 const PROTOTYPE := ["res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj"]
-## Этап 10: зона 1 по порядку — комната 1 «Вводный инструктаж» и прототип.
-## Игра начинается с первой, после последней — солнце и снова первая.
-## Этап 12: + комната 5 «Сломанный лифт».
-const ZONE1 := ["res://levels/z1_r01.tmj", "res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj", "res://levels/z1_r05.tmj"]
-## Все комнаты по кнопке F4: сначала зона 1, потом тестовые комнаты-витрины
-## (выход из витрины ведёт в следующую по списку).
-## Этап 11: первой стоит витрина врагов «Бухгалтерия», её выход ведёт в комнату 1.
-const SHOWCASE := "res://levels/test_r07.tmj"
-const ROOMS := ["res://levels/test_r07.tmj", "res://levels/z1_r01.tmj", "res://levels/z1_r02.tmj", "res://levels/z1_r03.tmj", "res://levels/z1_r04.tmj", "res://levels/z1_r05.tmj",
-	"res://levels/test_r06.tmj", "res://levels/test_r05.tmj", "res://levels/test_r04.tmj", "res://levels/test_r03.tmj",
-	"res://levels/test_r02.tmj", "res://levels/test_r01.tmj", "res://levels/test_r00.tmj"]
+## Этап 12б: порядок комнат — data/campaign.json (зоны по порядку). Игра начинается
+## с витрины first_showcase, её выход ведёт в первую комнату кампании; выход каждой
+## комнаты — в следующую; после последней — солнце, сумма звёзд и снова первая.
+const CAMPAIGN_FILE := "res://data/campaign.json"
+static var _campaign: Dictionary = DataFile.read(CAMPAIGN_FILE)
+## Комнаты зоны 1 по порядку (этап 10: «Вводный инструктаж», прототип, этап 12: «Сломанный лифт»).
+static var ZONE1: Array = zone_rooms(1)
+## Все комнаты кампании по порядку (все зоны подряд).
+static var CAMPAIGN: Array = _campaign_rooms()
+## Витрина, которой открывается игра (этап 11: «Бухгалтерия»).
+static var SHOWCASE: String = String(_campaign.get("first_showcase", ""))
+## Все комнаты по кнопке F4: витрина, кампания, остальные витрины.
+static var ROOMS: Array = [SHOWCASE] + CAMPAIGN + Array(_campaign.get("showcases", []))
+
+static func zone_rooms(zone_id: int) -> Array:
+	for z in _campaign.get("zones", []):
+		if int(z.get("id", 0)) == zone_id:
+			return Array(z.get("rooms", []))
+	return []
+
+static func _campaign_rooms() -> Array:
+	var out: Array = []
+	for z in _campaign.get("zones", []):
+		out.append_array(z.get("rooms", []))
+	return out
+
 ## Комната, выбранная кнопкой F4 (переживает перезапуск сцены).
 static var room_override := ""
 ## Этап 6б. Запас, с которым команда пришла в следующую комнату (F4 / выход);
@@ -85,6 +103,7 @@ static var run_stars: Array = []
 @onready var secrets: Secrets = $Secrets
 @onready var enemies: Enemies = $Enemies
 @onready var machines: Machines = $Machines
+@onready var caves: Caves = $Caves
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Palette.BACKGROUND)
@@ -130,9 +149,12 @@ func _ready() -> void:
 		"supports": supports, "drops": drops, "budget": budget, "crates": crates, "rescue": rescue,
 		"explosives": explosives, "chain": chain_fx})
 	# Штрафы — только для рейтинга: обрушение и порча построенного.
-	stability.collapsed.connect(func(_c, _t): budget.fine("collapse"))
+	# Этап 12б: обвал по таймеру в туннеле (и потолок, обрушенный боссом) — не вина героев.
+	stability.collapsed.connect(func(_c, _t):
+		if stability.collapse_cause == "":
+			budget.fine("collapse"))
 	supports.broken.connect(func(kind, _cells):
-		if kind != "fragile" and kind != "rotten":
+		if kind != "fragile" and kind != "rotten" and kind != "mushroom":
 			budget.fine("property"))
 	# Этап 8б: гнилой мост, люк-ловушка, чекпоинты и выход.
 	supports.heroes = heroes
@@ -172,6 +194,10 @@ func _ready() -> void:
 	# с шестерёнкой и конвейер «оптимизации».
 	machines.setup(level, heroes, party, explosions, budget, morale, gags, enemies, supports)
 	flow.exit_entered.connect(func(): machines.enabled = false)
+	# Этап 12б: зона 2 — споры, вода и грибные мосты, бикфордов шнур, обвал туннеля.
+	caves.setup(level, heroes, explosions, stability, supports, gags)
+	caves.cave_in_started.connect(func(_f): camera.shake(2.0))
+	flow.exit_entered.connect(func(): caves.enabled = false)
 
 ## Минимум материалов для основного маршрута комнаты ("required_budget" в .json).
 func required_budget() -> Dictionary:
@@ -238,23 +264,23 @@ func next_room() -> void:
 
 ## Этап 8б: вошли в выход — звёзды комнаты в копилку забега.
 func _on_exit_entered() -> void:
-	var zone := ZONE1.has(level.level_path)
-	if zone:
+	var in_campaign := CAMPAIGN.has(level.level_path)
+	if in_campaign:
 		run_stars.append(flow.stars)
-	flow.set_run(run_stars, zone and level.level_path == ZONE1[-1])
+	flow.set_run(run_stars, in_campaign and level.level_path == CAMPAIGN[-1])
 
-## Отчёт показан: следующая комната зоны 1 (запас с собой). После последней —
-## зона начинается сначала. Из тестовой комнаты выход ведёт, как F4.
+## Отчёт показан: следующая комната кампании (запас с собой). После последней —
+## всё сначала. Из тестовой комнаты выход ведёт, как F4.
 func _on_room_finished() -> void:
 	var path := level.level_path
-	var i := ZONE1.find(path)
-	if i == ZONE1.size() - 1:
-		room_override = ZONE1[0]
+	var i := CAMPAIGN.find(path)
+	if i == CAMPAIGN.size() - 1:
+		room_override = CAMPAIGN[0]
 		carry_stock = {}
 		run_stars = []
 		entry_path = ""
 	elif i >= 0:
-		room_override = ZONE1[i + 1]
+		room_override = CAMPAIGN[i + 1]
 		carry_stock = stock.snapshot()
 	else:
 		room_override = ROOMS[(ROOMS.find(path) + 1) % ROOMS.size()]
