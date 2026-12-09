@@ -1,0 +1,36 @@
+{
+  "asset": "objects_calib",
+  "tool": "pixellab create_map_object (basic mode, no background_image)",
+  "date": "2026-12-09",
+  "style_suffix": " Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters.",
+  "style_reference_note": "create_map_object takes no style/reference image (background_image is a map piece to inpaint into), and has no colour limit, seed or n variants",
+  "variants": {
+    "a": { "view": "side", "outline": "selective outline", "shading": "basic shading", "detail": "medium detail" },
+    "b": { "view": "side", "outline": "single color outline", "shading": "medium shading", "detail": "medium detail" }
+  },
+  "cost_per_call_generations": 1,
+  "generations_charged_total": 12,
+  "descriptions": {
+    "barrel": "a small red explosive wooden-and-steel barrel with two dark iron rings and a yellow warning triangle sticker on the front, standing upright, cute",
+    "dynamite_crate": "a wooden crate with dark corner bands, open at the top with three red dynamite sticks with fuses sticking out",
+    "supply_crate": "an emergency supply crate: sturdy red wooden box with a white plus cross on the front, closed lid",
+    "lamp": "an old mine lamp hanging from a wire: small dark metal cap and a round warm yellow glowing bulb",
+    "winch": "a heavy steel mining winch machine: blue-grey steel box base with rivets, a big cable drum on top, a red brake pad on the side",
+    "plunger": "a classic dynamite detonator box: wooden-red box with a T-shaped plunger handle pulled up"
+  },
+  "objects": [
+    { "file": "barrel_a.png", "object_id": "f4a23783-7e7a-421f-b77e-f32ef4d1907e", "job_id": "d378edf2-b470-4ea7-a894-e7816f09c075", "variant": "a", "width": 32, "height": 32, "generations": 1 },
+    { "file": "barrel_b.png", "object_id": "4ab12433-ad41-46be-b0e0-922f02df2863", "job_id": "3231ead6-8603-4f0b-b07c-9780c7478eaf", "variant": "b", "width": 32, "height": 32, "generations": 1 },
+    { "file": "dynamite_crate_a.png", "object_id": "db3a6f2b-dcf9-453e-b898-937a380eb03d", "job_id": "6329668e-f08f-4bc3-bff2-5f933f6c19a3", "variant": "a", "width": 32, "height": 32, "generations": 1 },
+    { "file": "dynamite_crate_b.png", "object_id": "93a7507a-08b1-4fa6-8903-04ed5988713b", "job_id": "aae39afb-d5d8-4099-908e-702e35c2e567", "variant": "b", "width": 32, "height": 32, "generations": 1 },
+    { "file": "supply_crate_a.png", "object_id": "1f833f24-80b0-4e01-a9bc-be2ba179ede3", "job_id": "7fcf5075-aeee-4fac-bc19-89954e8450a3", "variant": "a", "width": 32, "height": 32, "generations": 1 },
+    { "file": "supply_crate_b.png", "object_id": "fd89dc82-abc0-4ff3-8ff3-f6a03529a7b1", "job_id": "d1a0de8b-b6a5-4f87-a5a5-baacbe137acf", "variant": "b", "width": 32, "height": 32, "generations": 1 },
+    { "file": "lamp_a.png", "object_id": "c7355068-5ab9-4134-b123-751de46eda11", "job_id": "1285e6d8-d582-43a5-a14e-5abc849f9b52", "variant": "a", "width": 32, "height": 32, "generations": 1 },
+    { "file": "lamp_b.png", "object_id": "cd90b29d-4e11-478d-85b6-59ee8be33bac", "job_id": "9bd83e5b-b818-4439-9f4b-224acd3bd82e", "variant": "b", "width": 32, "height": 32, "generations": 1 },
+    { "file": "winch_a.png", "object_id": "760525a5-0f80-4601-8c21-5ec210728352", "job_id": "f2c36b50-78c8-459d-9d20-2eecff53edec", "variant": "a", "width": 48, "height": 48, "generations": 1 },
+    { "file": "winch_b.png", "object_id": "e0a899cd-ec3f-471b-acc2-7135b4a7d17a", "job_id": "c8f65592-6781-4083-89b7-84e1d219dbb7", "variant": "b", "width": 48, "height": 48, "generations": 1 },
+    { "file": "plunger_a.png", "object_id": "f5d2686c-aa80-47e9-a18b-6503f6179bf3", "job_id": "ace7ac77-7d97-4ead-9def-4ddcc1e0fd0a", "variant": "a", "width": 32, "height": 32, "generations": 1 },
+    { "file": "plunger_b.png", "object_id": "91fb271c-0d71-4cbd-992a-71a6a01f33c8", "job_id": "7f67a598-42ac-47b9-bc48-ba487496121c", "variant": "b", "width": 32, "height": 32, "generations": 1 }
+  ],
+  "sheet": "sheet.png (x4 nearest, background #2e2a33)"
+}
