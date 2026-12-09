@@ -57,6 +57,21 @@ static func zone_rooms(zone_id: int) -> Array:
 			return Array(z.get("rooms", []))
 	return []
 
+## Имя зоны комнаты (upper_adits, mushroom_caves, offices) или "", если комната не из кампании.
+## Экран загрузки рисует по нему фон зоны, в которую идут герои.
+static func zone_of(path: String) -> String:
+	for z in _campaign.get("zones", []):
+		if Array(z.get("rooms", [])).has(path):
+			return String(z.get("name", ""))
+	return ""
+
+## Номер зоны (1, 2, 3…) по имени или 0.
+static func zone_index(zone_name: String) -> int:
+	for z in _campaign.get("zones", []):
+		if String(z.get("name", "")) == zone_name:
+			return int(z.get("id", 0))
+	return 0
+
 static func _campaign_rooms() -> Array:
 	var out: Array = []
 	for z in _campaign.get("zones", []):
@@ -139,6 +154,8 @@ func _ready() -> void:
 	camera.snap()
 	_enter_room()
 	$Hud.setup(party)
+	# Комната мягко проявляется из темноты (после экрана загрузки или перезапуска).
+	ScreenFade.reveal(self)
 	$Hud.setup_stock(stock)
 	block_fx.setup(level)
 	debris.setup(level)

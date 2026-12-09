@@ -236,13 +236,26 @@ func _draw_card() -> void:
 		return
 	var size := _card.get_viewport_rect().size
 	var fade := clampf(_t / LEAVE_TIME, 0.0, 1.0) if state == "leaving" else 1.0
-	_card.draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.75 * fade))
+	fade = fade * fade * (3.0 - 2.0 * fade)
+	# Затемнение тёплое и мягкое: сверху темнее, к низу чуть светлее (не чистый чёрный).
+	ScreenArt.gradient(_card, Rect2(Vector2.ZERO, size), Color(ScreenArt.SHADE, 0.85 * fade), Color(ScreenArt.SHADE, 0.7 * fade))
 	if state == "leaving":
 		return
 	var c := size / 2.0
 	var pop := clampf(_t / 0.25, 0.0, 1.0)
 	if final_card:
-		_draw_sun(c + Vector2(0, -60), 22.0 * pop)
+		# Финал: выбрались наверх — тот же вход в шахту, но утром (рассвет проявляется).
+		if ScreenArt.has("final_bg"):
+			var k := clampf(_t / 0.8, 0.0, 1.0)
+			ScreenArt.cover(_card, "final_bg", size, 2.0, Color(1, 1, 1, k * k * (3.0 - 2.0 * k)))
+			# Герои вышли из шахты и стоят у входа; звёзды — на мягкой тёмной подложке.
+			ScreenArt.hero(_card, "bahlan", "idle", int(_time * 12.5), Vector2(400, 340), 1)
+			ScreenArt.hero(_card, "gvozdev", "idle", int(_time * 12.5) + 3, Vector2(446, 340), -1)
+			var rows := ceili(run_stars.size() / 5.0)
+			var panel := Rect2(c + Vector2(-206, -34), Vector2(412, rows * 22.0 + 66.0))
+			_card.draw_rect(panel, Color(ScreenArt.SHADE, 0.4 * k))
+		else:
+			_draw_sun(c + Vector2(0, -60), 22.0 * pop)
 		var total := 0
 		for s in run_stars:
 			total += int(s)
