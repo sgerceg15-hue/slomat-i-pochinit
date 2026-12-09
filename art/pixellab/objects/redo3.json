@@ -1,0 +1,166 @@
+{
+  "asset": "objects_redo_step3",
+  "date": "2026-12-09",
+  "tool": "create_map_object",
+  "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail"
+  },
+  "style_suffix": "same as batch2.json (… Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.)",
+  "descriptions": "as in the step 3 brief",
+  "objects": [
+    {
+      "name": "poster",
+      "object_id": "e6dd862e-95ea-4348-b2be-3206628b440e",
+      "width": 32,
+      "height": 32,
+      "file": "raw/poster.png",
+      "old_file": "raw/poster_old.png",
+      "generations": 1,
+      "verdict": "ok: paper sheet with pins and a mountain with flag"
+    },
+    {
+      "name": "poster_crumbled",
+      "object_id": "c97c0f57-8c44-4694-a237-c371d11f4d29",
+      "width": 32,
+      "height": 32,
+      "file": "raw/poster_crumbled.png",
+      "old_file": "raw/poster_crumbled_old.png",
+      "generations": 1,
+      "verdict": "ok: paper sheet; the broken peak / hanging man barely readable"
+    },
+    {
+      "name": "poster_safety",
+      "object_id": "097bdf2f-56df-4d9d-b36a-d67097c310fa",
+      "width": 32,
+      "height": 32,
+      "file": "raw/poster_safety.png",
+      "old_file": "raw/poster_safety_old.png",
+      "generations": 1,
+      "verdict": "ok: paper with blue stripe, post with yellow hat; stick man tiny"
+    },
+    {
+      "name": "plunger",
+      "object_id": "6b1ef89b-e905-44af-88ba-53a766f829d9",
+      "width": 32,
+      "height": 32,
+      "file": "raw/plunger.png",
+      "old_file": "raw/plunger_old.png",
+      "generations": 1,
+      "verdict": "ok: brown box with T handle (handle small)"
+    },
+    {
+      "name": "plunger_down",
+      "object_id": "af3a67ed-20b6-4bbb-b73e-230203e4772a",
+      "width": 32,
+      "height": 32,
+      "file": "raw/plunger_down.png",
+      "old_file": null,
+      "generations": 1,
+      "verdict": "partly: orange-red box, does not match the brown plunger, handle shape unclear"
+    },
+    {
+      "name": "trap",
+      "object_id": "67e7bd4d-489c-4366-ba5f-96326ac74a68",
+      "width": 32,
+      "height": 32,
+      "file": "raw/trap.png",
+      "old_file": "raw/trap_old.png",
+      "generations": 1,
+      "verdict": "ok-ish: dark open jaws in a ring shape with an orange trigger"
+    },
+    {
+      "name": "trap_snapped",
+      "object_id": "76120980-3db8-4907-b6d2-0e34c655062d",
+      "width": 32,
+      "height": 32,
+      "file": "raw/trap_snapped.png",
+      "old_file": null,
+      "generations": 1,
+      "verdict": "wrong: a purple tent shape, not steel jaws"
+    },
+    {
+      "name": "sign_smoke",
+      "object_id": "f4756007-6eb7-435b-88f3-feb83a107c1d",
+      "width": 32,
+      "height": 32,
+      "file": "raw/sign_smoke.png",
+      "old_file": "raw/sign_smoke_old.png",
+      "generations": 1,
+      "verdict": "ok"
+    },
+    {
+      "name": "office_chair",
+      "object_id": "e603be9c-a054-4d27-91e2-b5afd7dfe913",
+      "width": 32,
+      "height": 32,
+      "file": "raw/office_chair.png",
+      "old_file": "raw/office_chair_old.png",
+      "generations": 1,
+      "verdict": "ok: grey, readable"
+    },
+    {
+      "name": "rotten_bridge",
+      "object_id": "c08a0b53-b2ab-404e-8535-0277854c5ac2",
+      "width": 32,
+      "height": 32,
+      "file": "raw/rotten_bridge.png",
+      "old_file": "raw/rotten_bridge_old.png",
+      "generations": 1,
+      "verdict": "ok: thin mossy plank"
+    },
+    {
+      "name": "bridge",
+      "object_id": "e7b8d504-628a-4cc8-8745-b40b7ad3fc38",
+      "width": 32,
+      "height": 32,
+      "file": "raw/bridge.png",
+      "old_file": "raw/bridge_old.png",
+      "generations": 1,
+      "verdict": "ok: thin plank (braces very small)"
+    },
+    {
+      "name": "mushroom_bridge",
+      "object_id": "576f46bc-55be-466a-9ebc-b674c9400f0d",
+      "width": 32,
+      "height": 32,
+      "file": "raw/mushroom_bridge.png",
+      "old_file": "raw/mushroom_bridge_old.png",
+      "generations": 1,
+      "verdict": "wrong again: still a mushroom with a stem"
+    },
+    {
+      "name": "lift",
+      "object_id": "4ec9094d-e3f2-4632-a0d1-5af4ffdf2434",
+      "width": 96,
+      "height": 80,
+      "file": "raw/lift.png",
+      "old_file": "raw/lift_old.png",
+      "generations": 1,
+      "verdict": "wrong: a gallows/press frame on a rubble pile, no cage, no control panel"
+    },
+    {
+      "name": "cave_in",
+      "object_id": "0eb284aa-c1f9-4e18-9d31-a4ca46a81f41",
+      "width": 32,
+      "height": 32,
+      "file": "raw/cave_in.png",
+      "old_file": "raw/cave_in_old.png",
+      "generations": 1,
+      "verdict": "weak: a few tiny scattered pebbles, no ceiling"
+    },
+    {
+      "name": "support_post",
+      "object_id": "b7fa0c21-1c74-4f49-ad52-e8a7a08ef8f2",
+      "width": 32,
+      "height": 64,
+      "file": "raw/support_post.png",
+      "old_file": null,
+      "generations": 1,
+      "verdict": "ok: plain vertical post"
+    }
+  ],
+  "generations_total": 15
+}
