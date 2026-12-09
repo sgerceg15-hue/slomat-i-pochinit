@@ -1,0 +1,169 @@
+{
+ "date": "2026-12-09",
+ "balance_before": 1614,
+ "balance_after": 1596,
+ "total_generations": 18,
+ "calls": [
+  {
+   "tool": "create_image_pro",
+   "params": {
+    "width": 344,
+    "height": 192,
+    "max_colors": 32,
+    "no_background": false,
+    "style_image": "art/pixellab/title/bg_title_entrance_1.png (344x192, RGB, upload:3a5d289e-5a4e-4343-a013-37dcfbf7eb5f)",
+    "style_copy": "default (all four)"
+   },
+   "description": "the same grassy hillside with the wooden mine entrance on the right, now at sunrise in the morning: soft gradient sky from pale gold near the horizon to light calm blue at the top, a gentle rising sun low on the left, warm light on the grass, calm and happy; the middle of the picture is open sky with few details. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 10,
+   "job_id": "d64bc192-1326-40b5-a926-e2b3e6b55a5c",
+   "asset_id": "87da3041-6b22-588c-9211-a9d3ee852039",
+   "outputs": [
+    "final_sunrise_1.png"
+   ],
+   "note": "no white frame"
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 224,
+    "height": 48
+   },
+   "description": "one long straight horizontal boom barrier arm, painted in alternating muted brick-red and cream-white blocks, a small round dark steel hub at the very LEFT end only, no posts, no legs, nothing under the arm, floating alone. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "833fa445-d840-4268-9250-6c884ee93a73",
+   "outputs": [
+    "barrier_1.png"
+   ]
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 224,
+    "height": 48
+   },
+   "description": "one long straight horizontal boom barrier arm, painted in alternating muted brick-red and cream-white blocks, a small round dark steel hub at the very LEFT end only, no posts, no legs, nothing under the arm, floating alone. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "92b08025-da7b-41d5-b394-70b3a1621e3d",
+   "outputs": [
+    "barrier_2.png"
+   ],
+   "note": "thin, hubs at both ends"
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 64,
+    "height": 56
+   },
+   "description": "a huge fat ochre-yellow paper document folder stuffed with white papers sticking out, tied with a string, lying on its side, side view. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "20d2b362-f414-4355-87b8-85d5fa7aab13",
+   "outputs": [
+    "folder_1.png"
+   ],
+   "note": "looks like a desktop folder icon"
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 64,
+    "height": 56
+   },
+   "description": "a thick bulging bundle of paper documents: a cardboard office folder in ochre-yellow, very fat, overstuffed so that many white paper sheets stick out of its edges, tied around the middle with a brown string in a bow, lying flat on its side, seen from the side. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "9d7cef23-9795-4fc7-aa77-c373509016be",
+   "outputs": [
+    "folder_2.png"
+   ],
+   "note": "retry with new wording"
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 64,
+    "height": 32
+   },
+   "description": "a horizontal piece of an industrial conveyor belt seen from the side: a dark grey rubber belt on top running over three round steel rollers, the left and right edges must tile seamlessly. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "a47ca22e-f2ad-4f01-8a3f-d2b9bbfb1aef",
+   "outputs": [
+    "belt_1.png"
+   ],
+   "note": "thin purple strip, unusable"
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 64,
+    "height": 32
+   },
+   "description": "a horizontal section of a sturdy factory conveyor belt seen straight from the side, filling the whole width: a thick dark grey rubber belt band across the top, under it three big round light-grey steel rollers in a row with dark axle dots, a dark steel frame rail below them; the belt runs off both the left and right edges of the image so it tiles seamlessly. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "096fa32c-4984-4eab-947e-cf235199b2c0",
+   "outputs": [
+    "belt_2.png"
+   ],
+   "note": "retry; tiles cleanly"
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 144,
+    "height": 56
+   },
+   "description": "a blank wide wooden hanging signboard made of two horizontal planks with dark iron corner brackets, nothing written on it. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "68c5d8d3-7ebf-4427-b18f-f87befc36613",
+   "outputs": [
+    "zone_sign_1.png"
+   ]
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 304,
+    "height": 188
+   },
+   "description": "a big blank sheet of slightly yellowed paper clipped to a brown wooden clipboard with a steel clip at the top centre, flat front view, the paper is completely empty. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "834677e2-4a05-42ba-b64d-bdba8e606b93",
+   "outputs": [
+    "report_board_1.png"
+   ],
+   "note": "create_map_object accepted 304x188 directly; no wooden board drawn"
+  }
+ ]
+}
