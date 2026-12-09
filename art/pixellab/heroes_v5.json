@@ -1,0 +1,184 @@
+{
+  "asset": "heroes_v5",
+  "tool": "pixellab animate_character, mode v3, 8 frames + kept start frame (9 stored)",
+  "date": "2026-12-09",
+  "direction": "east",
+  "chosen_by": "Spark: Bahlan = bahlan_a, Gvozdev = gvozdev_b",
+  "user_rule": "items in hands must never disappear in any frame; calm style, smooth colour transitions",
+  "cost_per_animation_generations": 1,
+  "generations_charged_total": 32,
+  "frames_note": "frame_000 is the start frame; frames 001-008 are the animation. For loops (idle, walk, run) play 001-008.",
+  "heroes": {
+    "bahlan": {
+      "character_id": "6be166c3-7262-4e89-a370-93812656ccad",
+      "folder": "art/pixellab/bahlan/v5/",
+      "base_east_note": "v5/east.png is the character's own east rotation; in it the pickaxe is hidden behind the body, so attempt 1 of every animation started without a visible pickaxe. Attempts 2-3 started from a pickaxe-in-hand pose instead.",
+      "attempts_charged": {
+        "idle": 2,
+        "walk": 2,
+        "run": 3,
+        "jump": 2,
+        "hurt": 2,
+        "strike": 3,
+        "throw": 3
+      },
+      "animations": {
+        "idle": {
+          "animation_group_id": "7a53ea0c-c605-4c6c-bdae-41e3a184216e",
+          "description": "standing idle, calm breathing: chest gently rises and falls, slight head bob, feet planted; holds the iron pickaxe in one hand the whole time; a seamless loop",
+          "kept_attempt": 2,
+          "why": "attempt 1: pickaxe missing in frames 0-2 (base pose hides it); attempt 2: pickaxe in every frame",
+          "start_frame": "custom start frame: Bahlan idle attempt 1, frame_008, cropped to 64x64 (pickaxe in front hand)",
+          "frame_count": 9,
+          "canvas": "76x88",
+          "generations_charged": 2
+        },
+        "walk": {
+          "animation_group_id": "824dd54d-627e-4efb-921d-7e21407956cd",
+          "description": "walking forward at a calm pace, a seamless walk cycle; holds the iron pickaxe in one hand the whole time",
+          "kept_attempt": 2,
+          "why": "attempt 1: pickaxe missing in frames 0-2; attempt 2: pickaxe in every frame",
+          "start_frame": "custom start frame: Bahlan idle attempt 1, frame_008, cropped to 64x64 (pickaxe in front hand)",
+          "frame_count": 9,
+          "canvas": "80x88",
+          "generations_charged": 2
+        },
+        "run": {
+          "animation_group_id": "1933c626-efd7-4218-983e-5fe5f389c3cd",
+          "description": "running forward fast, a seamless run cycle, leaning forward; holds the iron pickaxe in one hand the whole time, low in front of the body; the pickaxe head is always visible",
+          "kept_attempt": 3,
+          "why": "attempt 2: pickaxe swung behind the back and almost hidden in frames 6-8; attempt 3: pickaxe clearly in hand in every frame",
+          "start_frame": "custom start frame: Bahlan idle attempt 1, frame_008, cropped to 64x64 (pickaxe in front hand)",
+          "frame_count": 9,
+          "canvas": "84x92",
+          "generations_charged": 3
+        },
+        "jump": {
+          "animation_group_id": "e2218f2d-b0e2-4d1d-9e19-aca11299eb6c",
+          "description": "jumping straight up: crouches to gather strength, springs up with knees tucked, hangs in the air, lands and absorbs the impact with bent knees; holds the iron pickaxe in one hand the whole time",
+          "kept_attempt": 2,
+          "why": "attempt 1: pickaxe missing in frames 0-2; attempt 2: pickaxe in every frame",
+          "start_frame": "custom start frame: Bahlan idle attempt 1, frame_008, cropped to 64x64 (pickaxe in front hand)",
+          "frame_count": 9,
+          "canvas": "84x92",
+          "generations_charged": 2
+        },
+        "hurt": {
+          "animation_group_id": "63d7ed39-48a9-40e1-9168-0b950ada7477",
+          "description": "getting hit from the front: jolts and recoils backward, head snaps back, staggers one small step back, then recovers to the standing pose; holds the iron pickaxe in one hand the whole time",
+          "kept_attempt": 2,
+          "why": "attempt 1: white swoosh arcs, pickaxe missing in frames 0-2; attempt 2: pickaxe in every frame, no streaks",
+          "start_frame": "custom start frame: Bahlan idle attempt 1, frame_008, cropped to 64x64 (pickaxe in front hand)",
+          "frame_count": 9,
+          "canvas": "76x88",
+          "generations_charged": 2
+        },
+        "strike": {
+          "animation_group_id": "467f9f5b-6cc6-456b-8d88-814fa5a4587b",
+          "description": "raises the pickaxe high overhead with both hands, then swings it down hard in front of him to strike the ground, then recovers to the ready stance; the pickaxe stays visible in every frame, a solid grey iron pickaxe, no motion streaks",
+          "kept_attempt": 3,
+          "why": "attempts 1-2: yellow sparks / cyan streaks and a frame where the pickaxe is only a white arc; attempt 3: solid pickaxe in every frame",
+          "start_frame": "custom start frame: Bahlan idle attempt 1, frame_008, cropped to 64x64 (pickaxe in front hand)",
+          "frame_count": 9,
+          "canvas": "80x88",
+          "generations_charged": 3
+        },
+        "throw": {
+          "animation_group_id": "e05ee678-c5d7-4cbe-8b1f-4fa9db9c6db6",
+          "description": "throwing a single red dynamite stick forward: pulls one red stick from the belt with the free hand, winds up the arm behind the head, throws it overhand forward and lets go, follows through and returns to standing; the other hand keeps holding the pickaxe low in front the whole time, the pickaxe head always visible",
+          "kept_attempt": 3,
+          "why": "attempts 1-2: pickaxe vanished or was a thin dark curve in frames 6-7; attempt 3: pickaxe in every frame",
+          "start_frame": "custom start frame: Bahlan idle attempt 1, frame_008, cropped to 64x64 (pickaxe in front hand)",
+          "frame_count": 9,
+          "canvas": "84x88",
+          "generations_charged": 3
+        }
+      }
+    },
+    "gvozdev": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "folder": "art/pixellab/gvozdev/v5/",
+      "attempts_charged": {
+        "idle": 1,
+        "walk": 2,
+        "run": 3,
+        "jump": 2,
+        "hurt": 3,
+        "strike": 2,
+        "throw": 2
+      },
+      "animations": {
+        "idle": {
+          "animation_group_id": "0b8065d9-35c4-4008-8bce-86fca831164b",
+          "description": "standing idle, calm breathing: chest gently rises and falls, slight head bob, feet planted; holds the hammer in the front hand and the rolled blueprint under the other arm the whole time; a seamless loop",
+          "kept_attempt": 1,
+          "why": "hammer and blueprint in every frame",
+          "start_frame": "character east rotation",
+          "frame_count": 9,
+          "canvas": "84x84",
+          "generations_charged": 1
+        },
+        "walk": {
+          "animation_group_id": "527142c7-6ca6-405d-84b3-3939c9bbfc19",
+          "description": "walking forward at a calm pace, a seamless walk cycle; holds the hammer in the front hand and the rolled blueprint under the other arm the whole time; keeps a tight grip on the hammer, the hammer head always clearly visible",
+          "kept_attempt": 2,
+          "why": "attempt 2 keeps a clearer hammer shape; in both attempts frames 6-8 the hammer head blends into the body when the arm swings back",
+          "start_frame": "character east rotation",
+          "frame_count": 9,
+          "canvas": "84x84",
+          "generations_charged": 2
+        },
+        "run": {
+          "animation_group_id": "33d0052d-05cd-43c5-8a60-e9bb52d66384",
+          "description": "running forward fast, a seamless run cycle, leaning forward; holds the hammer in the front hand and the rolled blueprint under the other arm the whole time; keeps a tight grip on the hammer, the hammer head always clearly visible",
+          "kept_attempt": 3,
+          "why": "attempts 1-2: hammer becomes a grey blob or disappears in frames 4-8; attempt 3 is the best but frames 6-8 are still weak",
+          "start_frame": "character east rotation",
+          "frame_count": 9,
+          "canvas": "84x84",
+          "generations_charged": 3
+        },
+        "jump": {
+          "animation_group_id": "0f89198a-0cfb-421d-82e9-2e1017d45d49",
+          "description": "jumping straight up: crouches to gather strength, springs up with knees tucked, hangs in the air, lands and absorbs the impact with bent knees; holds the hammer in the front hand and the rolled blueprint under the other arm the whole time; the hammer never leaves the hand",
+          "kept_attempt": 2,
+          "why": "attempt 1: hammer gone in frames 4-6 (empty fist); attempt 2: hammer and blueprint in every frame",
+          "start_frame": "character east rotation",
+          "frame_count": 9,
+          "canvas": "84x84",
+          "generations_charged": 2
+        },
+        "hurt": {
+          "animation_group_id": "ccd827c4-a63a-4db5-aebb-557df4a51ba6",
+          "description": "getting hit from the front: jolts and recoils backward, head snaps back, staggers one small step back, then recovers to the standing pose; holds the hammer in the front hand and the rolled blueprint under the other arm the whole time; keeps a tight grip on the hammer, the hammer head always clearly visible",
+          "kept_attempt": 3,
+          "why": "attempts 1-2: hammer gone in frames 2-6 (empty fist), white blobs; attempt 3: hammer in every frame",
+          "start_frame": "character east rotation",
+          "frame_count": 9,
+          "canvas": "84x84",
+          "generations_charged": 3
+        },
+        "strike": {
+          "animation_group_id": "3fbcdc4b-aa9d-4af5-be1d-019ed3656588",
+          "description": "raises the hammer high, then hits it down hard in front of him as if hammering a nail into the ground, then recovers; keeps the rolled blueprint under the other arm; the hammer stays visible in every frame, a solid hammer, no motion streaks",
+          "kept_attempt": 2,
+          "why": "attempt 1: hammer replaced by a white swoosh in frames 2-5; attempt 2: solid hammer in every frame (a small nail appears at the end)",
+          "start_frame": "character east rotation",
+          "frame_count": 9,
+          "canvas": "84x84",
+          "generations_charged": 2
+        },
+        "throw": {
+          "animation_group_id": "50fc9b29-fc9b-46b5-b48b-e3689cdb5d6a",
+          "description": "throwing a single red dynamite stick forward with the free hand: winds up, throws it overhand forward and lets go, returns to standing; the other hand keeps holding the hammer the whole time; the hammer never leaves the hand",
+          "kept_attempt": 2,
+          "why": "attempt 1: hammer turned into a red stick, duplicated blueprint; attempt 2: hammer in every frame; a few stray single pixels in frames 3-5, blueprint not shown in frames 2-6",
+          "start_frame": "character east rotation",
+          "frame_count": 9,
+          "canvas": "84x84",
+          "generations_charged": 2
+        }
+      }
+    }
+  }
+}
