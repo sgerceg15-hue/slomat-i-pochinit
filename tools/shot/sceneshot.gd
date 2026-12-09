@@ -1,5 +1,5 @@
 extends SceneTree
-# godot --path . -s sceneshot.gd -- <scene> <out.png> [frames]
+## Скриншот любой сцены: xvfb-run godot --path . -s res://tools/shot/sceneshot.gd -- <сцена> <out.png> [кадров]
 func _init() -> void:
 	var a := OS.get_cmdline_user_args()
 	var scene: Node = load(a[0]).instantiate()
