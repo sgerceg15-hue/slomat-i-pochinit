@@ -21,10 +21,10 @@ PL = os.path.join(ROOT, "art", "pixellab")
 # Анимации: (проба, папка исходника, холст, сдвиг x y, убрать «пылинки» до N пикселей)
 ANIMS = [
     ("gvozdev_walk/try1", "gvozdev/v5/animations/walk/east", (84, 84), (11, 0), 3),
-    ("gvozdev_run/try2", "gvozdev/v5/animations/run/east", (84, 84), (11, 0), 3),
+    ("gvozdev_run2/skel", "gvozdev/v5/animations/run/east", (84, 84), (-12, -6), 3),
     ("gvozdev_throw/try2", "gvozdev/v5/animations/throw/east", (84, 84), (-3, -4), 40),
     ("bahlan_throw/try2", "bahlan/v5/animations/throw/east", (84, 88), (3, 0), 40),
-    ("foreman_run/try1", "enemies/foreman/run", (60, 60), (0, 0), 3),
+    ("foreman_run2/skel", "enemies/foreman/run", (60, 60), (-4, -2), 3),
     ("foreman_dig/try2", "enemies/foreman/dig", (60, 60), (0, 0), 3),
     ("boss_dig/try1", "enemies/boss/dig", (120, 120), (0, 0), 3),
 ]
@@ -41,11 +41,16 @@ def put_anim(src, dst, canvas, off, speck):
     d = os.path.join(PL, dst)
     for f in glob.glob(os.path.join(d, "frame_*.png")):
         os.remove(f)
-    for f in sorted(glob.glob(os.path.join(FIX, src, "frame_*.png"))):
+    files = sorted(glob.glob(os.path.join(FIX, src, "frame_*.png")))
+    # skeleton-v3 (готовый бег) отдаёт 8 кадров без стартовой позы: кадр 0 у нас — стартовая поза,
+    # её игра не показывает, поэтому ставим туда копию последнего кадра, а цикл — в кадры 1–8.
+    if src.endswith("/skel"):
+        files = [files[-1]] + files
+    for i, f in enumerate(files):
         im = clean(Image.open(f).convert("RGBA"), speck)
         out = Image.new("RGBA", canvas)
         out.paste(im, off, im)
-        out.save(os.path.join(d, os.path.basename(f)))
+        out.save(os.path.join(d, "frame_%03d.png" % i))
     print("%-22s -> %s" % (src, dst))
 
 
