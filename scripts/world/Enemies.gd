@@ -700,9 +700,11 @@ func _draw_foreman(e: Dictionary) -> void:
 		draw_rect(Rect2(hump + Vector2(-10, 0), Vector2(20, 6)), Palette.DIRT_DARK)
 		return
 	var sink := 0.0
-	if e.state == "dig":
+	# С артом нырок нарисован в самой анимации (крот уходит в ямку) — не опускаем картинку.
+	var dive_art := ObjectArt.has("foreman_dig")
+	if e.state == "dig" and not dive_art:
 		sink = clampf(e.t / DIG_TIME, 0.0, 1.0) * MOLE_H
-	elif e.state == "emerge":
+	elif e.state == "emerge" and not dive_art:
 		sink = (1.0 - clampf(e.t / 0.35, 0.0, 1.0)) * MOLE_H
 	var run: bool = e.state == "run"
 	var bob := absf(sin(_time * 16.0)) * 2.0 if run else 0.0
@@ -789,7 +791,8 @@ func _draw_foreman_art(e: Dictionary, origin: Vector2, f: float) -> void:
 		anim = "foreman_idle"
 	var t: float = e.t if anim in ["foreman_serve", "foreman_dig"] else _time
 	if e.state == "emerge":
-		t = 0.0
+		# Вылезает: нырок задом наперёд.
+		t = (1.0 - clampf(float(e.t) / 0.35, 0.0, 1.0)) * ObjectArt.duration(anim) * 0.999
 	ObjectArt.draw_anim(self, anim, t, origin, float(e.rot), f < 0.0)
 	if e.bandage:
 		draw_line(origin + Vector2(3, -27), origin + Vector2(9, -21), Palette.PAPER, 3.0)

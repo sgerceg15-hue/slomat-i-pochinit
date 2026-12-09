@@ -331,7 +331,9 @@ func _draw_boss() -> void:
 		draw_colored_polygon(hump, Palette.DIRT)
 		return
 	var sink := 0.0
-	if st == "dig":
+	if ObjectArt.has("boss_dig"):
+		pass   # нырок в ямку нарисован в самой анимации
+	elif st == "dig":
 		sink = clampf(logic.boss.t / float(logic.cfg.dig), 0.0, 1.0)
 	elif st == "emerge":
 		sink = 1.0 - clampf(logic.boss.t / float(logic.cfg.emerge), 0.0, 1.0)
@@ -413,6 +415,7 @@ func _draw_body_art(p: Vector2, dir: float, dazed: bool) -> void:
 		anim = "boss_idle"
 	var t: float = float(logic.boss.t) if once else _time
 	if st == "emerge":
-		t = 0.0
+		# Вылезает: нырок задом наперёд.
+		t = (1.0 - clampf(float(logic.boss.t) / float(logic.cfg.emerge), 0.0, 1.0)) * ObjectArt.duration(anim) * 0.999
 	var mod := Color(3, 3, 3) if _flash > 0.0 and fmod(_time, 0.1) < 0.05 else Color.WHITE
 	ObjectArt.draw_anim(self, anim, t, p, 0.0, dir < 0.0, mod)

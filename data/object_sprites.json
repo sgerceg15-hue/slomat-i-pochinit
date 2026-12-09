@@ -164,6 +164,10 @@
 		"file": "plunger.png",
 		"anchor": "bottom"
 	},
+	"plunger_down": {
+		"file": "plunger_down.png",
+		"anchor": "bottom"
+	},
 	"lever": {
 		"file": "lever.png",
 		"anchor": "bottom"
@@ -186,6 +190,14 @@
 	},
 	"trap": {
 		"file": "trap.png",
+		"anchor": "bottom"
+	},
+	"trap_snapped": {
+		"file": "trap_snapped.png",
+		"anchor": "bottom"
+	},
+	"lift": {
+		"file": "lift.png",
 		"anchor": "bottom"
 	},
 	"office_door": {
@@ -260,7 +272,7 @@
 		"file": "res://art/enemies/foreman/dig.png",
 		"anchor": "bottom",
 		"frames": 9,
-		"fps": 12.5,
+		"fps": 20.0,
 		"loop": false
 	},
 	"boss_idle": {
@@ -316,7 +328,7 @@
 		"file": "res://art/enemies/boss/dig.png",
 		"anchor": "bottom",
 		"frames": 9,
-		"fps": 12.5,
+		"fps": 11.5,
 		"loop": false
 	},
 	"auditor_fly": {

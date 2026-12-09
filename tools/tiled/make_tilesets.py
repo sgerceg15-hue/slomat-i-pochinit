@@ -82,7 +82,7 @@ CLASS_ART = {
     "mole_hole": ["objects/mole_hole.png", ("objects/mole_peek.png", 0, -6)], "sleeping_mole": "objects/sleeping_mole.png",
     "secret": "objects/secret_chest.png", "barrel": "objects/barrel.png", "dynamite_crate": "objects/dynamite_crate.png",
     "gas": "pixellab/objects/raw/gas.png", "mole_foreman": "enemies/foreman/icon.png", "auditor": "enemies/auditor/icon.png",
-    "supply_box": "pixellab/objects/raw/supply_box.png", "form_desk": "objects/form_desk.png", "lift": None,
+    "supply_box": "pixellab/objects/raw/supply_box.png", "form_desk": "objects/form_desk.png", "lift": "objects/lift.png",
     "winch": "objects/winch.png", "gear": "objects/gear.png", "spores": "objects/spores.png",
     "mushroom_sprout": "objects/sprout_dry.png", "fuse": "pixellab/objects/raw/fuse.png", "plunger": "objects/plunger.png",
     "cave_in": "pixellab/objects/raw/cave_in.png", "office_door": "objects/office_door.png", "throne": "objects/throne.png",

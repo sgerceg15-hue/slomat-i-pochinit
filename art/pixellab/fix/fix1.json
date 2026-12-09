@@ -1,0 +1,537 @@
+{
+ "step": "fix1",
+ "date": "2026-12-09",
+ "budget_generations": 45,
+ "balance_before": {
+  "generations_remaining": 1688,
+  "credits_usd": 0.27
+ },
+ "style_suffix": "Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+ "parts": {
+  "A_objects": {
+   "calls": [
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 80,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/lift_layout.png",
+      "init_image_strength": 80,
+      "text_guidance_scale": 8
+     },
+     "description": "a steel mine lift cage seen exactly from the side, flat 2D, no perspective: blue-grey riveted steel floor slab at the bottom, two thin steel posts at the left and right edges, a riveted steel top beam, thin dark cross braces at the back, empty see-through middle. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "89d4da0a-afae-4530-a200-839f7b173401",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/lift/pixflux_1.png",
+     "verdict": "shape kept; cross braces too bright/prominent blue, floor slab gets a stray round bolt and blotches - usable but busier than wanted"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 80,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/lift_layout.png",
+      "init_image_strength": 200,
+      "text_guidance_scale": 8
+     },
+     "description": "a steel mine lift cage seen exactly from the side, flat 2D, no perspective: blue-grey riveted steel floor slab at the bottom, two thin steel posts at the left and right edges, a riveted steel top beam, thin dark cross braces at the back, empty see-through middle. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "60d2e09b-1122-45b6-b032-9436d108ff4e",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/lift/pixflux_2.png",
+     "verdict": "shape kept, softer braces, but floor slab has scratch speckles and small notch artefacts on top beam/floor"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 80,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/lift_layout.png",
+      "init_image_strength": 400,
+      "text_guidance_scale": 8
+     },
+     "description": "a steel mine lift cage seen exactly from the side, flat 2D, no perspective: blue-grey riveted steel floor slab at the bottom, two thin steel posts at the left and right edges, a riveted steel top beam, thin dark cross braces at the back, empty see-through middle. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "0247495f-ce9f-4d5e-b71f-3226d69bd8be",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/lift/pixflux_3.png",
+     "verdict": "BEST lift: almost the layout itself, clean, no noise; adds little detail beyond the layout"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 32,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/mushroom_layout.png",
+      "init_image_strength": 80,
+      "text_guidance_scale": 8
+     },
+     "description": "a long flat horizontal teal mushroom cap shelf seen from the side, thin band at the top of the image: light teal top with a few soft cream spots, cream gills underneath, no stem, same thickness along the whole width. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "6c7e9625-b824-4398-b778-b647e9f3844b",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/mushroom/pixflux_1.png",
+     "verdict": "looks like a real mushroom cap but bumpy and uneven, not the same thickness along the width; cream edge crumbly"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 32,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/mushroom_layout.png",
+      "init_image_strength": 200,
+      "text_guidance_scale": 8
+     },
+     "description": "a long flat horizontal teal mushroom cap shelf seen from the side, thin band at the top of the image: light teal top with a few soft cream spots, cream gills underneath, no stem, same thickness along the whole width. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "533a11f4-7417-43a8-b4f1-929ff9a815fc",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/mushroom/pixflux_2.png",
+     "verdict": "BEST mushroom: flat even band, teal top + cream underside, clean; but reads as flat stripes, gills/spots barely there"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 32,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/mushroom_layout.png",
+      "init_image_strength": 400,
+      "text_guidance_scale": 8
+     },
+     "description": "a long flat horizontal teal mushroom cap shelf seen from the side, thin band at the top of the image: light teal top with a few soft cream spots, cream gills underneath, no stem, same thickness along the whole width. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "1027e33a-bf37-47b5-ac78-19433a79b6a7",
+     "cost_generations": 0,
+     "output": null,
+     "verdict": "failed: blank image (all transparent), not charged"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 32,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/mushroom_layout.png",
+      "init_image_strength": 400,
+      "text_guidance_scale": 8
+     },
+     "description": "a long flat horizontal teal mushroom cap shelf seen from the side, thin band at the top of the image: light teal top with a few soft cream spots, cream gills underneath, no stem, same thickness along the whole width. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "f0f312a2-50c1-493a-a965-3c6d13d297b8",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/mushroom/pixflux_3.png",
+     "verdict": "retry of strength 400: only a thin 3-4px teal/cream line, much thinner than the layout - unusable"
+    },
+    {
+     "tool": "animate_object",
+     "params": {
+      "object_id": "6b1ef89b-e905-44af-88ba-53a766f829d9",
+      "mode": "v3",
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "display_name": "plunger_press_try1"
+     },
+     "description": "the T-shaped handle is pushed all the way down onto the top of the box, the rod slides into the box, the box stays the same",
+     "animation_group_id": "3074ec76-0752-4b36-a297-b4b83f949b6c",
+     "cost_generations": 1,
+     "frames": 9,
+     "canvas": "32x32",
+     "output": "art/pixellab/fix/plunger_press/try1/",
+     "verdict": "FAIL: handle only wobbles/tilts, never pushed down into the box; box stable"
+    },
+    {
+     "tool": "animate_object",
+     "params": {
+      "object_id": "6b1ef89b-e905-44af-88ba-53a766f829d9",
+      "mode": "v3",
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "display_name": "plunger_press_try2"
+     },
+     "description": "the T-shaped handle is pushed all the way down onto the top of the box, the rod slides into the box, the box stays the same",
+     "animation_group_id": "df1721cd-6295-425b-9047-208e1ba89322",
+     "cost_generations": 1,
+     "frames": 9,
+     "canvas": "32x32",
+     "output": "art/pixellab/fix/plunger_press/try2/",
+     "verdict": "FAIL: same as try1, handle rocks side to side, rod does not slide in"
+    },
+    {
+     "tool": "animate_object",
+     "params": {
+      "object_id": "67e7bd4d-489c-4366-ba5f-96326ac74a68",
+      "mode": "v3",
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "display_name": "trap_snap_try1"
+     },
+     "description": "the two steel jaws snap shut: they swing up and meet in the middle, teeth interlocking, the trap stays on the floor in the same place",
+     "animation_group_id": "e51ec000-2214-4cc6-9c9c-b78b62eec383",
+     "cost_generations": 1,
+     "frames": 9,
+     "canvas": "32x32",
+     "output": "art/pixellab/fix/trap_snap/try1/",
+     "verdict": "jaws close in frames 4-6 then open again in 7-8 (loops back); trap stays in place"
+    },
+    {
+     "tool": "animate_object",
+     "params": {
+      "object_id": "67e7bd4d-489c-4366-ba5f-96326ac74a68",
+      "mode": "v3",
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "display_name": "trap_snap_try2"
+     },
+     "description": "the two steel jaws snap shut: they swing up and meet in the middle, teeth interlocking, the trap stays on the floor in the same place",
+     "animation_group_id": "d502477e-d217-4ac5-80d1-bc982dc6e34f",
+     "cost_generations": 1,
+     "frames": 9,
+     "canvas": "32x32",
+     "output": "art/pixellab/fix/trap_snap/try2/",
+     "verdict": "BEST trap: jaws close by frame 4 and stay shut to frame 8, trap stays in place; teeth interlocking not really readable (closed shape is a round blob)"
+    }
+   ],
+   "generations": 10,
+   "sheet": "art/pixellab/fix/sheet_objects.png"
+  },
+  "B_enemies": {
+   "calls": [
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_run_try1",
+      "start_frame": "character east rotation"
+     },
+     "description": "running fast with big strides: legs clearly swing far forward and far back, both feet leave the ground, body leans forward, free arm pumps; holds the paper forms in one hand the whole time; a seamless run cycle",
+     "animation_group_id": "852721c8-ef65-434e-99f8-971da156e7db",
+     "job_id": "a34ad190-c253-46dc-a29d-c67a5a2c72e6",
+     "canvas": "60x60",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/foreman_run/try1/",
+     "verdict": "BEST run: forms visible in all 9 frames; legs now swing visibly forward/back (frames 3-6) but strides still short, feet hardly leave the ground, little lean - better than the old shuffle, not a real sprint"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_run_try2",
+      "start_frame": "character east rotation"
+     },
+     "description": "running fast with big strides: the legs clearly swing far forward and far back, both feet leave the ground, the body leans forward, the free arm pumps; holds the paper forms in one hand the whole time; a seamless run cycle.",
+     "animation_group_id": "5213aac9-c232-48f9-b6c3-e3443fecca9e",
+     "job_id": "00e8e041-f6b4-4597-b594-28a5818947a4",
+     "canvas": "60x60",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/foreman_run/try2/",
+     "verdict": "forms in all frames, but legs barely move - still a shuffle, no better than the old run",
+     "note": "try2 text differs from try1 only by articles/punctuation: PixelLab returns the existing clip for an identical request, so a fresh take needs a reworded description"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_dig_try1",
+      "start_frame": "character east rotation"
+     },
+     "description": "hops up and dives head first down into the ground like diving into water: the body tips forward until it is upside down, head and shoulders go down into the ground, at the end only the kicking legs and tail stick up out of a dirt hole; the hand with the paper forms stays raised up visible",
+     "animation_group_id": "9316608d-d760-48b0-873f-c2469d4cbea8",
+     "job_id": "699833d5-abb9-4444-95cb-3d6a7258aa5e",
+     "canvas": "60x60",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/foreman_dig/try1/",
+     "verdict": "real dive into a hole with dirt specks (frames 4-8), but forms disappear in frames 6-7 (only a tiny white pixel in 6) and frame 8 jumps to an odd upright pose; hard-hat turns into a white blob"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_dig_try2",
+      "start_frame": "character east rotation"
+     },
+     "description": "hops up and dives head first down into the ground like diving into water: the body tips forward until it is upside down, the head and shoulders go down into the ground, at the end only the kicking legs and tail stick up out of a dirt hole; the hand with the paper forms stays raised up and visible.",
+     "animation_group_id": "6cc33023-c3c1-4a39-bbf5-8c94b4358437",
+     "job_id": "eefc96dc-b104-4651-9bed-4cd48965a3e2",
+     "canvas": "60x60",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/foreman_dig/try2/",
+     "verdict": "BEST foreman dig: tips forward and sinks into a dark hole, legs/tail kicking up, forms raised and visible in all 9 frames; but it reads more as falling over backwards into the hole than a clean head-first dive",
+     "note": "try2 text differs from try1 only by articles/punctuation: PixelLab returns the existing clip for an identical request, so a fresh take needs a reworded description"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "a23e1ee3-b7dc-495f-ba0f-f139c10333d4",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_dig_try1",
+      "start_frame": "character east rotation"
+     },
+     "description": "jumps up and dives head first down into the ground, digging with big claws: body tips forward until upside down, head and shoulders sink into a dirt hole, at the end only the legs and tail stick out kicking; holds the clipboard in one hand the whole time",
+     "animation_group_id": "47a6b36b-5b83-46f5-8c06-142b4636983a",
+     "job_id": "2757aeef-2b68-4d10-81c7-2b0d08f4d55f",
+     "canvas": "120x120",
+     "frames": 9,
+     "cost_generations": 2,
+     "output": "art/pixellab/fix/boss_dig/try1/",
+     "verdict": "BEST boss dig: clear head-and-shoulders-into-the-hole, rear, tail and feet stick up (frames 5-8); no jump. Clipboard visible only in frames 0-4, hidden under the body in 5-8"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "a23e1ee3-b7dc-495f-ba0f-f139c10333d4",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_dig_try2",
+      "start_frame": "character east rotation"
+     },
+     "description": "jumps up and dives head first down into the ground, digging with big claws: the body tips forward until upside down, the head and shoulders sink into a dirt hole, at the end only the legs and tail stick out kicking; holds the clipboard in one hand the whole time.",
+     "animation_group_id": "bd7aab25-0ca1-4019-92be-ee2300525855",
+     "job_id": "5e1c66ce-0401-416d-877c-a45f8e6e44a0",
+     "canvas": "120x120",
+     "frames": 9,
+     "cost_generations": 2,
+     "output": "art/pixellab/fix/boss_dig/try2/",
+     "verdict": "similar dive, feet kick up in 6-7, but frame 8 comes back up into a hunch (no clean end pose); clipboard visible in 0-5 only",
+     "note": "try2 text differs from try1 only by articles/punctuation: PixelLab returns the existing clip for an identical request, so a fresh take needs a reworded description"
+    }
+   ],
+   "generations": 8,
+   "sheet": "art/pixellab/fix/sheet_enemies.png"
+  },
+  "C_heroes": {
+   "calls": [
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_walk_try1",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_walk_f002_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/walk/east/frame_002.png), uploaded as upload:92ecbffa-04b5-44cf-a3e8-0547326895c5"
+     },
+     "description": "walking forward at a calm pace, a seamless walk cycle; the front hand holds the hammer out in front of the body at chest height, the grey hammer head always sticks out in front of the body and never overlaps the torso, the arm with the hammer barely swings; the rolled blueprint stays under the other arm the whole time",
+     "animation_group_id": "d3723b00-90c3-44e2-bf51-b545c869a262",
+     "job_id": "20b5f1f1-298b-47af-aa10-577ead8a42aa",
+     "canvas": "64x84",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_walk/try1/",
+     "verdict": "BEST walk: grey hammer head sticks out in front of the body in all 9 frames, never merges with the torso; blueprint visible in every frame (moves from the hip to behind the back from frame 3); calm even cycle"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_walk_try2",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_walk_f002_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/walk/east/frame_002.png), uploaded as upload:92ecbffa-04b5-44cf-a3e8-0547326895c5"
+     },
+     "description": "walking forward at a calm pace, a seamless walk cycle; the front hand holds the hammer out in front of the body at chest height, the grey hammer head always sticks out in front of the body and never overlaps the torso, the arm with the hammer barely swings; the rolled blueprint stays under the other arm the whole time.",
+     "animation_group_id": "7b0d2b82-7caf-4773-af35-bcde92202046",
+     "job_id": "58955b11-9e48-4f36-99fc-295f7092239f",
+     "canvas": "64x84",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_walk/try2/",
+     "verdict": "almost identical to try1; hammer and blueprint in every frame; hammer head a bit closer to the hand in frames 5-7",
+     "note": "identical text to try1 plus a final full stop: PixelLab returns the existing clip for an identical request"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_run_try1",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_walk_f002_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/walk/east/frame_002.png), uploaded as upload:92ecbffa-04b5-44cf-a3e8-0547326895c5"
+     },
+     "description": "running forward fast, leaning forward, a seamless run cycle; the front hand holds the hammer out in front of the body at chest height, the grey hammer head always sticks out in front of the body and never overlaps the torso, the arm with the hammer barely swings; the rolled blueprint stays under the other arm the whole time",
+     "animation_group_id": "4f8cb8c1-bc46-4f48-9c14-ba6908b56ccc",
+     "job_id": "9fedd839-0822-4c84-8ed7-f0af3c7db825",
+     "canvas": "64x84",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_run/try1/",
+     "verdict": "hammer + blueprint in all frames, but it is a walk, not a run: no lean, no flight phase; headlamp turns blue in frames 3-6"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_run_try2",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_walk_f002_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/walk/east/frame_002.png), uploaded as upload:92ecbffa-04b5-44cf-a3e8-0547326895c5"
+     },
+     "description": "running forward fast, leaning forward, a seamless run cycle; the front hand holds the hammer out in front of the body at chest height, the grey hammer head always sticks out in front of the body and never overlaps the torso, the arm with the hammer barely swings; the rolled blueprint stays under the other arm the whole time.",
+     "animation_group_id": "e4370bd9-27ac-44a8-b700-44ffac215116",
+     "job_id": "459d06b3-f3fe-4e27-afab-089261f0f7fd",
+     "canvas": "64x84",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_run/try2/",
+     "verdict": "BEST of the two runs only by a little: hammer + blueprint in all frames, slightly longer steps, but still reads as a brisk walk, no forward lean",
+     "note": "identical text to try1 plus a final full stop: PixelLab returns the existing clip for an identical request"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_throw_try1",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_throw_f000_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/throw/east/frame_000.png), upload:3228cca3-7cfb-4280-a007-2439671785f9"
+     },
+     "description": "throwing a single red dynamite stick forward with the free hand: winds up, throws it overhand and lets go, the stick flies away, the hand ends empty, returns to standing; the other hand keeps holding the hammer the whole time; the rolled white blueprint stays clamped under the arm and visible in every frame",
+     "animation_group_id": "ff0a83d0-7d2f-4c93-8f1d-563fae955a42",
+     "job_id": "00453e62-5ae5-4981-bea1-11b51694b904",
+     "canvas": "92x84",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_throw/try1/",
+     "verdict": "FAIL: the stick is held up in front in frames 3-7 and never released (it just disappears in frame 8); white stray blobs in frames 2-3; hammer head small and half-hidden at the hip in frames 3-7; blueprint visible in all frames"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_throw_try2",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_throw_f000_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/throw/east/frame_000.png), upload:3228cca3-7cfb-4280-a007-2439671785f9"
+     },
+     "description": "throwing a single red dynamite stick forward with the free hand: winds up, throws it overhand and lets go, the stick flies away, the hand ends empty, returns to standing; the other hand keeps holding the hammer the whole time; the rolled white blueprint stays clamped under the arm and visible in every frame.",
+     "animation_group_id": "b0d0fa03-63c1-439e-80bd-d1dcc6d5ebc7",
+     "job_id": "f4ad7a64-f030-47b2-acf6-10fe6afe5178",
+     "canvas": "92x92",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_throw/try2/",
+     "verdict": "BEST throw: wind-up behind the head (1-2), stick forward (3-4), let go in frame 5 and flies off top-right as a few red pixels (5-7), hand empty 5-8; blueprint visible in every frame; BUT the hammer is only a small grey bit at the hip in frames 3-7 (not clearly in hand) and there are stray red trail pixels",
+     "note": "identical text to try1 plus a final full stop: PixelLab returns the existing clip for an identical request"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "6be166c3-7262-4e89-a370-93812656ccad",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_throw_try1",
+      "custom_start_frame": "art/pixellab/fix/_start/bahlan_throw_f000_64.png (64x64 crop of art/pixellab/bahlan/v5/animations/throw/east/frame_000.png; the original v5 start crop was not saved, this is the same pose), upload:03addffd-6e84-44ae-8e23-7cc5d747bc24"
+     },
+     "description": "throwing a single red dynamite stick forward: winds up the arm behind the head, throws it overhand forward and LETS GO, the stick leaves the hand and flies out of the picture; at the end the throwing hand is open and EMPTY, no stick in it; the other hand keeps holding the pickaxe low in front the whole time, the pickaxe head always visible",
+     "animation_group_id": "b8893596-7dbb-4fe1-8732-2cd294082a93",
+     "job_id": "ff0c4aa3-05b8-4cc7-8eb3-f029c6276962",
+     "canvas": "76x88",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/bahlan_throw/try1/",
+     "verdict": "FAIL: no real wind-up, the stick is pushed forward in frames 6-8 and is still in the hand at the end (not released); pickaxe visible in all frames"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "6be166c3-7262-4e89-a370-93812656ccad",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_throw_try2",
+      "custom_start_frame": "art/pixellab/fix/_start/bahlan_throw_f000_64.png (64x64 crop of art/pixellab/bahlan/v5/animations/throw/east/frame_000.png; the original v5 start crop was not saved, this is the same pose), upload:03addffd-6e84-44ae-8e23-7cc5d747bc24"
+     },
+     "description": "throwing a single red dynamite stick forward: winds up the arm behind the head, throws it overhand forward and LETS GO, the stick leaves the hand and flies out of the picture; at the end the throwing hand is open and EMPTY, no stick in it; the other hand keeps holding the pickaxe low in front the whole time, the pickaxe head always visible.",
+     "animation_group_id": "6eb9a098-08e3-4b2c-9ade-3c7fa532f6d8",
+     "job_id": "a306eaf4-29d7-4033-9587-037533acfff3",
+     "canvas": "84x88",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/bahlan_throw/try2/",
+     "verdict": "BEST Bahlan throw: arm comes up and forward, the stick leaves the hand in frame 6 (flies off as a few pixels), hand ends EMPTY in 7-8; pickaxe head visible in all 9 frames; weak: wind-up is small (not behind the head) and the red stick itself is hard to read (a few orange pixels)",
+     "note": "identical text to try1 plus a final full stop: PixelLab returns the existing clip for an identical request"
+    }
+   ],
+   "generations": 8,
+   "sheet": "art/pixellab/fix/sheet_heroes.png"
+  }
+ },
+ "generations_total": 26,
+ "balance_after": {
+  "generations_remaining": 1662,
+  "credits_usd": 0.27
+ }
+}
