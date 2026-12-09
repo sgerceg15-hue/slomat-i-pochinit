@@ -399,7 +399,9 @@ func _draw_chair(c: Dictionary) -> void:
 
 ## Капкан: железные челюсти на пружине. Захлопнутый — зубья сомкнуты.
 func _draw_trap(b: Vector2, snapped: bool, s: float) -> void:
-	if ObjectArt.draw(self, "trap_snapped" if snapped else "trap", b, 0.0, false, Color.WHITE, s):
+	if ObjectArt.has("trap"):
+		# Захлопнулся — челюсти сошлись: та же картинка, сжатая по ширине.
+		ObjectArt.draw_scaled(self, "trap", b, Vector2(s * (0.55 if snapped else 1.0), s * (1.15 if snapped else 1.0)))
 		return
 	draw_rect(Rect2(b + Vector2(-12, -4) * s, Vector2(24, 4) * s), Palette.TRAP_DARK)
 	if snapped:

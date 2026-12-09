@@ -1,21 +1,35 @@
 {
-	"_comment": "Этап 10. Параллакс-фоны (scripts/world/Background.gd). У комнаты фон задаётся свойством карты background (по умолчанию upper_adits). Слой: scroll — насколько он движется за камерой (0 — стоит, 1 — как стены), image — картинка принятого арта (если файла нет, слой рисуется кодом-заглушкой), style — какая заглушка. Картинку повторяем по горизонтали. Этап 12б: фон зоны 2 mushroom_caves (заглушки cave_far — тёмный свод со светящимися грибами, cave_mid — огромные грибы-силуэты). Этап 12в: фон зоны 3 offices (заглушки office_far — стена в панелях с окнами кабинетов, office_mid — лампы дневного света и шкафы с папками).",
+	"_comment": "Этап 10. Параллакс-фоны (scripts/world/Background.gd). У комнаты фон задаётся свойством карты background (по умолчанию upper_adits). Слой: scroll — насколько он движется за камерой (0 — стоит, 1 — как стены), image — картинка принятого арта (если файла нет, слой рисуется кодом-заглушкой), style — какая заглушка. Картинку повторяем по горизонтали. Этап 12б: фон зоны 2 mushroom_caves (заглушки cave_far — тёмный свод со светящимися грибами, cave_mid — огромные грибы-силуэты). Этап 12в: фон зоны 3 offices (заглушки office_far — стена в панелях с окнами кабинетов, office_mid — лампы дневного света и шкафы с папками). Арт фонов: PixelLab create_image_pro 344×192 (art/pixellab/backgrounds/), слои собирает tools/art/backgrounds/build_bg.py; в игре картинка растягивается в целое число раз. scale — во сколько раз растянуть (целое), align — top/center/bottom, tint — затемнение слоя (множители r, g, b).",
 	"upper_adits": {
 		"layers": [
 			{
 				"scroll": 0.15,
 				"style": "far",
-				"image": "res://art/generated/bg_upper_adits/layer_far.png"
+				"image": "res://art/backgrounds/upper_adits/layer_far.png",
+				"scale": 2
 			},
 			{
 				"scroll": 0.4,
 				"style": "mid",
-				"image": "res://art/generated/bg_upper_adits/layer_mid.png"
+				"image": "res://art/backgrounds/upper_adits/layer_mid.png",
+				"scale": 2,
+				"align": "bottom",
+				"tint": [
+					0.55,
+					0.55,
+					0.6
+				]
 			},
 			{
 				"scroll": 0.7,
 				"style": "near",
-				"image": "res://art/generated/bg_upper_adits/layer_near.png"
+				"image": "res://art/backgrounds/upper_adits/layer_near.png",
+				"scale": 2,
+				"tint": [
+					0.4,
+					0.4,
+					0.45
+				]
 			}
 		]
 	},
@@ -24,17 +38,31 @@
 			{
 				"scroll": 0.15,
 				"style": "cave_far",
-				"image": "res://art/generated/bg_mushroom_caves/layer_far.png"
+				"image": "res://art/backgrounds/mushroom_caves/layer_far.png",
+				"scale": 2
 			},
 			{
 				"scroll": 0.4,
 				"style": "cave_mid",
-				"image": "res://art/generated/bg_mushroom_caves/layer_mid.png"
+				"image": "res://art/backgrounds/mushroom_caves/layer_mid.png",
+				"scale": 2,
+				"align": "bottom",
+				"tint": [
+					0.4,
+					0.5,
+					0.55
+				]
 			},
 			{
 				"scroll": 0.7,
 				"style": "near",
-				"image": "res://art/generated/bg_mushroom_caves/layer_near.png"
+				"image": "res://art/backgrounds/mushroom_caves/layer_near.png",
+				"scale": 2,
+				"tint": [
+					0.4,
+					0.4,
+					0.45
+				]
 			}
 		]
 	},
@@ -43,17 +71,31 @@
 			{
 				"scroll": 0.15,
 				"style": "office_far",
-				"image": "res://art/generated/bg_offices/layer_far.png"
+				"image": "res://art/backgrounds/offices/layer_far.png",
+				"scale": 2
 			},
 			{
 				"scroll": 0.4,
 				"style": "office_mid",
-				"image": "res://art/generated/bg_offices/layer_mid.png"
+				"image": "res://art/backgrounds/offices/layer_mid.png",
+				"scale": 2,
+				"align": "bottom",
+				"tint": [
+					0.55,
+					0.55,
+					0.6
+				]
 			},
 			{
 				"scroll": 0.7,
 				"style": "near",
-				"image": "res://art/generated/bg_offices/layer_near.png"
+				"image": "res://art/backgrounds/offices/layer_near.png",
+				"scale": 2,
+				"tint": [
+					0.4,
+					0.4,
+					0.45
+				]
 			}
 		]
 	}

@@ -462,7 +462,9 @@ func _fuse_anchor(c: Vector2i) -> Vector2:
 
 func _draw_plunger(p: Dictionary) -> void:
 	var b := Vector2((p.cell.x + 0.5) * T, (p.cell.y + 1) * T)
-	if ObjectArt.draw(self, "plunger_down" if p.pressed else "plunger", b):
+	if ObjectArt.has("plunger"):
+		# Нажали — ручка ушла вниз: картинка чуть сплющивается.
+		ObjectArt.draw_scaled(self, "plunger", b, Vector2(1.0, 0.8 if p.pressed else 1.0))
 		return
 	draw_rect(Rect2(b + Vector2(-11, -14), Vector2(22, 14)).grow(1), Palette.OUTLINE)
 	draw_rect(Rect2(b + Vector2(-11, -14), Vector2(22, 14)), Palette.PLUNGER)

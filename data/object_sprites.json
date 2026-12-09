@@ -159,10 +159,6 @@
 		"file": "form_desk.png",
 		"anchor": "bottom"
 	},
-	"lift": {
-		"file": "lift.png",
-		"anchor": "bottom"
-	},
 	"plunger": {
 		"file": "plunger.png",
 		"anchor": "bottom"
@@ -213,6 +209,18 @@
 	},
 	"secret_chest_dim": {
 		"file": "secret_chest_dim.png",
+		"anchor": "bottom"
+	},
+	"prop_beam": {
+		"file": "prop_beam.png",
+		"anchor": "top"
+	},
+	"poster_safety_empty": {
+		"file": "poster_safety_empty.png",
+		"anchor": "center"
+	},
+	"prop_post": {
+		"file": "prop_post.png",
 		"anchor": "bottom"
 	},
 	"prop_foot": {

@@ -364,7 +364,12 @@ func _build_layer() -> void:
 		var art: Image = (load(BUILD_ART) as Texture2D).get_image()
 		if art.get_width() >= T * 6 and art.get_height() >= T:
 			art.convert(Image.FORMAT_RGBA8)
-			img = art.get_region(Rect2i(0, 0, T * 6, T))
+			# Пустая клетка в арте — остаётся заглушка.
+			for i in 6:
+				var cell := art.get_region(Rect2i(i * T, 0, T, T))
+				if not cell.is_invisible():
+					img.fill_rect(Rect2i(i * T, 0, T, T), Color(0, 0, 0, 0))
+					img.blit_rect(cell, Rect2i(0, 0, T, T), Vector2i(i * T, 0))
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(T, T)
 	ts.add_physics_layer()

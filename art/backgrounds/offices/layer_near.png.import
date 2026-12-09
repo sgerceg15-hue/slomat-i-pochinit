@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtbypv1t2yhno"
-path="res://.godot/imported/lift.png-5e3428d86f4dda89dc71650a1787330e.ctex"
+uid="uid://dofkymema2tm8"
+path="res://.godot/imported/layer_near.png-dcdd9a5d909fa7895e3a21c8c64a140a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/objects/lift.png"
-dest_files=["res://.godot/imported/lift.png-5e3428d86f4dda89dc71650a1787330e.ctex"]
+source_file="res://art/backgrounds/offices/layer_near.png"
+dest_files=["res://.godot/imported/layer_near.png-dcdd9a5d909fa7895e3a21c8c64a140a.ctex"]
 
 [params]
 

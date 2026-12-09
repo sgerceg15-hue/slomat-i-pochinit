@@ -212,22 +212,21 @@ SPRITES = {
     "dynamite": ("raw/dynamite.png", "center", 0.66, None),
     "gear": ("raw/gear.png", "center", 0.6, None),
     "form_desk": ("raw/form_desk.png", "bottom", 1.0, None),
-    "lift": ("raw/lift.png", "bottom", 1.0, "lift"),
     "plunger": ("raw/plunger.png", "bottom", 1.0, None),
-    "plunger_down": ("raw/plunger_down.png", "bottom", 1.0, None),
     "lever": ("anim/lever/frame_000.png", "bottom", 1.0, None),
     "lever_off": ("anim/lever/frame_004.png", "bottom", 1.0, None),
     "spores": ("raw/spores.png", "center", 1.0, None),
     "sprout_dry": ("raw/sprout_dry.png", "bottom", 1.0, None),
     "sprout_wet": ("raw/sprout_wet.png", "bottom", 1.0, None),
     "trap": ("raw/trap.png", "bottom", 1.0, None),
-    "trap_snapped": ("raw/trap_snapped.png", "bottom", 1.0, None),
     "office_door": ("raw/office_door.png", "bottom", 1.0, None),
     "throne": ("raw/throne.png", "bottom", 1.0, None),
     "office_chair": ("raw/office_chair.png", "bottom", 1.0, None),
     "boulder": ("raw/boulder.png", "center", 1.0, None),
     "secret_chest": ("raw/secret_chest.png", "bottom", 0.6, None),
     "secret_chest_dim": ("raw/secret_chest.png", "bottom", 0.6, "dim"),
+    "prop_beam": ("raw/bridge.png", "top", 1.0, "beam"),
+    "poster_safety_empty": ("raw/poster_safety.png", "center", 1.0, "no_helmet"),
     "prop_post": ("raw/support_post.png", "bottom", 1.0, "post_mid"),
     "prop_foot": ("raw/support.png", "bottom", 1.0, "support_foot"),
 }
@@ -293,6 +292,14 @@ def make(name, spec):
         im = trim(im)
         w, h = im.size
         im = im.crop((0, h - 8, w, h))
+    elif op == "beam":
+        im = trim(im)
+        im = im.crop((0, 0, im.size[0], min(8, im.size[1])))
+    elif op == "no_helmet":
+        im = trim(im)
+        from collections import Counter
+        paper = Counter(p for p in im.getdata() if p[3] and lum(p) > 170).most_common(1)[0][0]
+        im = recolor(im, lambda p: paper if (p[0] > 170 and p[1] > 120 and p[2] < 90) else p)
     elif op == "lift":
         im = trim(im)
     im = trim(shrink(trim(im), k))
@@ -314,9 +321,7 @@ def build_tiles():
     r = src("raw/rotten_bridge.png")
     if r:
         parts[4] = top_tile(clean(r))
-    m = src("raw/mushroom_bridge.png")
-    if m:
-        parts[5] = top_tile(clean(m))
+    # Гриб-мост (5): PixelLab рисует гриб на ножке — оставляем клетку пустой, игра рисует свою.
     for i, im in parts.items():
         out.paste(im, (i * T, 0), im)
     return out, len(parts)
