@@ -350,6 +350,10 @@ func _draw_door(d: Dictionary) -> void:
 	var x: float = (d.cell.x + 0.5) * T
 	var y1: float = (d.cell.y + 1) * T
 	var y0: float = y1 - T * 2 + 4
+	if d.state == "closed" and ObjectArt.draw(self, "office_door", Vector2(x, y1)):
+		return
+	if d.state != "closed" and ObjectArt.draw(self, "office_door_open", Vector2(x + float(d.dir) * 12.0, y1), 0.0, float(d.dir) < 0.0):
+		return
 	if d.state == "closed":
 		draw_rect(Rect2(x - 12, y0, 24, y1 - y0).grow(1), Palette.OUTLINE)
 		draw_rect(Rect2(x - 12, y0, 24, y1 - y0), Palette.DOOR)
@@ -364,6 +368,8 @@ func _draw_door(d: Dictionary) -> void:
 func _draw_throne(th: Dictionary) -> void:
 	var b := Vector2((th.cell.x + 0.5) * T, (th.cell.y + 1) * T)
 	var shake := sin(_time * 50.0) * 1.5 if th.state == "sitting" else 0.0
+	if ObjectArt.draw(self, "throne", b + Vector2(shake, 0)):
+		return
 	# Бачок с короной, чаша, золотой пьедестал.
 	draw_rect(Rect2(b + Vector2(-16, -10), Vector2(32, 10)), Palette.GOLD)
 	draw_rect(Rect2(b + Vector2(-12 + shake, -26), Vector2(24, 16)).grow(1), Palette.OUTLINE)
@@ -379,6 +385,8 @@ func _draw_throne(th: Dictionary) -> void:
 func _draw_chair(c: Dictionary) -> void:
 	var p: Vector2 = c.pos
 	var lean := clampf(c.vel.x / 400.0, -0.4, 0.4)
+	if ObjectArt.draw(self, "office_chair", p, -lean * 0.4, c.vel.x < -1.0):
+		return
 	# Колёсики крутятся, спинка наклоняется по ходу.
 	for k in [-7, 7]:
 		draw_circle(p + Vector2(k, -3), 3.0, Palette.OUTLINE)
@@ -391,6 +399,10 @@ func _draw_chair(c: Dictionary) -> void:
 
 ## Капкан: железные челюсти на пружине. Захлопнутый — зубья сомкнуты.
 func _draw_trap(b: Vector2, snapped: bool, s: float) -> void:
+	if ObjectArt.has("trap"):
+		# Захлопнулся — челюсти сошлись: та же картинка, сжатая по ширине.
+		ObjectArt.draw_scaled(self, "trap", b, Vector2(s * (0.55 if snapped else 1.0), s * (1.15 if snapped else 1.0)))
+		return
 	draw_rect(Rect2(b + Vector2(-12, -4) * s, Vector2(24, 4) * s), Palette.TRAP_DARK)
 	if snapped:
 		for k in 5:

@@ -1,0 +1,119 @@
+{
+  "asset": "backgrounds_pro",
+  "date": "2026-12-09",
+  "tool": "create_image_pro",
+  "params": {
+    "width": 344,
+    "height": 192,
+    "max_colors": 32,
+    "style_image": "art/tiles/blocks_base.png cropped to 344x32 (x 0-344), uploaded; style_copy default = palette, outline, detail, shading",
+    "display": "meant to be shown at 2x (688x384)"
+  },
+  "cost_note": "344x192 = 10 generations and 1 candidate per call",
+  "images": [
+    {
+      "zone": "upper_adits",
+      "layer": "far",
+      "file": "upper_adits/far_1.png",
+      "job_id": "4e77c0fc-e2d6-4637-9ffd-9090da01daa0",
+      "no_background": false,
+      "candidates": 1,
+      "generations": 10,
+      "description": "a dark natural mine rock wall far away, a few dark round tunnel openings with old timber frames, warm brown-grey, very dark. 2D side-scroller background layer, flat side view, calm and dark, low contrast, muted colours, soft smooth shading with gradual transitions, no dithering, no noise, no characters, no text, horizontally seamless (left and right edges match). Soft, not saturated, not pinkish.",
+      "verdict": "good mood, but framed by a dark rounded border on all sides -> when tiled a dark vertical band shows at the seam; crop/trim edges or regenerate"
+    },
+    {
+      "zone": "upper_adits",
+      "layer": "mid",
+      "file": "upper_adits/mid_1.png",
+      "job_id": "789a6c43-45c5-4902-95b9-18dcb9cf0eac",
+      "no_background": true,
+      "candidates": 1,
+      "generations": 10,
+      "description": "silhouettes of old wooden mine support frames, hanging cables with small dim lamps, in the middle height, dark brown. 2D side-scroller background layer, flat side view, calm and dark, low contrast, muted colours, soft smooth shading with gradual transitions, no dithering, no noise, no characters, no text, horizontally seamless (left and right edges match). Transparent background, objects only, lots of empty space. Soft, not saturated, not pinkish.",
+      "verdict": "good: timber frames + cables with lamps in a band at mid height; edges do not match exactly (diff 29/px)"
+    },
+    {
+      "zone": "upper_adits",
+      "layer": "near",
+      "file": "upper_adits/near_1.png",
+      "job_id": "f56eecde-ef8e-4109-a10e-d05240dd6452",
+      "no_background": true,
+      "candidates": 1,
+      "generations": 10,
+      "description": "dark rock stalactites hanging from the very top edge and a few rocks at the very bottom edge, hanging chains, almost black. 2D side-scroller background layer, flat side view, calm and dark, low contrast, muted colours, soft smooth shading with gradual transitions, no dithering, no noise, no characters, no text, horizontally seamless (left and right edges match). Transparent background, objects only, lots of empty space. Soft, not saturated, not pinkish.",
+      "verdict": "good: stalactites + chains top, rocks bottom; edge mismatch 23/px"
+    },
+    {
+      "zone": "mushroom_caves",
+      "layer": "far",
+      "file": "mushroom_caves/far_1.png",
+      "job_id": "91f788d7-222d-4786-af24-ba52a9f103e0",
+      "no_background": false,
+      "candidates": 1,
+      "generations": 10,
+      "description": "a dark cave vault with softly glowing teal and lilac mushrooms dotted far away, dark blue-violet. 2D side-scroller background layer, flat side view, calm and dark, low contrast, muted colours, soft smooth shading with gradual transitions, no dithering, no noise, no characters, no text, horizontally seamless (left and right edges match). Soft, not saturated, not pinkish.",
+      "verdict": "nice, but again a dark rounded frame around the picture (seam band); arches look like ruins/masonry"
+    },
+    {
+      "zone": "mushroom_caves",
+      "layer": "mid",
+      "file": "mushroom_caves/mid_1.png",
+      "job_id": "ccec6a55-1217-408c-90a9-fbc37e6a79a6",
+      "no_background": true,
+      "candidates": 1,
+      "generations": 10,
+      "description": "silhouettes of giant mushrooms with wide caps standing at the bottom, dark teal, faint glow. 2D side-scroller background layer, flat side view, calm and dark, low contrast, muted colours, soft smooth shading with gradual transitions, no dithering, no noise, no characters, no text, horizontally seamless (left and right edges match). Transparent background, objects only, lots of empty space. Soft, not saturated, not pinkish.",
+      "verdict": "seamless, but the mushrooms are brighter and more saturated teal than 'faint glow' and fill most of the frame"
+    },
+    {
+      "zone": "mushroom_caves",
+      "layer": "near",
+      "file": "mushroom_caves/near_1.png",
+      "job_id": "d26a80e1-2c95-43b1-826f-575d28a64d38",
+      "no_background": true,
+      "candidates": 1,
+      "generations": 10,
+      "description": "dark cave rock stalactites at the very top edge and dark mushroom silhouettes at the very bottom edge, almost black. 2D side-scroller background layer, flat side view, calm and dark, low contrast, muted colours, soft smooth shading with gradual transitions, no dithering, no noise, no characters, no text, horizontally seamless (left and right edges match). Transparent background, objects only, lots of empty space. Soft, not saturated, not pinkish.",
+      "verdict": "good, seamless; bottom strip is thin"
+    },
+    {
+      "zone": "offices",
+      "layer": "far",
+      "file": "offices/far_1.png",
+      "job_id": "5b69b927-df57-40aa-9f9a-6af71efe855d",
+      "no_background": false,
+      "candidates": 1,
+      "generations": 10,
+      "description": "a dim underground office wall made of beige panels with a few dark office windows and doors, muted, dark. 2D side-scroller background layer, flat side view, calm and dark, low contrast, muted colours, soft smooth shading with gradual transitions, no dithering, no noise, no characters, no text, horizontally seamless (left and right edges match). Soft, not saturated, not pinkish.",
+      "verdict": "too light (mean luminance 78 vs ~35 for the others) - beige wall is not 'dark'; darken in engine or regenerate"
+    },
+    {
+      "zone": "offices",
+      "layer": "mid",
+      "file": "offices/mid_1.png",
+      "job_id": "ce6390c3-b26e-4e87-a799-16823f5653e3",
+      "no_background": true,
+      "candidates": 1,
+      "generations": 10,
+      "description": "silhouettes of tall filing cabinets and office plants standing at the bottom, fluorescent ceiling lamps at the top, muted grey-green. 2D side-scroller background layer, flat side view, calm and dark, low contrast, muted colours, soft smooth shading with gradual transitions, no dithering, no noise, no characters, no text, horizontally seamless (left and right edges match). Transparent background, objects only, lots of empty space. Soft, not saturated, not pinkish.",
+      "verdict": "good: lamps top, cabinets and plants bottom, seamless"
+    },
+    {
+      "zone": "offices",
+      "layer": "near",
+      "file": "offices/near_1.png",
+      "job_id": "af284f48-bdd9-4710-aba0-6234e51c3435",
+      "no_background": true,
+      "candidates": 1,
+      "generations": 10,
+      "description": "dark pipes and cable trays along the very top edge, dark desk and chair silhouettes at the very bottom edge, almost black. 2D side-scroller background layer, flat side view, calm and dark, low contrast, muted colours, soft smooth shading with gradual transitions, no dithering, no noise, no characters, no text, horizontally seamless (left and right edges match). Transparent background, objects only, lots of empty space. Soft, not saturated, not pinkish.",
+      "verdict": "good: pipes top, desk/chair silhouettes bottom"
+    }
+  ],
+  "generations_total": 90,
+  "extras": [
+    "<zone>/composite_1.png = far+mid+near stacked",
+    "sheet_layers.png = all 9 layers (mid/near on grey #6a6470 to show the transparency)"
+  ]
+}

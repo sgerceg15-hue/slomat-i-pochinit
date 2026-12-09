@@ -563,9 +563,16 @@ func _draw_lamp(it: Dictionary) -> void:
 		glow.a = 0.07
 		draw_circle(bulb + Vector2(0, 6), 18.0, glow)
 		draw_circle(bulb + Vector2(0, 6), 10.0, glow)
-	draw_rect(Rect2(bulb + Vector2(-7, -3), Vector2(14, 5)).grow(1), Palette.OUTLINE)
-	draw_rect(Rect2(bulb + Vector2(-7, -3), Vector2(14, 5)), Palette.LAMP_WIRE.lightened(0.2))
-	if it.state != "broken" and not (it.state == "spider" and it.t < 1.6):
+	var whole: bool = it.state != "broken" and not (it.state == "spider" and it.t < 1.6)
+	var art := "lamp" if whole and lit else ("lamp_off" if whole else "lamp_broken")
+	if ObjectArt.draw(self, art, bulb + Vector2(0, -4), it.ang if it.state != "falling" else 0.0):
+		pass
+	else:
+		draw_rect(Rect2(bulb + Vector2(-7, -3), Vector2(14, 5)).grow(1), Palette.OUTLINE)
+		draw_rect(Rect2(bulb + Vector2(-7, -3), Vector2(14, 5)), Palette.LAMP_WIRE.lightened(0.2))
+	if ObjectArt.has(art):
+		pass
+	elif it.state != "broken" and not (it.state == "spider" and it.t < 1.6):
 		draw_circle(bulb + Vector2(0, 5), 4.5, Palette.OUTLINE)
 		draw_circle(bulb + Vector2(0, 5), 3.5, Palette.LAMP_GLOW if lit else Palette.LAMP_GLOW.darkened(0.6))
 	else:
@@ -593,6 +600,8 @@ func _draw_sign(it: Dictionary) -> void:
 	var ang: float = it.ang
 	if it.state == "down":
 		p += Vector2(0, -7)
+	if ObjectArt.draw(self, "sign_falling", p, ang):
+		return
 	draw_set_transform(p, ang)
 	# Жёлтый треугольник: на нём камень падает на человечка (пиктограмма, без слов).
 	var tri := PackedVector2Array([Vector2(0, -12), Vector2(12, 9), Vector2(-12, 9)])
@@ -606,6 +615,8 @@ func _draw_sign(it: Dictionary) -> void:
 
 func _draw_poster(it: Dictionary) -> void:
 	var p: Vector2 = it.pos
+	if ObjectArt.draw(self, "poster_crumbled" if it.state == "crumbled" else "poster", p, it.ang):
+		return
 	draw_set_transform(p, it.ang)
 	var r := Rect2(-12, -14, 24, 28)
 	draw_rect(r.grow(1), Palette.OUTLINE)
@@ -628,6 +639,8 @@ func _draw_poster(it: Dictionary) -> void:
 
 func _draw_helmet(it: Dictionary) -> void:
 	var p: Vector2 = it.pos + Vector2(0, -1)
+	if ObjectArt.draw(self, "helmet", it.pos):
+		return
 	var pts := PackedVector2Array()
 	for i in 9:
 		var a := PI + PI * i / 8.0
@@ -641,7 +654,22 @@ func _draw_helmet(it: Dictionary) -> void:
 
 func _draw_cactus(it: Dictionary) -> void:
 	var base: Vector2 = it.pos
+	var art := ObjectArt.draw(self, "cactus", base, it.ang)
 	draw_set_transform(base, it.ang)
+	if art:
+		pass
+	else:
+		_draw_cactus_body()
+	if it.state == "bloom":
+		var s := minf(it.t * 4.0, 1.0)
+		var top := -ObjectArt.size_of("cactus").y - 2.0 if art else -27.0
+		for i in 5:
+			var a := TAU * i / 5.0 + _time
+			draw_circle(Vector2(0, top) + Vector2(cos(a), sin(a)) * 3.0 * s, 2.2 * s, Palette.RUBBER_BAND)
+		draw_circle(Vector2(0, top), 1.6 * s, Palette.COIN)
+	draw_set_transform(Vector2.ZERO)
+
+func _draw_cactus_body() -> void:
 	draw_rect(Rect2(-7, -9, 14, 9).grow(1), Palette.OUTLINE)
 	draw_rect(Rect2(-7, -9, 14, 9), Palette.POT)
 	draw_rect(Rect2(-4, -25, 8, 17).grow(1), Palette.OUTLINE)
@@ -653,16 +681,15 @@ func _draw_cactus(it: Dictionary) -> void:
 	for y in [-22, -17, -12]:
 		draw_line(Vector2(-5, y), Vector2(-7, y - 1), Palette.WHITE, 1.0)
 		draw_line(Vector2(5, y + 2), Vector2(7, y + 1), Palette.WHITE, 1.0)
-	if it.state == "bloom":
-		var s := minf(it.t * 4.0, 1.0)
-		for i in 5:
-			var a := TAU * i / 5.0 + _time
-			draw_circle(Vector2(0, -27) + Vector2(cos(a), sin(a)) * 3.0 * s, 2.2 * s, Palette.RUBBER_BAND)
-		draw_circle(Vector2(0, -27), 1.6 * s, Palette.COIN)
-	draw_set_transform(Vector2.ZERO)
 
 func _draw_bat(it: Dictionary) -> void:
 	var p: Vector2 = it.pos
+	if it.state == "sleep" and ObjectArt.draw(self, "bat_sleep", p + Vector2(0, -6)):
+		var z0 := fmod(_time * 0.6, 1.0)
+		draw_string(ThemeDB.fallback_font, p + Vector2(8 + z0 * 6, -2 - z0 * 8), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(Palette.WHITE, 1.0 - z0))
+		return
+	if it.state != "sleep" and ObjectArt.draw_frame(self, "bat_fly", int(_time * 12.0), 4, p, 0.0, it.v.x < 0.0):
+		return
 	if it.state == "sleep":
 		# Висит вниз головой, сложив крылья; рядом «z».
 		draw_line(p + Vector2(0, -6), p + Vector2(0, -1), Palette.OUTLINE, 1.0)
@@ -686,7 +713,8 @@ func _draw_bat(it: Dictionary) -> void:
 func _draw_mole(it: Dictionary) -> void:
 	var p: Vector2 = it.pos
 	# Норка — тёмная дырка в полу.
-	draw_rect(Rect2(p + Vector2(-9, 0), Vector2(18, 4)), Palette.OUTLINE)
+	if not ObjectArt.draw(self, "mole_hole", p + Vector2(0, 4)):
+		draw_rect(Rect2(p + Vector2(-9, 0), Vector2(18, 4)), Palette.OUTLINE)
 	if it.state != "up":
 		return
 	var k: float = it.t / (1.4 if it.get("faint", false) else 1.6)
@@ -695,6 +723,11 @@ func _draw_mole(it: Dictionary) -> void:
 	var tilt := 0.0
 	if it.get("faint", false) and k > 0.4:
 		tilt = 0.6 * minf((k - 0.4) * 4.0, 1.0)
+	if ObjectArt.has("mole_peek"):
+		ObjectArt.draw(self, "mole_peek_faint" if it.get("faint", false) and ObjectArt.has("mole_peek_faint") else "mole_peek",
+				head + Vector2(0, 7), tilt, sin(it.t * 5.0) < 0.0)
+		draw_rect(Rect2(p + Vector2(-9, 2), Vector2(18, 6)), Palette.DIRT_DARK)
+		return
 	draw_set_transform(head, tilt)
 	draw_circle(Vector2.ZERO, 7.0, Palette.OUTLINE)
 	draw_circle(Vector2.ZERO, 6.0, Palette.MOLE)
@@ -806,6 +839,8 @@ func _check_hats() -> void:
 	hats = keep
 
 func _draw_mini_helmet(at: Vector2, s: float = 1.0) -> void:
+	if ObjectArt.draw(self, "helmet_yellow", at + Vector2(0, 1) * s, 0.0, false, Color.WHITE, s):
+		return
 	var pts := PackedVector2Array()
 	for i in 9:
 		var a := PI + PI * i / 8.0
@@ -846,6 +881,8 @@ func _draw_noblast(it: Dictionary) -> void:
 		draw_line(top + Vector2(6, 0), p + Vector2(6, -9), Palette.LAMP_WIRE, 1.0)
 	elif it.state == "down":
 		p += Vector2(0, -7)
+	if ObjectArt.draw(self, "sign_no_blast", p, it.ang):
+		return
 	draw_set_transform(p, it.ang)
 	# Белая табличка: бочка с искрой, перечёркнутая красным кругом.
 	_board(Rect2(-12, -10, 24, 20), Palette.WHITE)
@@ -857,6 +894,14 @@ func _draw_noblast(it: Dictionary) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func _draw_post(base: Vector2, h: float) -> void:
+	if ObjectArt.has("sign_post"):
+		var sz := ObjectArt.size_of("sign_post")
+		# Столбик из картинки: низ и столько верха, сколько нужно по высоте.
+		var tex := ObjectArt.texture("sign_post")
+		var hh := minf(h + 2.0, sz.y)
+		draw_texture_rect_region(tex, Rect2((base + Vector2(-floorf(sz.x / 2.0), -hh)).round(), Vector2(sz.x, hh)),
+				Rect2(Vector2(0, sz.y - hh), Vector2(sz.x, hh)))
+		return
 	draw_rect(Rect2(base + Vector2(-2, -h), Vector2(4, h)).grow(1), Palette.OUTLINE)
 	draw_rect(Rect2(base + Vector2(-2, -h), Vector2(4, h)), Palette.WOOD_DARK)
 
@@ -876,6 +921,14 @@ func _draw_exitsign(it: Dictionary) -> void:
 	var flip := dir
 	if it.state == "sulk":
 		flip = dir * cos(minf(it.t / 0.6, 1.0) * PI)   # стрелка поворачивается
+	if ObjectArt.has("sign_exit"):
+		ObjectArt.draw(self, "sign_exit", c, it.ang, flip < 0.0, Color.WHITE, 1.0)
+		if it.state == "leaving" or it.state == "sulk":
+			draw_set_transform(c, it.ang)
+			draw_line(Vector2(-3, -10), Vector2(-1, -9), Palette.OUTLINE, 1.0)
+			draw_line(Vector2(3, -10), Vector2(1, -9), Palette.OUTLINE, 1.0)
+			draw_set_transform(Vector2.ZERO)
+		return
 	draw_set_transform(c, it.ang)
 	_board(Rect2(-13, -8, 26, 16), Palette.EXIT_SIGN)
 	# Бегущий человечек и стрелка.
@@ -893,6 +946,8 @@ func _draw_exitsign(it: Dictionary) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 func _draw_gnome(at: Vector2, face: float, mug_up: bool) -> void:
+	if ObjectArt.draw(self, "gnome_cheers" if mug_up and ObjectArt.has("gnome_cheers") else "gnome", at, 0.0, face < 0.0):
+		return
 	draw_rect(Rect2(at + Vector2(-4, -10), Vector2(8, 10)).grow(1), Palette.OUTLINE)
 	draw_rect(Rect2(at + Vector2(-4, -10), Vector2(8, 10)), Palette.GNOME)
 	draw_circle(at + Vector2(0, -13), 3.5, Palette.SKIN)
@@ -905,10 +960,12 @@ func _draw_smoke(it: Dictionary) -> void:
 	var base: Vector2 = it.pos
 	_draw_post(base, 30.0)
 	var c := base + Vector2(0, -38)
-	_board(Rect2(c + Vector2(-11, -9), Vector2(22, 18)), Palette.SMOKE_SIGN)
-	# Кружка с паром.
-	draw_rect(Rect2(c + Vector2(-5, -3), Vector2(8, 8)), Palette.MUG)
-	draw_arc(c + Vector2(4, 1), 3.0, -PI / 2, PI / 2, 6, Palette.MUG, 1.5)
+	var board_art := ObjectArt.draw(self, "sign_smoke", c)
+	if not board_art:
+		_board(Rect2(c + Vector2(-11, -9), Vector2(22, 18)), Palette.SMOKE_SIGN)
+		# Кружка с паром.
+		draw_rect(Rect2(c + Vector2(-5, -3), Vector2(8, 8)), Palette.MUG)
+		draw_arc(c + Vector2(4, 1), 3.0, -PI / 2, PI / 2, 6, Palette.MUG, 1.5)
 	for i in 2:
 		var w := sin(_time * 3.0 + i) * 1.5
 		draw_line(c + Vector2(-3 + i * 4 + w, -5), c + Vector2(-3 + i * 4 - w, -8), Palette.WHITE, 1.0)
@@ -938,13 +995,18 @@ func _draw_lever(it: Dictionary) -> void:
 	var sp := base + Vector2(-12, 0)
 	_draw_post(sp, 26.0)
 	var c := sp + Vector2(0, -32)
-	_board(Rect2(c + Vector2(-10, -9), Vector2(20, 18)), Palette.WHITE)
-	draw_rect(Rect2(c + Vector2(-3, -3), Vector2(6, 7)), Palette.SKIN)
-	for i in 3:
-		draw_rect(Rect2(c + Vector2(-3 + i * 2, -6), Vector2(1.5, 4)), Palette.SKIN)
-	_no_circle(c, 8.0)
+	if not ObjectArt.draw(self, "sign_no_open", c):
+		_board(Rect2(c + Vector2(-10, -9), Vector2(20, 18)), Palette.WHITE)
+		draw_rect(Rect2(c + Vector2(-3, -3), Vector2(6, 7)), Palette.SKIN)
+		for i in 3:
+			draw_rect(Rect2(c + Vector2(-3 + i * 2, -6), Vector2(1.5, 4)), Palette.SKIN)
+		_no_circle(c, 8.0)
 	# Сам рычаг: основание на полу и ручка (оторвалась — торчит обломок).
 	var pivot := base + Vector2(4, -4)
+	if ObjectArt.has("lever"):
+		# Рычаг из картинки: дёргают — покачивается на основании; оторвали — опущен.
+		ObjectArt.draw(self, "lever_off" if it.state == "off" else "lever", base + Vector2(4, 0), it.ang * 0.25)
+		return
 	draw_rect(Rect2(base + Vector2(-2, -6), Vector2(12, 6)).grow(1), Palette.OUTLINE)
 	draw_rect(Rect2(base + Vector2(-2, -6), Vector2(12, 6)), Palette.MECHANISM)
 	var length := 18.0 if it.state != "off" else 5.0
@@ -958,6 +1020,10 @@ func _draw_lever(it: Dictionary) -> void:
 
 func _draw_safety(it: Dictionary) -> void:
 	var p: Vector2 = it.pos
+	if ObjectArt.has("poster_safety"):
+		var full: bool = it.state == "full" and not it.has("fly")
+		ObjectArt.draw(self, "poster_safety" if full else "poster_safety_empty", p)
+		return
 	var r := Rect2(p + Vector2(-13, -15), Vector2(26, 30))
 	draw_rect(r.grow(1), Palette.OUTLINE)
 	draw_rect(r, Palette.POSTER)
@@ -976,11 +1042,15 @@ func _draw_safety(it: Dictionary) -> void:
 
 func _draw_sleeper(it: Dictionary) -> void:
 	var p: Vector2 = it.pos
-	draw_rect(Rect2(p + Vector2(-14, -5), Vector2(10, 5)).grow(1), Palette.OUTLINE)
-	draw_rect(Rect2(p + Vector2(-14, -5), Vector2(10, 5)), Palette.PILLOW)
 	var turn := 1.0
 	if it.state == "grumble":
 		turn = -1.0 if it.t > 0.8 else 1.0
+	var awake: bool = it.state == "grumble" and it.t < 0.8
+	if ObjectArt.draw(self, "sleeping_mole_awake" if awake and ObjectArt.has("sleeping_mole_awake") else "sleeping_mole", p, 0.0, turn < 0.0):
+		_draw_snore(it, p)
+		return
+	draw_rect(Rect2(p + Vector2(-14, -5), Vector2(10, 5)).grow(1), Palette.OUTLINE)
+	draw_rect(Rect2(p + Vector2(-14, -5), Vector2(10, 5)), Palette.PILLOW)
 	# Тело — овал, голова на подушке.
 	draw_circle(p + Vector2(2, -6), 7.0, Palette.OUTLINE)
 	draw_circle(p + Vector2(2, -6), 6.0, Palette.MOLE)
@@ -993,6 +1063,9 @@ func _draw_sleeper(it: Dictionary) -> void:
 	else:
 		draw_line(p + Vector2(-9.5, -9), p + Vector2(-7, -9), Palette.OUTLINE, 1.0)
 	draw_rect(Rect2(p + Vector2(-5 * turn - 3, -14), Vector2(8, 3)), Palette.BUILDER_HELMET)   # каска набок
+	_draw_snore(it, p)
+
+func _draw_snore(it: Dictionary, p: Vector2) -> void:
 	# «z» поднимаются (храп — большой пузырь).
 	var z := fmod(_time * 0.5, 1.0)
 	var col := Palette.WHITE
@@ -1009,10 +1082,11 @@ func _draw_coffee(it: Dictionary) -> void:
 	var b: Vector2 = it.pos
 	var shake := sin(_time * 50.0) * 1.5 if it.state == "fountain" else 0.0
 	var body := Rect2(b + Vector2(-13 + shake, -38), Vector2(26, 38))
-	draw_rect(body.grow(1.5), Palette.OUTLINE)
-	draw_rect(body, Palette.STONE.lightened(0.25))
-	draw_rect(Rect2(body.position + Vector2(4, 4), Vector2(18, 8)), Palette.COFFEE if it.state != "repair" else Palette.NO_BLAST)
-	draw_rect(Rect2(body.position + Vector2(10, 14), Vector2(6, 5)), Palette.OUTLINE)   # носик
+	if not ObjectArt.draw(self, "coffee_machine_repair" if it.state == "repair" and ObjectArt.has("coffee_machine_repair") else "coffee_machine", b + Vector2(shake, 0)):
+		draw_rect(body.grow(1.5), Palette.OUTLINE)
+		draw_rect(body, Palette.STONE.lightened(0.25))
+		draw_rect(Rect2(body.position + Vector2(4, 4), Vector2(18, 8)), Palette.COFFEE if it.state != "repair" else Palette.NO_BLAST)
+		draw_rect(Rect2(body.position + Vector2(10, 14), Vector2(6, 5)), Palette.OUTLINE)   # носик
 	if it.state == "brew":
 		var cup := b + Vector2(0, -8)
 		draw_rect(Rect2(cup - Vector2(5, 4), Vector2(10, 8)).grow(1), Palette.OUTLINE)

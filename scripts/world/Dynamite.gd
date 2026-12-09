@@ -95,6 +95,10 @@ func _draw() -> void:
 	draw_arc(Vector2.ZERO, radius * (1.0 - k), 0.0, TAU, 40, Color(1.0, 0.8, 0.3, 0.35), 1.0)
 	# Сама шашка: красная палочка с фитилём.
 	draw_set_transform(Vector2.ZERO, 0.0)
+	if ObjectArt.draw(self, "dynamite", Vector2.ZERO):
+		var tip := Vector2(ObjectArt.size_of("dynamite").x / 2.0 - 1.0, -ObjectArt.size_of("dynamite").y / 2.0 + 1.0)
+		draw_circle(tip + Vector2(randf_range(-1, 1), randf_range(-1, 1)), 2.0 if on else 1.3, Color("ffd66b"))
+		return
 	draw_rect(Rect2(-8, -4, 16, 8), Palette.OUTLINE)
 	draw_rect(Rect2(-7, -3, 14, 6), Color("c8342b"))
 	draw_rect(Rect2(-7, -3, 14, 2), Color("e85a4a"))

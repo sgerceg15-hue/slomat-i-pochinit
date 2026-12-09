@@ -303,6 +303,11 @@ func _draw_boulder(b: Dictionary) -> void:
 		_rock(Vector2(b.x, b.y - hw * 0.6), hw * 0.9, Palette.STONE.darkened(0.1))
 
 func _rock(c: Vector2, r: float, col: Color) -> void:
+	var sz := ObjectArt.size_of("boulder")
+	if sz != Vector2.ZERO:
+		var k := r * 2.0 / maxf(sz.x, 1.0)
+		ObjectArt.draw(self, "boulder", c, 0.0, false, Color.WHITE.lerp(col, 0.0), k)
+		return
 	var pts := PackedVector2Array()
 	for k in 8:
 		var a := TAU * k / 8.0
@@ -333,9 +338,12 @@ func _draw_boss() -> void:
 	var shake := sin(_time * 40.0) * 2.0 if st == "windup" else 0.0
 	_draw_body(p + Vector2(shake, sink * 44.0), 1.0, st == "dizzy" or st == "trapped")
 	# Жизни.
+	var head_y := -78.0
+	if ObjectArt.has("boss_idle"):
+		head_y = -ObjectArt.size_of("boss_idle").y - 6.0
 	for i in int(logic.cfg.hp):
 		var hp_col := Palette.BOSS_HELMET if i < int(logic.boss.hp) else Palette.BG_MID
-		draw_rect(Rect2(p + Vector2(-16 + i * 12, -78), Vector2(9, 5)), hp_col)
+		draw_rect(Rect2(p + Vector2(-16 + i * 12, head_y), Vector2(9, 5)), hp_col)
 	if st == "dizzy" or st == "trapped":
 		for k in 3:
 			var a := _time * 5.0 + k * TAU / 3.0
@@ -347,6 +355,9 @@ func _draw_boss() -> void:
 
 func _draw_body(p: Vector2, s: float, dazed: bool) -> void:
 	var dir := float(logic.boss.dir)
+	if ObjectArt.has("boss_idle"):
+		_draw_body_art(p, dir, dazed)
+		return
 	var col := Palette.WHITE if _flash > 0.0 and fmod(_time, 0.1) < 0.05 else Palette.BOSS_FUR
 	var body := PackedVector2Array()
 	for k in 16:
@@ -372,3 +383,36 @@ func _draw_body(p: Vector2, s: float, dazed: bool) -> void:
 	var cb := p + Vector2(-dir * 18.0 - 7.0, -30.0)
 	draw_rect(Rect2(cb, Vector2(14, 18)), Palette.BOSS_CLIPBOARD)
 	draw_rect(Rect2(cb + Vector2(2, 3), Vector2(10, 13)), Palette.WHITE)
+
+## Арт PixelLab: анимация по состоянию боя. Вспышка от удара — белым.
+func _draw_body_art(p: Vector2, dir: float, dazed: bool) -> void:
+	var st := logic.state()
+	var anim := "boss_idle"
+	var once := false
+	match st:
+		"prowl", "walk", "intro":
+			anim = "boss_walk"
+		"charge", "escape":
+			anim = "boss_charge"
+		"windup":
+			anim = "boss_windup"
+		"dizzy", "trapped":
+			anim = "boss_dizzy"
+		"hurt":
+			anim = "boss_hurt"
+			once = true
+		"dig", "emerge":
+			anim = "boss_dig"
+			once = true
+		"stomp":
+			anim = "boss_stomp"
+			once = true
+	if dazed and ObjectArt.has("boss_dizzy"):
+		anim = "boss_dizzy"
+	if not ObjectArt.has(anim):
+		anim = "boss_idle"
+	var t: float = float(logic.boss.t) if once else _time
+	if st == "emerge":
+		t = 0.0
+	var mod := Color(3, 3, 3) if _flash > 0.0 and fmod(_time, 0.1) < 0.05 else Color.WHITE
+	ObjectArt.draw_anim(self, anim, t, p, 0.0, dir < 0.0, mod)
