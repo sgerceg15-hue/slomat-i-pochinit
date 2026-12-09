@@ -71,6 +71,8 @@ const FUTURE_SYMBOLS := "BTCEKASP=^GRH$LphcbmD~nekvuzFYWgsfjxQNUJ%*0y"
 @export_file("*.tmj", "*.txt") var level_path := "res://levels/test_r00.tmj"
 
 var tile_layer: TileMapLayer
+## Рисунок блоков (тайлсет art/tiles/): tile_layer остаётся для столкновений.
+var block_art: BlockArt
 var size_tiles := Vector2i.ZERO
 ## Стартовые точки в пикселях (точка у ног героя, на полу клетки).
 var spawns := {}
@@ -146,6 +148,8 @@ func _finish_load() -> void:
 	for sym in markers:
 		markers[sym].sort_custom(func(a, b): return a.y < b.y or (a.y == b.y and a.x < b.x))
 	_protect_key_floors()
+	if block_art:
+		block_art.rebuild()
 	queue_redraw()
 	level_loaded.emit()
 
@@ -420,6 +424,8 @@ func remove_cell(cell: Vector2i) -> void:
 	cells.erase(cell)
 	damage_hp.erase(cell)
 	tile_layer.erase_cell(cell)
+	if block_art:
+		block_art.refresh_around(cell)
 	revision += 1
 
 ## Ставит целый блок типа type_name (например, "dirt") в клетку.
@@ -435,6 +441,8 @@ func set_block(cell: Vector2i, type_name: String, by_heroes: bool = false) -> vo
 		built.erase(cell)
 	damage_hp.erase(cell)
 	tile_layer.set_cell(cell, 0, Vector2i(_atlas_index[ch], 0))
+	if block_art:
+		block_art.refresh_around(cell)
 	revision += 1
 
 func _clear() -> void:
@@ -450,6 +458,9 @@ func _clear() -> void:
 	if tile_layer:
 		tile_layer.queue_free()
 		tile_layer = null
+	if block_art:
+		block_art.queue_free()
+		block_art = null
 
 ## Создаёт слой тайлов и набор тайлов из процедурных заглушек.
 func _build_layer() -> void:
@@ -483,6 +494,14 @@ func _build_layer() -> void:
 	tile_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(tile_layer)
 	move_child(tile_layer, 0)  # трещины и прочие слои уровня рисуются поверх
+	# Настоящий арт блоков. Если атласы на месте, заглушки становятся невидимыми
+	# (слой с заглушками остаётся: на нём столкновения).
+	if BlockArt.material_texture("bedrock") != null:
+		block_art = BlockArt.new()
+		block_art.setup(self)
+		add_child(block_art)
+		move_child(block_art, 1)
+		tile_layer.self_modulate = Color(1, 1, 1, 0)
 
 func _load_meta(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
