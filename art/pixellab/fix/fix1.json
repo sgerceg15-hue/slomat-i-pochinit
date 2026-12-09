@@ -341,6 +341,197 @@
    ],
    "generations": 8,
    "sheet": "art/pixellab/fix/sheet_enemies.png"
+  },
+  "C_heroes": {
+   "calls": [
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_walk_try1",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_walk_f002_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/walk/east/frame_002.png), uploaded as upload:92ecbffa-04b5-44cf-a3e8-0547326895c5"
+     },
+     "description": "walking forward at a calm pace, a seamless walk cycle; the front hand holds the hammer out in front of the body at chest height, the grey hammer head always sticks out in front of the body and never overlaps the torso, the arm with the hammer barely swings; the rolled blueprint stays under the other arm the whole time",
+     "animation_group_id": "d3723b00-90c3-44e2-bf51-b545c869a262",
+     "job_id": "20b5f1f1-298b-47af-aa10-577ead8a42aa",
+     "canvas": "64x84",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_walk/try1/",
+     "verdict": "BEST walk: grey hammer head sticks out in front of the body in all 9 frames, never merges with the torso; blueprint visible in every frame (moves from the hip to behind the back from frame 3); calm even cycle"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_walk_try2",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_walk_f002_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/walk/east/frame_002.png), uploaded as upload:92ecbffa-04b5-44cf-a3e8-0547326895c5"
+     },
+     "description": "walking forward at a calm pace, a seamless walk cycle; the front hand holds the hammer out in front of the body at chest height, the grey hammer head always sticks out in front of the body and never overlaps the torso, the arm with the hammer barely swings; the rolled blueprint stays under the other arm the whole time.",
+     "animation_group_id": "7b0d2b82-7caf-4773-af35-bcde92202046",
+     "job_id": "58955b11-9e48-4f36-99fc-295f7092239f",
+     "canvas": "64x84",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_walk/try2/",
+     "verdict": "almost identical to try1; hammer and blueprint in every frame; hammer head a bit closer to the hand in frames 5-7",
+     "note": "identical text to try1 plus a final full stop: PixelLab returns the existing clip for an identical request"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_run_try1",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_walk_f002_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/walk/east/frame_002.png), uploaded as upload:92ecbffa-04b5-44cf-a3e8-0547326895c5"
+     },
+     "description": "running forward fast, leaning forward, a seamless run cycle; the front hand holds the hammer out in front of the body at chest height, the grey hammer head always sticks out in front of the body and never overlaps the torso, the arm with the hammer barely swings; the rolled blueprint stays under the other arm the whole time",
+     "animation_group_id": "4f8cb8c1-bc46-4f48-9c14-ba6908b56ccc",
+     "job_id": "9fedd839-0822-4c84-8ed7-f0af3c7db825",
+     "canvas": "64x84",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_run/try1/",
+     "verdict": "hammer + blueprint in all frames, but it is a walk, not a run: no lean, no flight phase; headlamp turns blue in frames 3-6"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_run_try2",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_walk_f002_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/walk/east/frame_002.png), uploaded as upload:92ecbffa-04b5-44cf-a3e8-0547326895c5"
+     },
+     "description": "running forward fast, leaning forward, a seamless run cycle; the front hand holds the hammer out in front of the body at chest height, the grey hammer head always sticks out in front of the body and never overlaps the torso, the arm with the hammer barely swings; the rolled blueprint stays under the other arm the whole time.",
+     "animation_group_id": "e4370bd9-27ac-44a8-b700-44ffac215116",
+     "job_id": "459d06b3-f3fe-4e27-afab-089261f0f7fd",
+     "canvas": "64x84",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_run/try2/",
+     "verdict": "BEST of the two runs only by a little: hammer + blueprint in all frames, slightly longer steps, but still reads as a brisk walk, no forward lean",
+     "note": "identical text to try1 plus a final full stop: PixelLab returns the existing clip for an identical request"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_throw_try1",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_throw_f000_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/throw/east/frame_000.png), upload:3228cca3-7cfb-4280-a007-2439671785f9"
+     },
+     "description": "throwing a single red dynamite stick forward with the free hand: winds up, throws it overhand and lets go, the stick flies away, the hand ends empty, returns to standing; the other hand keeps holding the hammer the whole time; the rolled white blueprint stays clamped under the arm and visible in every frame",
+     "animation_group_id": "ff0a83d0-7d2f-4c93-8f1d-563fae955a42",
+     "job_id": "00453e62-5ae5-4981-bea1-11b51694b904",
+     "canvas": "92x84",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_throw/try1/",
+     "verdict": "FAIL: the stick is held up in front in frames 3-7 and never released (it just disappears in frame 8); white stray blobs in frames 2-3; hammer head small and half-hidden at the hip in frames 3-7; blueprint visible in all frames"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_throw_try2",
+      "custom_start_frame": "art/pixellab/fix/_start/gvozdev_throw_f000_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/throw/east/frame_000.png), upload:3228cca3-7cfb-4280-a007-2439671785f9"
+     },
+     "description": "throwing a single red dynamite stick forward with the free hand: winds up, throws it overhand and lets go, the stick flies away, the hand ends empty, returns to standing; the other hand keeps holding the hammer the whole time; the rolled white blueprint stays clamped under the arm and visible in every frame.",
+     "animation_group_id": "b0d0fa03-63c1-439e-80bd-d1dcc6d5ebc7",
+     "job_id": "f4ad7a64-f030-47b2-acf6-10fe6afe5178",
+     "canvas": "92x92",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/gvozdev_throw/try2/",
+     "verdict": "BEST throw: wind-up behind the head (1-2), stick forward (3-4), let go in frame 5 and flies off top-right as a few red pixels (5-7), hand empty 5-8; blueprint visible in every frame; BUT the hammer is only a small grey bit at the hip in frames 3-7 (not clearly in hand) and there are stray red trail pixels",
+     "note": "identical text to try1 plus a final full stop: PixelLab returns the existing clip for an identical request"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "6be166c3-7262-4e89-a370-93812656ccad",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_throw_try1",
+      "custom_start_frame": "art/pixellab/fix/_start/bahlan_throw_f000_64.png (64x64 crop of art/pixellab/bahlan/v5/animations/throw/east/frame_000.png; the original v5 start crop was not saved, this is the same pose), upload:03addffd-6e84-44ae-8e23-7cc5d747bc24"
+     },
+     "description": "throwing a single red dynamite stick forward: winds up the arm behind the head, throws it overhand forward and LETS GO, the stick leaves the hand and flies out of the picture; at the end the throwing hand is open and EMPTY, no stick in it; the other hand keeps holding the pickaxe low in front the whole time, the pickaxe head always visible",
+     "animation_group_id": "b8893596-7dbb-4fe1-8732-2cd294082a93",
+     "job_id": "ff0c4aa3-05b8-4cc7-8eb3-f029c6276962",
+     "canvas": "76x88",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/bahlan_throw/try1/",
+     "verdict": "FAIL: no real wind-up, the stick is pushed forward in frames 6-8 and is still in the hand at the end (not released); pickaxe visible in all frames"
+    },
+    {
+     "tool": "animate_character",
+     "params": {
+      "character_id": "6be166c3-7262-4e89-a370-93812656ccad",
+      "mode": "v3",
+      "directions": [
+       "east"
+      ],
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "animation_name": "fix_throw_try2",
+      "custom_start_frame": "art/pixellab/fix/_start/bahlan_throw_f000_64.png (64x64 crop of art/pixellab/bahlan/v5/animations/throw/east/frame_000.png; the original v5 start crop was not saved, this is the same pose), upload:03addffd-6e84-44ae-8e23-7cc5d747bc24"
+     },
+     "description": "throwing a single red dynamite stick forward: winds up the arm behind the head, throws it overhand forward and LETS GO, the stick leaves the hand and flies out of the picture; at the end the throwing hand is open and EMPTY, no stick in it; the other hand keeps holding the pickaxe low in front the whole time, the pickaxe head always visible.",
+     "animation_group_id": "6eb9a098-08e3-4b2c-9ade-3c7fa532f6d8",
+     "job_id": "a306eaf4-29d7-4033-9587-037533acfff3",
+     "canvas": "84x88",
+     "frames": 9,
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/bahlan_throw/try2/",
+     "verdict": "BEST Bahlan throw: arm comes up and forward, the stick leaves the hand in frame 6 (flies off as a few pixels), hand ends EMPTY in 7-8; pickaxe head visible in all 9 frames; weak: wind-up is small (not behind the head) and the red stick itself is hard to read (a few orange pixels)",
+     "note": "identical text to try1 plus a final full stop: PixelLab returns the existing clip for an identical request"
+    }
+   ],
+   "generations": 8,
+   "sheet": "art/pixellab/fix/sheet_heroes.png"
   }
+ },
+ "generations_total": 26,
+ "balance_after": {
+  "generations_remaining": 1662,
+  "credits_usd": 0.27
  }
 }
