@@ -100,18 +100,66 @@
       "style_image": "art/pixellab/enemies_trial/foreman_a/east.png (uploaded, usage: art style of the game)",
       "generations_charged": 6,
       "description": "Flying Auditor, a small dark purple cartoon bat accountant with round glasses, flying with wings spread wide, no legs visible, holding a small wooden abacus with colourful beads. + style suffix (soft, not saturated, not pinkish)"
+    },
+    {
+      "name": "auditor_e",
+      "object_id": "7fc68d3b-4e06-4df6-9e52-7784e890e803",
+      "folder": "art/pixellab/enemies_trial/auditor_e/",
+      "tool": "create_map_object",
+      "view": "side",
+      "outline": "selective outline",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "width": 48,
+      "height": 48,
+      "generations_charged": 1,
+      "description": "a small dark purple cartoon bat accountant flying, seen from the front, both wings spread wide open to the sides, big round glasses, holding a small wooden abacus with colourful beads in front of its belly, comedic and nervous + style suffix (… Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.)",
+      "note": "an object, not a character: a single front-facing image (saved as east.png), no rotations"
+    },
+    {
+      "name": "auditor_f",
+      "object_id": "1bfdcfea-0ff5-48b8-bf1a-3ec26ae7ddc1",
+      "folder": "art/pixellab/enemies_trial/auditor_f/",
+      "tool": "create_map_object",
+      "view": "side",
+      "outline": "selective outline",
+      "shading": "basic shading",
+      "detail": "medium detail",
+      "width": 48,
+      "height": 48,
+      "generations_charged": 1,
+      "description": "a small dark purple cartoon bat accountant flying, seen from the front, both wings spread wide open to the sides, big round glasses, holding a small wooden abacus with colourful beads in front of its belly, comedic and nervous + style suffix (… Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.)",
+      "note": "an object, not a character: a single front-facing image (saved as east.png), no rotations"
     }
   ],
-  "generations_charged_total": 26,
-  "files": "each folder holds its rotations (a/b: 8, c/d: east+west); sheet_east.png = all eight east images x3 on #2e2a33",
+  "generations_charged_total": 29,
+  "files": "a/b: 8 rotations, c/d: east+west, e/f: one front image saved as east.png; sheet_east.png = all ten x3 on #2e2a33",
   "notes": [
     "auditor: v3 draws every text character as a two-legged humanoid, so the bat stands on legs instead of flying; for a real flying bat use create_character_pro_flash(template_id='custom') or create_image_* + rotate",
     "foreman: the red tie is barely visible in east view",
-    "auditor_c/d (step 3): no legs any more and the style matches foreman_a, but the wings are folded against the body in the side view, not spread wide; the abacus is small. Files: east.png + west.png only (n_directions=2)"
+    "auditor_c/d (step 3): no legs any more and the style matches foreman_a, but the wings are folded against the body in the side view, not spread wide; the abacus is small. Files: east.png + west.png only (n_directions=2)",
+    "auditor_e/f (step 3): flying from the front with wings spread, glasses and abacus - reads as flying. e = calm dark purple (chosen for the animation); f has pinkish-magenta wings, against the 'not pinkish' rule"
   ],
   "balance": {
     "before_step": 1923,
     "after_step": 1897,
     "spent_this_step": 26
-  }
+  },
+  "animations": [
+    {
+      "name": "auditor_fly_anim",
+      "source": "auditor_e",
+      "object_id": "7fc68d3b-4e06-4df6-9e52-7784e890e803",
+      "animation_group_id": "4b0c799f-130c-464c-bf44-fb316bf302d4",
+      "tool": "animate_object",
+      "mode": "v3",
+      "frame_count": 8,
+      "frames_stored": 9,
+      "description": "flapping wings, hovering in place, seamless loop",
+      "generations_charged": 1,
+      "folder": "art/pixellab/enemies_trial/auditor_fly_anim/",
+      "frames_note": "frame_000 = base image; loop frames 001-008; sheet.png = strip x4",
+      "verdict": "good: wings flap, glasses and abacus stay in every frame; wing tips touch the 48 px canvas edge in frames 000, 001, 008"
+    }
+  ]
 }
