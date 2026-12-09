@@ -232,6 +232,10 @@ func _draw_door(c: Vector2i, glint: float) -> void:
 
 ## Значок «секрет» (сундучок с блеском) — для HUD и отчёта. lit — найден.
 static func draw_icon(ci: CanvasItem, at: Vector2, s: float, lit: bool, t: float = 0.0) -> void:
+	if ObjectArt.draw(ci, "secret_chest" if lit else "secret_chest_dim", at + Vector2(0, 6) * s, 0.0, false, Color.WHITE, s):
+		if lit and fmod(t, 2.0) < 0.3:
+			ci.draw_line(at + Vector2(5, -10) * s, at + Vector2(9, -14) * s, Palette.WHITE, 1.0)
+		return
 	var col := Palette.SECRET_GLINT if lit else Color(0.3, 0.3, 0.35)
 	var body := Rect2(at + Vector2(-7, -3) * s, Vector2(14, 9) * s)
 	ci.draw_rect(body.grow(1), Palette.OUTLINE)

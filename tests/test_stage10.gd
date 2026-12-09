@@ -294,8 +294,8 @@ func _test_room1_secret() -> void:
 	var spawn := level.get_spawn("@")
 	check(flow.checkpoints.size() >= 1 and absf(flow.checkpoints[0].pos.x - spawn.x) < 5 * T, "флажок у старта")
 	check((main.get_node("Crates") as SupplyCrates).crates.size() >= 1, "аварийный ящик у старта")
-	check(background.layers.size() == 3 and background.kind == "upper_adits" and background.art_layers == 0,
-		"параллакс-фон верхних штолен: 3 слоя (пока заглушки)")
+	check(background.layers.size() == 3 and background.kind == "upper_adits" and background.art_layers == 3,
+		"параллакс-фон верхних штолен: 3 слоя (арт PixelLab)")
 	var scales: Array = background.layers.map(func(l): return l.scroll_scale.x)
 	check(scales[0] < scales[1] and scales[1] < scales[2] and scales[2] < 1.0, "дальний слой движется медленнее ближнего (%s)" % str(scales))
 	check(secrets.total() == 1 and secrets.is_hidden(0) and hud.secrets_text() == "0/1", "один тайник, он спрятан; в HUD 0/1")

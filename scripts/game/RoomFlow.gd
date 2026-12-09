@@ -205,6 +205,13 @@ func _draw() -> void:
 
 func _draw_checkpoint(cp: Dictionary) -> void:
 	var base: Vector2 = cp.pos
+	if ObjectArt.has("checkpoint_pole"):
+		ObjectArt.draw(self, "checkpoint_pole", base)
+		var k0 := clampf(cp.t / 0.4, 0.0, 1.0) if cp.raised else 0.0
+		var fy0 := lerpf(-14.0, -42.0, k0 * k0 * (3.0 - 2.0 * k0)) if cp.raised else -14.0
+		var wave := 1.0 + 0.08 * sin(_time * 6.0) if cp.raised else 1.0
+		ObjectArt.draw_scaled(self, "flag_up" if cp.raised else "flag_down", base + Vector2(1, fy0), Vector2(wave, 1.0))
+		return
 	draw_rect(Rect2(base + Vector2(-7, -3), Vector2(14, 3)), Palette.MECHANISM_DARK)
 	draw_rect(Rect2(base + Vector2(-1.5, -44), Vector2(3, 41)).grow(1), Palette.OUTLINE)
 	draw_rect(Rect2(base + Vector2(-1.5, -44), Vector2(3, 41)), Palette.WHITE.darkened(0.2))

@@ -1,0 +1,12 @@
+{
+  "asset": "backgrounds_draft",
+  "date": "2026-12-09",
+  "tool": "create_image_pixen",
+  "params": { "width": 640, "height": 360, "view": "side", "no_background": false },
+  "description": "background wall of an old cozy mine: dark brown-grey rock wall far away with dark tunnel openings, faint wooden support frames, very muted and dark so characters in front read well, no characters, no text. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+  "images": [
+    { "file": "draft/upper_adits_far_1.png", "seed": 1, "job_id": "76fdc2aa-005b-4706-a7e2-e3d668741329", "generations": 1 },
+    { "file": "draft/upper_adits_far_2.png", "seed": 2, "job_id": "5b99d536-762a-4f61-988e-f644af257b3f", "generations": 1 }
+  ],
+  "verdict": "both came out as a busy masonry brick wall (castle-like) rather than a rough rock wall, and too light/contrasty to sit behind characters; seed 2 is slightly darker and adds ladders. Usable only after darkening/blurring, or regenerate with create_image_pro + a style image."
+}

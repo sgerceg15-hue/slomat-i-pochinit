@@ -707,6 +707,9 @@ func _draw_foreman(e: Dictionary) -> void:
 	var run: bool = e.state == "run"
 	var bob := absf(sin(_time * 16.0)) * 2.0 if run else 0.0
 	var origin := p + Vector2(0, sink - bob)
+	if ObjectArt.has("foreman_idle"):
+		_draw_foreman_art(e, origin, f)
+		return
 	draw_set_transform(origin, float(e.rot))
 	# Ножки.
 	if sink < MOLE_H * 0.6:
@@ -770,6 +773,42 @@ func _draw_foreman(e: Dictionary) -> void:
 		draw_rect(Rect2(st + Vector2(-2, -4), Vector2(4, 5)), Palette.STAMP_HANDLE)
 		draw_rect(Rect2(st + Vector2(-3, 1), Vector2(6, 2)), Palette.STAMP_RED)
 
+## Арт PixelLab: анимация по состоянию; значки над головой — как у заглушки.
+func _draw_foreman_art(e: Dictionary, origin: Vector2, f: float) -> void:
+	var anim := "foreman_idle"
+	match String(e.state):
+		"run":
+			anim = "foreman_run"
+		"serve":
+			anim = "foreman_serve"
+		"dazed", "blasted", "trapped":
+			anim = "foreman_dazed"
+		"dig", "emerge":
+			anim = "foreman_dig"
+	if not ObjectArt.has(anim):
+		anim = "foreman_idle"
+	var t: float = e.t if anim in ["foreman_serve", "foreman_dig"] else _time
+	if e.state == "emerge":
+		t = 0.0
+	ObjectArt.draw_anim(self, anim, t, origin, float(e.rot), f < 0.0)
+	if e.bandage:
+		draw_line(origin + Vector2(3, -27), origin + Vector2(9, -21), Palette.PAPER, 3.0)
+		draw_line(origin + Vector2(9, -27), origin + Vector2(3, -21), Palette.PAPER, 3.0)
+	var top := origin + Vector2(0, -44.0)
+	if e.state == "alarm":
+		_draw_mark(top, "!")
+	elif e.state == "dazed":
+		for i in 3:
+			var a := _time * 5.0 + TAU * i / 3.0
+			draw_circle(top + Vector2(cos(a) * 10.0, sin(a) * 3.0 + 8.0), 2.0, Palette.COIN)
+	elif e.state == "run" and e.goal == "home":
+		draw_circle(top + Vector2(-f * 8.0, 10.0), 2.0, Palette.TEAR)
+	elif e.state == "office":
+		var k := absf(sin(_time * 2.5))
+		var st: Vector2 = e.home + Vector2(-20 if e.face > 0 else 20, -24.0 - 6.0 * k)
+		draw_rect(Rect2(st + Vector2(-2, -4), Vector2(4, 5)), Palette.STAMP_HANDLE)
+		draw_rect(Rect2(st + Vector2(-3, 1), Vector2(6, 2)), Palette.STAMP_RED)
+
 func _draw_form(at: Vector2, s: float, pages: int) -> void:
 	for i in range(pages - 1, -1, -1):
 		var o := at + Vector2(i * 1.5, -i * 1.5) * s
@@ -789,6 +828,28 @@ func _draw_mark(at: Vector2, txt: String) -> void:
 func _draw_auditor(e: Dictionary) -> void:
 	var p: Vector2 = e.pos
 	var limp: bool = e.state in ["fall", "drop", "dazed", "blasted"]
+	if ObjectArt.has("auditor_fly"):
+		var anim := "auditor_fly"
+		if limp and ObjectArt.has("auditor_fall"):
+			anim = "auditor_fall"
+		elif e.state == "count" and ObjectArt.has("auditor_count"):
+			anim = "auditor_count"
+		ObjectArt.draw_anim(self, anim, e.t if limp else _time, p, float(e.rot), false)
+		if e.state == "broken":
+			draw_rect(Rect2(p + Vector2(-13, 9), Vector2(9, 11)), Palette.WOOD)
+			draw_rect(Rect2(p + Vector2(4, 11), Vector2(9, 9)), Palette.WOOD)
+		elif e.state == "count":
+			var heat := clampf(float(e.tally) / float(e.cfg.break_at), 0.0, 1.0)
+			if heat > 0.35:
+				draw_circle(p + Vector2(9, -7 + fmod(_time * 20.0, 6.0)), 1.6, Palette.TEAR)
+			if heat > 0.7:
+				for i in 2:
+					draw_circle(p + Vector2(-6 + i * 12, 5 - fmod(_time * 25.0 + i * 7.0, 14.0)), 2.5, Palette.DUST)
+		if e.state == "dazed":
+			for i in 3:
+				var a := _time * 5.0 + TAU * i / 3.0
+				draw_circle(p + Vector2(cos(a) * 11.0, -12.0 + sin(a) * 3.0), 2.0, Palette.COIN)
+		return
 	draw_set_transform(p, float(e.rot))
 	# Крылья: машут, а в обмороке висят.
 	var flap := sin(_time * (22.0 if e.state == "count" else 12.0)) * 6.0 if not limp else 5.0

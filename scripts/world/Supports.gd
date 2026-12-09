@@ -51,6 +51,8 @@ const TILE_LADDER_TOP := Vector2i(2, 0)
 const TILE_FRAGILE := Vector2i(3, 0)
 const TILE_ROTTEN := Vector2i(4, 0)
 const TILE_MUSHROOM := Vector2i(5, 0)
+## Картинки построек (арт): клетки 32×32 в ряд, порядок как TILE_* выше.
+const BUILD_ART := "res://art/objects/build_tiles.png"
 
 var level: LevelLoader
 ## Счётчик изменений (для StabilitySystem).
@@ -357,6 +359,17 @@ func _build_layer() -> void:
 	_paint_plank(img, T * 3, Palette.WOOD.lightened(0.25), Palette.WOOD)
 	_paint_rotten(img, T * 4)
 	_paint_mushroom(img, T * 5)
+	# Арт PixelLab: полоса 6 клеток (мост, лестница, верх лестницы, хрупкая доска, гнилой мост, гриб).
+	if ResourceLoader.exists(BUILD_ART) and not ObjectArt.disabled:
+		var art: Image = (load(BUILD_ART) as Texture2D).get_image()
+		if art.get_width() >= T * 6 and art.get_height() >= T:
+			art.convert(Image.FORMAT_RGBA8)
+			# Пустая клетка в арте — остаётся заглушка.
+			for i in 6:
+				var cell := art.get_region(Rect2i(i * T, 0, T, T))
+				if not cell.is_invisible():
+					img.fill_rect(Rect2i(i * T, 0, T, T), Color(0, 0, 0, 0))
+					img.blit_rect(cell, Rect2i(0, 0, T, T), Vector2i(i * T, 0))
 	var ts := TileSet.new()
 	ts.tile_size = Vector2i(T, T)
 	ts.add_physics_layer()
@@ -454,6 +467,28 @@ static func _paint_ladder(img: Image, x0: int, top: bool) -> void:
 			img.set_pixel(x0 + x, 0, Palette.WOOD.lightened(0.2))
 			img.set_pixel(x0 + x, 1, Palette.WOOD)
 
+## Крепь из картинок: стойка повторяется по высоте, сверху перекладина, снизу подпятник.
+func _draw_prop_art(p: Dictionary, x: float, y0: float, y1: float, creaking: bool) -> void:
+	var mod := Color.WHITE
+	if creaking:
+		mod = Color.WHITE.lerp(Color(1.4, 0.55, 0.5), 0.5 + 0.5 * sin(_time * 20.0))
+	var post := ObjectArt.texture("prop_post")
+	var pw := float(post.get_width())
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	draw_texture_rect(post, Rect2(Vector2(roundf(x - pw / 2.0), y1), Vector2(pw, y0 - y1)), true, mod)
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_PARENT_NODE
+	ObjectArt.draw(self, "prop_beam", Vector2(x, y1), 0.0, false, mod)
+	ObjectArt.draw(self, "prop_foot", Vector2(x, y0), 0.0, false, mod)
+	var k := clampf(p.age / 0.4, 0.0, 1.0)
+	var hy := lerpf(y1 - 20.0, y1 + 10.0, k)
+	if not ObjectArt.draw(self, "helmet_yellow", Vector2(x, hy + 7)):
+		draw_rect(Rect2(x - 7, hy, 14, 6), Palette.BUILDER_HELMET)
+		draw_rect(Rect2(x - 9, hy + 5, 18, 2), Palette.BUILDER_HELMET.darkened(0.3))
+	if creaking:
+		for i in 3:
+			var ph := fmod(_time * 1.8 + i * 0.33, 1.0)
+			draw_circle(Vector2(x + (i - 1) * 9, y1 + 16 + ph * 22), 2.0, Color(0.6, 0.85, 1.0, 1.0 - ph))
+
 ## Крепи рисуются поверх тайлов: стойка, перекладина и маленькая каска
 ## (гэг из GDD 7J: «крепь надевает каску»). При перегрузке краснеет, трясётся
 ## и «потеет» каплями.
@@ -470,6 +505,9 @@ func _draw() -> void:
 		var wood := Palette.WOOD
 		if creaking:
 			wood = wood.lerp(Color("d23c32"), 0.5 + 0.5 * sin(_time * 20.0))
+		if ObjectArt.has("prop_post"):
+			_draw_prop_art(p, x + jitter, y0, y1, creaking)
+			continue
 		# Стойка.
 		draw_rect(Rect2(x - 5 + jitter, y1, 10, y0 - y1).grow(1), Palette.OUTLINE)
 		draw_rect(Rect2(x - 5 + jitter, y1, 10, y0 - y1), wood)

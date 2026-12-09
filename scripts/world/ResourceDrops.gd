@@ -120,6 +120,8 @@ func _draw() -> void:
 
 ## Значок ресурса (его же рисует HUD): бревно, камень или шашка.
 static func draw_icon(ci: CanvasItem, kind: String, at: Vector2, s: float = 1.0) -> void:
+	if ObjectArt.draw(ci, "res_" + kind, at, 0.0, false, Color.WHITE, s):
+		return
 	match kind:
 		"wood":
 			var r := Rect2(at + Vector2(-7, -4) * s, Vector2(14, 8) * s)

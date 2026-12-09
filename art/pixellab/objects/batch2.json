@@ -1,0 +1,1022 @@
+{
+  "asset": "objects_batch2",
+  "date": "2026-12-09",
+  "style": "a (selective outline + basic shading, medium detail, view side)",
+  "style_suffix": " Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+  "section_B_note": "create_image_pixflux refuses canvases under 1024 px of area (16x16 returned 'too small', not charged), so 17 of the 20 small icons were made with the brief's fallback create_map_object 32x32 (checkpoint_pole 32x48); gas, fuse and cave_in are pixflux 32x32. Raw files are as PixelLab returned them; downscale to the requested size in a later step.",
+  "objects": [
+    {
+      "name": "supply_crate",
+      "file": "raw/supply_crate.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "988f258e-7d56-4f58-8a10-dda3f4ff1f68",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a sturdy brick-red wooden emergency supply crate with darker wooden edge boards and one big clean simple white plus sign painted on the front, closed flat lid Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "supply_box",
+      "file": "raw/supply_box.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "fe3a048c-4e1e-48e8-9fd3-b89c4c97ac0b",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a plain light-brown wooden supply box with nailed planks and a rope handle Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "plunger",
+      "file": "raw/plunger.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "53eb388b-8df6-4f7e-ae87-da5c3444fca0",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a dynamite detonator: small dark-red wooden box with a steel rod sticking straight up out of the top and a big wooden T-shaped handle on the rod, the T handle large and clearly visible Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "T handle visible but small; box and handle came out pinkish-magenta despite 'not pinkish'"
+    },
+    {
+      "name": "lever",
+      "file": "raw/lever.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "5beabbe5-5a09-40d4-9e85-ffa2bad42a49",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a floor lever: small blue-grey steel base block on the floor with a long iron handle with a red ball knob, handle tilted up to the left Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "cactus",
+      "file": "raw/cactus.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "a069d2f8-94cc-4a9c-9f01-88609962037d",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small green cactus with two short arms in a terracotta clay pot Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "sign_falling",
+      "file": "raw/sign_falling.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "b69af34f-1067-47c2-a169-9f4339ac30c9",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a yellow triangular warning sign with a dark border, pictogram of a rock falling onto a little stick man Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "sign_no_blast",
+      "file": "raw/sign_no_blast.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "3dc6b805-2865-4577-9d8e-f62c31dece2c",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a white square sign with a red prohibition circle and slash over a small red barrel with a spark Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "sign_exit",
+      "file": "raw/sign_exit.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "9f7ee812-23ea-47d3-bed7-39f132bc71e8",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a green rectangular exit sign with a white running stick man and a white arrow pointing right Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "32x24",
+      "issue": "requested 32x24, made 32x32 (create_map_object min side is 32)"
+    },
+    {
+      "name": "sign_smoke",
+      "file": "raw/sign_smoke.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "e21f45b2-a02c-4254-a508-50b164b0d4c4",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small light-blue square sign with a pictogram of a steaming coffee mug Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "only a mug, the light-blue square sign is missing"
+    },
+    {
+      "name": "sign_no_open",
+      "file": "raw/sign_no_open.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "ab3959f6-dc86-4c07-8a36-97fdb83ad5e6",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a white square sign with a red prohibition circle and slash over an open hand Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "poster",
+      "file": "raw/poster.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "afa153e7-a984-4bdc-bc7f-6cb9a06fb10d",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a beige paper poster pinned to a wall: a grey mountain with a tiny stick man holding a flag on the very top Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "no paper sheet: a mountain on a beige blob, not a pinned poster"
+    },
+    {
+      "name": "poster_crumbled",
+      "file": "raw/poster_crumbled.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "c7ac6ac7-765f-4f42-98cc-b576ec1c2352",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a beige paper poster pinned to a wall: a grey mountain whose top is broken off, a tiny stick man hangs from the broken edge Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "no paper sheet: just a grey mountain, stick man not readable"
+    },
+    {
+      "name": "poster_safety",
+      "file": "raw/poster_safety.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "6cd6442b-306b-4c74-8a63-255b0dc3ebec",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a beige paper safety poster with a blue stripe on top, pictogram of a wooden mine support post wearing a small yellow hard hat under a rock ceiling, a happy stick man next to it Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "no poster: a wooden post with a yellow hat, no paper / blue stripe"
+    },
+    {
+      "name": "coffee_machine",
+      "file": "raw/coffee_machine.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "227f041d-2c8a-49ce-ad4a-1a1c0dcaf9fe",
+      "width": 32,
+      "height": 48,
+      "generations": 1,
+      "description": "an office coffee machine: light grey metal body, small dark display window at the top, black spout, drip tray at the bottom, standing on the floor Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "exit_door",
+      "file": "raw/exit_door.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "8a2efdf2-613f-47bf-b670-a6c637ae622c",
+      "width": 32,
+      "height": 64,
+      "generations": 1,
+      "description": "a mine tunnel exit doorway: dark timber frame with a thick wooden lintel on top, dark passage inside, a small green lamp above the lintel Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "form_desk",
+      "file": "raw/form_desk.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "32494561-74a5-42c7-a6b1-cc0b2bda4353",
+      "width": 40,
+      "height": 64,
+      "generations": 1,
+      "description": "a small wooden bureaucrat booth with a service window; in the window a brown mole clerk with round glasses; a little shelf under the window with a red rubber stamp; a small white plaque above the window with the number 27 Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "lift",
+      "file": "raw/lift.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "a5274a4b-5b84-4ce5-a7f8-75168ea36818",
+      "width": 96,
+      "height": 80,
+      "generations": 1,
+      "description": "an open steel mine lift cage seen from the side: blue-grey steel floor platform, two thin steel side posts and a top beam, a small control panel box on the right post, empty and see-through inside Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "3/4 perspective cage (not flat side view), only 46 px wide in the 96 canvas"
+    },
+    {
+      "name": "spores",
+      "file": "raw/spores.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "fe9b7fc8-def4-4924-bc1d-16f303a1ea6b",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a cluster of round soft glowing lilac fungal spore pods Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "sprout_dry",
+      "file": "raw/sprout_dry.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "d865c1e4-5a76-4281-a893-8c8219ed0221",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "three small limp wilted dull-teal mushrooms on the floor, drooping Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "sprout_wet",
+      "file": "raw/sprout_wet.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "e1ad6e6c-c2d1-4b93-87c8-14ff5bc04a17",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "three small upright fresh glowing teal mushrooms on the floor Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "trap",
+      "file": "raw/trap.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "1c2c986c-524e-43f0-87de-fcd395344c18",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "an open steel bear trap lying flat on the floor, jaws spread wide, red pressure plate in the middle Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "drawn as a rectangular tray seen from above with a red bar, not open jaws"
+    },
+    {
+      "name": "office_door",
+      "file": "raw/office_door.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "33ccd50d-9872-4034-852a-9f7638446e4f",
+      "width": 32,
+      "height": 64,
+      "generations": 1,
+      "description": "a closed brown wooden office door with a lighter inset panel and a small gold door knob Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "throne",
+      "file": "raw/throne.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "9a73cd1c-fd3d-4973-abb8-2a688a132c0e",
+      "width": 40,
+      "height": 64,
+      "generations": 1,
+      "description": "a silly golden throne toilet: white porcelain bowl and tall tank with a small gold crown on top of the tank, golden pedestal base, a pull chain Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "office_chair",
+      "file": "raw/office_chair.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "3667d87f-dce5-4252-a3e3-5508841a3e46",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a black office swivel chair on small wheels with a grey cushioned seat, side view Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "very dark and small, low contrast on dark backgrounds"
+    },
+    {
+      "name": "boulder",
+      "file": "raw/boulder.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "5d30bbc5-1af1-4be8-bc9b-8ac7826fabc9",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a big rough grey boulder rock Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "support",
+      "file": "raw/support.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "9e97a8fa-9c88-4278-8e9b-948caa4e42f4",
+      "width": 32,
+      "height": 96,
+      "generations": 1,
+      "description": "a wooden mine support: one straight vertical wooden post, a horizontal wooden beam across the top, a small wooden foot block at the bottom Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "reads as a cross: the top beam is short"
+    },
+    {
+      "name": "bridge",
+      "file": "raw/bridge.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "f57b9649-00fb-442c-bb55-a62a80dfe966",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a horizontal wooden plank walkway piece at the top of the image, a thick plank with two small diagonal braces underneath Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "plank is in the middle (y 11-22), not at the top of the image"
+    },
+    {
+      "name": "rotten_bridge",
+      "file": "raw/rotten_bridge.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "2ec3d511-c360-45aa-aa22-1a3042675706",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a rotten mossy grey-green wooden plank at the top of the image with holes, one broken brace underneath Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "looks like a mossy table, not a plank at the top"
+    },
+    {
+      "name": "ladder",
+      "file": "raw/ladder.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "7206ae78-b7d0-4d50-901b-d13f628dd8de",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a straight vertical wooden ladder segment filling the full height: two side rails and four rungs Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "mushroom_bridge",
+      "file": "raw/mushroom_bridge.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "3f1813b4-4e03-4af4-a450-22569e66dfac",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a flat wide teal mushroom cap used as a walkway at the top of the image, light spots on top, gills underneath Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "a whole mushroom with a stem, not a flat cap walkway"
+    },
+    {
+      "name": "sleeping_mole",
+      "file": "raw/sleeping_mole.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "818efe1c-b8a0-43d7-9a88-074abcf7f2c2",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small brown cartoon mole sleeping on its side on a white pillow, small yellow hard hat tilted, eyes closed Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      }
+    },
+    {
+      "name": "winch_alt",
+      "file": "raw/winch_alt.png",
+      "section": "A",
+      "tool": "create_map_object",
+      "id": "6df354e8-75a8-41ef-a818-d64fdf1ac56e",
+      "width": 48,
+      "height": 48,
+      "generations": 1,
+      "description": "a heavy steel mining winch machine: blue-grey steel box base with rivets, a big cable drum on top, a red brake pad on the side Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "red-and-blue blocky shape, the cable drum does not read"
+    },
+    {
+      "name": "gas",
+      "file": "raw/gas.png",
+      "section": "B",
+      "tool": "create_image_pixflux",
+      "id": "7edbaf3e-7811-4428-ba4a-8319bc7cfe83",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small soft green gas cloud Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail",
+        "no_background": true
+      }
+    },
+    {
+      "name": "fuse",
+      "file": "raw/fuse.png",
+      "section": "B",
+      "tool": "create_image_pixflux",
+      "id": "7ecbb3a1-3dd2-4c8e-93c3-5c45570a14d0",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a coiled brown fuse rope Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail",
+        "no_background": true
+      }
+    },
+    {
+      "name": "cave_in",
+      "file": "raw/cave_in.png",
+      "section": "B",
+      "tool": "create_image_pixflux",
+      "id": "069b4c0d-9387-49c4-87c0-40b9342aba69",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a few grey rocks falling and crumbling Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail",
+        "no_background": true
+      },
+      "issue": "a standing rock spire, not falling rocks"
+    },
+    {
+      "name": "coin",
+      "file": "raw/coin.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "3889b8e8-6505-4bad-9a59-be65edc0e768",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small shiny gold coin Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x16"
+    },
+    {
+      "name": "res_wood",
+      "file": "raw/res_wood.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "cfd498a9-970b-4288-ad19-2e18b2291155",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a short brown wooden log piece Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x16"
+    },
+    {
+      "name": "res_stone",
+      "file": "raw/res_stone.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "0c9fd3ed-9ced-4ca7-b91b-ab362c42c82c",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small grey stone chunk Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x16"
+    },
+    {
+      "name": "res_dynamite",
+      "file": "raw/res_dynamite.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "9655dcdd-ecad-486f-aff1-ed143c45c74a",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a single red dynamite stick standing upright with a short white fuse Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x16"
+    },
+    {
+      "name": "dynamite",
+      "file": "raw/dynamite.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "9fb6321b-4973-402d-beec-c3e56de1c4ce",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a single red dynamite stick lying horizontally with a short fuse at the right end Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x16"
+    },
+    {
+      "name": "gear",
+      "file": "raw/gear.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "3286dce7-13a6-4ca5-8e6f-628a69a0b9fe",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a brass-yellow cog gear wheel with a hole in the middle Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "24x24"
+    },
+    {
+      "name": "helmet",
+      "file": "raw/helmet.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "98f976a5-8e87-4495-9deb-19810edccac9",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a white miner hard hat lying on the floor Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "24x16"
+    },
+    {
+      "name": "helmet_yellow",
+      "file": "raw/helmet_yellow.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "7538dc2b-cb58-4064-b4e7-b0749711216f",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small yellow miner hard hat Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x16"
+    },
+    {
+      "name": "bat_sleep",
+      "file": "raw/bat_sleep.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "001e3bde-8f54-4155-82dd-d5334dc48bf9",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small dark purple bat hanging upside down asleep, wings folded Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x24"
+    },
+    {
+      "name": "mole_peek",
+      "file": "raw/mole_peek.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "17976bca-0386-4443-af2f-0b5b58b18483",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small brown mole head with a pink nose and a tiny yellow hard hat peeking up Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x16"
+    },
+    {
+      "name": "mole_hole",
+      "file": "raw/mole_hole.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "f1ae6c34-d9f1-491e-ac11-30e113f0575a",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small dark burrow hole with a little mound of brown soil Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "32x16"
+    },
+    {
+      "name": "gnome",
+      "file": "raw/gnome.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "a3c97812-cf85-4827-a5c3-dacacd798ccc",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a tiny bearded gnome miner with a red pointy hat holding a mug Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x24"
+    },
+    {
+      "name": "checkpoint_pole",
+      "file": "raw/checkpoint_pole.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "586e1d46-7c62-4112-8f1d-c210bd5d9dc1",
+      "width": 32,
+      "height": 48,
+      "generations": 1,
+      "description": "a thin light-grey metal flag pole on a small dark base Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x48"
+    },
+    {
+      "name": "flag_up",
+      "file": "raw/flag_up.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "091ccadd-a6ec-43eb-8c3b-ca4e50785e0b",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small green triangular pennant flag with a white cross Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x16"
+    },
+    {
+      "name": "flag_down",
+      "file": "raw/flag_down.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "81f5fca5-8f6c-488a-8293-7c94256e9a98",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small grey triangular pennant flag Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x16",
+      "issue": "wrong: a pink-grey cone/crystal, not a pennant"
+    },
+    {
+      "name": "sign_post",
+      "file": "raw/sign_post.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "2f4fea0e-e41e-4b8f-8472-a8b8aa7f0783",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a thin wooden signpost pole Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x32"
+    },
+    {
+      "name": "secret_chest",
+      "file": "raw/secret_chest.png",
+      "section": "B",
+      "tool": "create_map_object",
+      "id": "683a17e0-e1b3-41e4-802d-807498c3ce94",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small wooden treasure chest with a gold lock Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "requested_size": "16x16"
+    },
+    {
+      "name": "bat_fly",
+      "file": "raw/bat_fly.png",
+      "section": "C",
+      "tool": "create_map_object",
+      "id": "062fd1fb-dd02-4931-82fe-53126a0c2d38",
+      "width": 32,
+      "height": 32,
+      "generations": 1,
+      "description": "a small dark purple bat flying with wings spread Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+      "params": {
+        "view": "side",
+        "outline": "selective outline",
+        "shading": "basic shading",
+        "detail": "medium detail"
+      },
+      "issue": "wings touch the left/right canvas edge (bbox 0..32)"
+    }
+  ],
+  "animations": [
+    {
+      "name": "plunger",
+      "object_id": "53eb388b-8df6-4f7e-ae87-da5c3444fca0",
+      "animation_group_id": "aa54129d-a277-4a3a-af72-fd4b8aa65b41",
+      "description": "the T handle is pushed all the way down into the box",
+      "issue": "FAILED: the handle only wobbles, it never goes down",
+      "tool": "animate_object",
+      "mode": "v3",
+      "frame_count": 8,
+      "frames_stored": 9,
+      "generations": 1,
+      "folder": "anim/plunger/",
+      "frames_note": "frame_000 = the object's base image, frames 001-008 the animation"
+    },
+    {
+      "name": "lever",
+      "object_id": "5beabbe5-5a09-40d4-9e85-ffa2bad42a49",
+      "animation_group_id": "279d3ca4-b8c0-41d9-85d5-82c8fb45f6d1",
+      "description": "the lever handle is pulled down to the right",
+      "issue": "good: down to the right by frame 4, then returns up (use frames 0-4 for a one-way pull)",
+      "tool": "animate_object",
+      "mode": "v3",
+      "frame_count": 8,
+      "frames_stored": 9,
+      "generations": 1,
+      "folder": "anim/lever/",
+      "frames_note": "frame_000 = the object's base image, frames 001-008 the animation"
+    },
+    {
+      "name": "trap",
+      "object_id": "1c2c986c-524e-43f0-87de-fcd395344c18",
+      "animation_group_id": "d377a0d6-5bc3-4243-92da-e0e77959ae3f",
+      "description": "the steel jaws snap shut",
+      "issue": "FAILED: the red bar shrinks and vanishes; no jaws close (the base sprite has no jaws)",
+      "tool": "animate_object",
+      "mode": "v3",
+      "frame_count": 8,
+      "frames_stored": 9,
+      "generations": 1,
+      "folder": "anim/trap/",
+      "frames_note": "frame_000 = the object's base image, frames 001-008 the animation"
+    },
+    {
+      "name": "bat_fly",
+      "object_id": "062fd1fb-dd02-4931-82fe-53126a0c2d38",
+      "animation_group_id": "ccb1213a-06ce-40c4-bf77-6fd2b0ae9051",
+      "description": "flapping wings, seamless loop",
+      "issue": "good loop; wings clipped at the canvas edge in some frames",
+      "tool": "animate_object",
+      "mode": "v3",
+      "frame_count": 8,
+      "frames_stored": 9,
+      "generations": 1,
+      "folder": "anim/bat_fly/",
+      "frames_note": "frame_000 = the object's base image, frames 001-008 the animation"
+    }
+  ],
+  "generations": {
+    "A_objects": 32,
+    "B_icons": 20,
+    "C_bat_fly_object": 1,
+    "C_animations": 4,
+    "D_backgrounds": 2,
+    "total": 59
+  },
+  "balance": {
+    "before": 1897,
+    "after": 1838
+  },
+  "sheets": [
+    "raw/sheet.png (x3 nearest)",
+    "anim/sheet.png (x4, frames 000-008 per row)"
+  ]
+}

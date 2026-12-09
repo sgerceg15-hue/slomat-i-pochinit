@@ -98,6 +98,8 @@ func _draw() -> void:
 ## Значок отчётной монеты (его же рисует HUD): кругляш с буквой «о».
 static func draw_coin(ci: CanvasItem, at: Vector2, s: float = 1.0, t: float = 0.0) -> void:
 	var w := absf(cos(t * 2.0)) * 0.6 + 0.4   # монета «крутится»
+	if ObjectArt.draw_scaled(ci, "coin", at, Vector2(w * s, s)):
+		return
 	var pts := PackedVector2Array()
 	for i in 12:
 		var a := TAU * i / 12.0
