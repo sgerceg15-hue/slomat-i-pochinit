@@ -1,0 +1,245 @@
+{
+ "step": "fix2 (run, round 2)",
+ "date": "2026-12-09",
+ "budget_generations": 20,
+ "generations_spent": 14,
+ "balance_before": {
+  "generations_remaining": 1662
+ },
+ "balance_after": {
+  "generations_remaining": 1648
+ },
+ "options_note": "art/pixellab/fix/run_options.md",
+ "sheet": "art/pixellab/fix/sheet_run2.png",
+ "calls": [
+  {
+   "tool": "animate_character",
+   "params": {
+    "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+    "directions": [
+     "east"
+    ],
+    "mode": "template",
+    "template_animation_id": "running-8-frames",
+    "animation_name": "run2_tpl"
+   },
+   "description": null,
+   "animation_group_id": "6c342360-0c19-45b0-874c-f777ee274f60",
+   "job_id": "83ae1136-cb4b-41e8-9c8c-9616de17791a",
+   "cost_generations": 1,
+   "canvas": "64x64",
+   "frames": 8,
+   "output": "art/pixellab/fix/gvozdev_run2/tpl/",
+   "feet_lifted_frames(bbox bottom raised 2-3px)": "1 (2px)",
+   "verdict": "real run (pumping arms, long strides) but FAIL on items: no hammer in any frame (empty fists), blueprint only as a white bit in frames 3 and 7; starts from his own rotation, no custom start allowed"
+  },
+  {
+   "tool": "animate_character",
+   "params": {
+    "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+    "directions": [
+     "east"
+    ],
+    "mode": "v3",
+    "template_action": "full sprinting",
+    "animation_name": "run2_sprint"
+   },
+   "description": null,
+   "animation_group_id": "189c9170-c072-40c1-9417-1f52e2536a3a",
+   "job_id": "ed7796cd-ad69-4264-b1aa-2447351fe9ad",
+   "cost_generations": 1,
+   "canvas": "84x84",
+   "frames": 8,
+   "output": "art/pixellab/fix/gvozdev_run2/sprint/",
+   "feet_lifted_frames(bbox bottom raised 2-3px)": "3, 7",
+   "verdict": "MOST real run: strong forward lean, long strides, knees up, airborne-looking frames 3 and 7; hammer present in every frame but it swaps: held in front in frames 2-6, carried in the BACK hand behind the body in 0, 1, 7; blueprint not readable in most frames (a white bit in 2-3 only)"
+  },
+  {
+   "tool": "animate_character",
+   "params": {
+    "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+    "directions": [
+     "east"
+    ],
+    "mode": "skeleton-v3",
+    "template_animation_id": "running-8-frames",
+    "motion_adjustments": {
+     "stride": 1.5,
+     "leg_extension": 1,
+     "arm_swing": 0.3
+    },
+    "animation_name": "run2_skel"
+   },
+   "description": null,
+   "animation_group_id": "0593129b-7419-4228-9696-0949795c0433",
+   "job_id": "fdce41bd-9189-4d1e-8710-485d9940b34c",
+   "cost_generations": 3,
+   "canvas": "96x96",
+   "frames": 8,
+   "output": "art/pixellab/fix/gvozdev_run2/skel/",
+   "feet_lifted_frames(bbox bottom raised 2-3px)": "3, 5",
+   "verdict": "BEST compromise for Gvozdev: long strides (big in 1, 2, 5, 6), feet lifted in 3 and 5, hammer head in front of the body in all 8 frames, blueprint visible at the hip in most frames (hidden in 1-2); weak: body stays upright, little lean; canvas 96x96 differs from other runs"
+  },
+  {
+   "tool": "animate_character",
+   "params": {
+    "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+    "directions": [
+     "east"
+    ],
+    "mode": "v3",
+    "frame_count": 8,
+    "keep_first_frame": true,
+    "custom_start_frame": "art/pixellab/fix/_start/gvozdev_run_f002_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/run/east/frame_002.png), upload:37adbe39-408e-49f2-8dfb-3e144d102599",
+    "animation_name": "run2_try1"
+   },
+   "description": "sprinting at full speed in a cartoon run: body leans far forward, long bounding strides, knees lifted high, both feet leave the ground between steps; the front hand holds the hammer out in front of the body, the grey hammer head always sticks out in front of the body and never overlaps the torso; the rolled blueprint stays clamped under the other arm in every frame; seamless run cycle",
+   "animation_group_id": "5e2f3662-94d4-4922-a2fb-47ea2de73017",
+   "job_id": "7ae67d04-1cb5-4f92-8f76-ea37eb4d80f1",
+   "cost_generations": 1,
+   "canvas": "68x84",
+   "frames": 9,
+   "output": "art/pixellab/fix/gvozdev_run2/try1/",
+   "feet_lifted_frames(bbox bottom raised 2-3px)": "none",
+   "verdict": "still a walk: no lean, no airborne frame; hammer + blueprint in all frames"
+  },
+  {
+   "tool": "animate_character",
+   "params": {
+    "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+    "directions": [
+     "east"
+    ],
+    "mode": "v3",
+    "frame_count": 12,
+    "keep_first_frame": true,
+    "custom_start_frame": "art/pixellab/fix/_start/gvozdev_run_f002_64.png (64x64 crop of art/pixellab/gvozdev/v5/animations/run/east/frame_002.png), upload:37adbe39-408e-49f2-8dfb-3e144d102599",
+    "animation_name": "run2_try2"
+   },
+   "description": "a fast cartoon run cycle: torso tilted strongly forward, every step is a long leap, the back leg kicks up high behind, the front knee comes up to waist height, in every step there is a moment in the air with both feet off the ground; the hammer is held out in front, its grey head always in front of the body; the rolled blueprint stays clamped under the other arm in every frame; seamless loop",
+   "animation_group_id": "74bdf34a-db9e-4e4e-91c5-6294ef7c3f1e",
+   "job_id": "7d8e8533-9f0d-46e3-b85e-d23d3012d979",
+   "cost_generations": 1,
+   "canvas": "64x84",
+   "frames": 13,
+   "output": "art/pixellab/fix/gvozdev_run2/try2/",
+   "feet_lifted_frames(bbox bottom raised 2-3px)": "none",
+   "verdict": "12 frames did not help: still a walk, hammer + blueprint in all 13 frames"
+  },
+  {
+   "tool": "animate_character",
+   "params": {
+    "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623",
+    "directions": [
+     "east"
+    ],
+    "mode": "template",
+    "template_animation_id": "running-8-frames",
+    "animation_name": "run2_tpl"
+   },
+   "description": null,
+   "animation_group_id": "de89f557-8e4b-4699-9b2c-fe4043d0070f",
+   "job_id": "4da052e0-509f-4be6-a791-66414c5f6788",
+   "cost_generations": 1,
+   "canvas": "48x48",
+   "frames": 8,
+   "output": "art/pixellab/fix/foreman_run2/tpl/",
+   "feet_lifted_frames(bbox bottom raised 2-3px)": "3, 6",
+   "verdict": "runs with lifts in 3 and 6, but FAIL on items: forms only small white blobs in 1-3 and 7, missing in 0, 4-6; canvas 48x48 (other foreman clips are 60x60)"
+  },
+  {
+   "tool": "animate_character",
+   "params": {
+    "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623",
+    "directions": [
+     "east"
+    ],
+    "mode": "v3",
+    "template_action": "full sprinting",
+    "animation_name": "run2_sprint"
+   },
+   "description": null,
+   "animation_group_id": "02481761-427b-44e9-af2b-fdabc9c0352b",
+   "job_id": "41c438b9-cab9-404c-8640-34f9850146c4",
+   "cost_generations": 1,
+   "canvas": "60x60",
+   "frames": 8,
+   "output": "art/pixellab/fix/foreman_run2/sprint/",
+   "feet_lifted_frames(bbox bottom raised 2-3px)": "none",
+   "verdict": "longer strides (3-5) but no lean or air time; FAIL on items: forms only a white bit in 0-1 and 3-5, missing in 2, 6, 7"
+  },
+  {
+   "tool": "animate_character",
+   "params": {
+    "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623",
+    "directions": [
+     "east"
+    ],
+    "mode": "skeleton-v3",
+    "template_animation_id": "running-8-frames",
+    "motion_adjustments": {
+     "stride": 1.5,
+     "leg_extension": 1,
+     "arm_swing": 0.6
+    },
+    "animation_name": "run2_skel"
+   },
+   "description": null,
+   "animation_group_id": "7ff22f1c-6128-4504-818c-3074d2f1be0d",
+   "job_id": "522b6a7b-c30c-46f5-891e-ff5e0cccf94e",
+   "cost_generations": 3,
+   "canvas": "64x64",
+   "frames": 8,
+   "output": "art/pixellab/fix/foreman_run2/skel/",
+   "feet_lifted_frames(bbox bottom raised 2-3px)": "4, 5",
+   "verdict": "BEST foreman run: forms in all 8 frames (smaller in 3-4), clear leap in frame 5 with legs stretched front and back, feet lifted in 4-5; weak: frame 6 looks like a squat/slide, little lean; canvas 64x64 (other foreman clips 60x60)"
+  },
+  {
+   "tool": "animate_character",
+   "params": {
+    "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623",
+    "directions": [
+     "east"
+    ],
+    "mode": "v3",
+    "frame_count": 8,
+    "keep_first_frame": true,
+    "start_frame": "character east rotation",
+    "animation_name": "run2_try1"
+   },
+   "description": "sprinting at full speed in a cartoon run: body leans far forward, long bounding strides, short legs stretch far out, knees lifted high, both feet leave the ground between steps, the free arm pumps back and forth; holds the white paper forms in one hand in every frame; seamless run cycle",
+   "animation_group_id": "de00e7ec-6e2f-465d-98c5-5cc58d517bb3",
+   "job_id": "683e24f9-6a09-4f08-9127-5ac97fafdd0b",
+   "cost_generations": 1,
+   "canvas": "60x60",
+   "frames": 9,
+   "output": "art/pixellab/fix/foreman_run2/try1/",
+   "feet_lifted_frames(bbox bottom raised 2-3px)": "none",
+   "verdict": "forms in all frames; steps a bit longer in 3-6 than round 1, but no lean, no air time - still a jog"
+  },
+  {
+   "tool": "animate_character",
+   "params": {
+    "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623",
+    "directions": [
+     "east"
+    ],
+    "mode": "v3",
+    "frame_count": 12,
+    "keep_first_frame": true,
+    "start_frame": "character east rotation",
+    "animation_name": "run2_try2"
+   },
+   "description": "a fast cartoon run cycle: torso tilted strongly forward, every step is a long leap, the back leg kicks up high behind, the front knee comes up high, in every step there is a moment in the air with both feet off the ground, the tail bounces; the white paper forms are held up in one hand in every frame; seamless loop",
+   "animation_group_id": "38c285e3-2113-4eef-a2ba-d92895394c06",
+   "job_id": "be9374f7-84ef-4c7c-b7e1-cb0b928d009d",
+   "cost_generations": 1,
+   "canvas": "60x60",
+   "frames": 13,
+   "output": "art/pixellab/fix/foreman_run2/try2/",
+   "feet_lifted_frames(bbox bottom raised 2-3px)": "none",
+   "verdict": "forms in all 13 frames, but a shuffle again"
+  }
+ ],
+ "conclusion": "v3 text never gives a real run for these characters (also not with 12 frames). Template/sprint presets do run, but drop or swap the held items. skeleton-v3 running-8-frames with stride 1.5 + leg_extension 1 is the only way that gave longer strides AND kept the items, for both characters."
+}

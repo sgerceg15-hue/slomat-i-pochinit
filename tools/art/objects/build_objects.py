@@ -213,12 +213,15 @@ SPRITES = {
     "gear": ("raw/gear.png", "center", 0.6, None),
     "form_desk": ("raw/form_desk.png", "bottom", 1.0, None),
     "plunger": ("raw/plunger.png", "bottom", 1.0, None),
+    "plunger_down": ("raw/plunger_down.png", "bottom", 1.0, None),
     "lever": ("anim/lever/frame_000.png", "bottom", 1.0, None),
     "lever_off": ("anim/lever/frame_004.png", "bottom", 1.0, None),
     "spores": ("raw/spores.png", "center", 1.0, None),
     "sprout_dry": ("raw/sprout_dry.png", "bottom", 1.0, None),
     "sprout_wet": ("raw/sprout_wet.png", "bottom", 1.0, None),
     "trap": ("raw/trap.png", "bottom", 1.0, None),
+    "trap_snapped": ("raw/trap_snapped.png", "bottom", 1.0, None),
+    "lift": ("raw/lift.png", "bottom", 1.0, "lift"),
     "office_door": ("raw/office_door.png", "bottom", 1.0, None),
     "throne": ("raw/throne.png", "bottom", 1.0, None),
     "office_chair": ("raw/office_chair.png", "bottom", 1.0, None),
@@ -321,7 +324,10 @@ def build_tiles():
     r = src("raw/rotten_bridge.png")
     if r:
         parts[4] = top_tile(clean(r))
-    # Гриб-мост (5): PixelLab рисует гриб на ножке — оставляем клетку пустой, игра рисует свою.
+    # Гриб-мост (5): кусок широкой шляпки (tools/art/fix/apply_fix.py), края стыкуются.
+    m = src("raw/mushroom_tile.png")
+    if m:
+        parts[5] = top_tile(clean(m))
     for i, im in parts.items():
         out.paste(im, (i * T, 0), im)
     return out, len(parts)
@@ -347,6 +353,9 @@ ENEMIES = {
                 # В кадрах 6–8 падения счёты выпадают из лап — их не берём (предмет в руках всегда).
                 "max": {"fall": 6}},
 }
+# Скорость кадров, если не 12,5: подкоп должен успеть целиком за время нырка в игре
+# (прораб — Enemies.DIG_TIME 0,45 с, босс — BossLogic cfg.dig 0,8 с).
+EN_FPS = {"foreman_dig": 20.0, "boss_dig": 11.5}
 EN_SRC = os.path.join(ROOT, "art", "pixellab", "enemies")
 EN_OUT = os.path.join(ROOT, "art", "enemies")
 
@@ -387,7 +396,7 @@ def build_enemies(data):
             strip = limit_colors(strip)
             strip.save(os.path.join(EN_OUT, en, a + ".png"))
             data[en + "_" + a] = {"file": "res://art/enemies/%s/%s.png" % (en, a), "anchor": cfg["anchor"],
-                                  "frames": len(fr), "fps": 12.5, "loop": a in cfg["loop"]}
+                                  "frames": len(fr), "fps": EN_FPS.get(en + "_" + a, 12.5), "loop": a in cfg["loop"]}
             print("%-16s %d кадров %dx%d %d цв." % (en + "_" + a, len(fr), fw, fh, colors(strip)))
         first = anims.get("idle", anims.get("fly"))[0].crop(box)
         first.save(os.path.join(EN_OUT, en, "icon.png"))

@@ -126,6 +126,11 @@ static func frame_count(name: String) -> int:
 	var d = _def(name)
 	return int(d.frames) if d != null else 0
 
+## Длительность анимации-полосы в секундах (0, если картинки нет).
+static func duration(name: String) -> float:
+	var d = _def(name)
+	return float(maxi(int(d.frames), 1)) / float(d.fps) if d != null else 0.0
+
 ## Нарисовать кадр анимации по времени t (секунды от начала): зациклена или стоит на последнем.
 static func draw_anim(ci: CanvasItem, name: String, t: float, at: Vector2, rot: float = 0.0, flip: bool = false,
 		mod: Color = Color.WHITE) -> bool:
