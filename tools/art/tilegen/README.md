@@ -3,7 +3,9 @@
 Рисует все 13 блоков из `levels/tilesets/blocks.tsj` пиксель-артом, бесшовно.
 
 ```
-python3 tools/art/tilegen/build.py A   art/tiles      # стиль A (свои цвета)
+python3 tools/art/tilegen/build.py N2  art/tiles      # без дизеринга, до 32 цветов на блок (в игре сейчас)
+python3 tools/art/tilegen/build.py N   art/tiles      # без дизеринга, 7–12 цветов
+python3 tools/art/tilegen/build.py A   art/tiles      # стиль A (с дизерингом)
 python3 tools/art/tilegen/build.py AAP art/tiles      # палитра AAP-64
 python3 tools/art/tilegen/build.py RES art/tiles      # палитра Resurrect-64
 cp art/tiles/blocks.png levels/tilesets/blocks.png    # значки для Tiled

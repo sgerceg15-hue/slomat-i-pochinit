@@ -195,6 +195,10 @@ def mat_dirt(style, seed=11):
         lv = np.array([0, 1] + style["levels"] + [7])
         q = lv[np.abs(q[..., None] - lv[None, None, :]).argmin(-1)]
     img = ramp_img(q, dr)
+    if style.get("tints"):
+        zone = fbm(rng, 4, 2)
+        reg = np.where(zone > 0.58, 1, np.where(zone < 0.40, 2, 0))
+        img = apply_tints(img, dr, reg, style["tints"])
     # корешки
     for _ in range(int(12 * det)):
         x, y = rng.random() * P, rng.random() * P
@@ -249,6 +253,9 @@ def rock_like(style, rampname, seed, n, sx, sy, contrast, crack, base):
     q = np.where((edge >= crack) & (edge < crack + 0.9) & (lam < -0.05), 2, q)
     q = np.where((edge >= crack) & (edge < crack + 1.0) & (lam > 0.25), np.minimum(q + 1, 7), q)
     img = ramp_img(q, style["ramps"][rampname])
+    if style.get("tints"):
+        reg = (rng.random(k) * 3).astype(int)[idx]
+        img = apply_tints(img, style["ramps"][rampname], reg, style["tints"])
     # мелкие сколы-блики
     rr = style["ramps"][rampname]
     for _ in range(int(160 * det)):
@@ -360,6 +367,12 @@ def edge_overlay(style, mat, mask, seed=0):
         if 0 <= y < T and 0 <= x < T:
             if a < 255 and o[y, x, 3] == 255:
                 return
+            if a < 255 and style.get("solid_ao"):
+                # тень сплошной полосой из цвета рампы (без новых цветов)
+                if a >= 90:
+                    o[y, x, :3] = rr[1]
+                    o[y, x, 3] = 255
+                return
             if a < 255 and style.get("dither_ao"):
                 # тень дизерингом из цвета палитры (без полупрозрачности)
                 if BAYER4[y % 4, x % 4] + 0.5 < a / 160.0:
@@ -404,7 +417,7 @@ def edge_overlay(style, mat, mask, seed=0):
                 o[y, j, :3] = rr[0]; o[y, j, 3] = 255
             if not (mask & UP and y < ow + lip) and not (mask & DOWN and y >= T - ow - 1):
                 if o[y, ow, 3] < 255:
-                    o[y, ow, :3] = rr[5]; o[y, ow, 3] = 255 if style.get("dither_ao") else 200
+                    o[y, ow, :3] = rr[5]; o[y, ow, 3] = 255 if (style.get("dither_ao") or style.get("solid_ao")) else 200
     if mask & RIGHT:
         for y in xs:
             for j in range(ow):
@@ -526,7 +539,7 @@ def mat_hatch(style):
             for y in range(8):
                 for x in range(T):
                     g = np.sin(x * 0.25 + y * 1.1 + row * 2 + i) * 0.5 + 0.5
-                    q[y0 + y, x] = 3 + int(g * 2.2 + BAYER4[y % 4, x % 4] * 0.4)
+                    q[y0 + y, x] = 3 + int(g * 2.2 + BAYER4[y % 4, x % 4] * 0.4 * min(style["dither"] * 2, 1))
             q[y0, :] = 6
             q[y0 + 7, :] = 1
         img = ramp_img(np.clip(q, 0, 7), wr)
@@ -616,6 +629,14 @@ def mat_partition(style):
     return tiled(make, 3, 101)
 
 
+def _brighter(px, rr):
+    cols = [hexc(c) for c in rr]
+    for i, c in enumerate(cols):
+        if (px == c).all():
+            return cols[min(i + 1, 7)]
+    return px
+
+
 def mat_table(style):
     s2 = dict(style)
     s2["ramps"] = dict(style["ramps"])
@@ -627,7 +648,7 @@ def mat_table(style):
         for k in range(P):
             x, y = (d - k) % P, k
             if (k // 3) % 5 == 0:
-                img[y, x] = np.minimum(img[y, x].astype(int) + 28, 255)
+                img[y, x] = _brighter(img[y, x], rr)
     return img
 
 
@@ -747,3 +768,28 @@ STYLES["RES"] = _palette_style("Resurrect-64", {
     "hatch":     ["2e222f", "4c3e24", "9e4539", "cd683d", "e6904e", "e6904e", "fbb954", "f9c22b"],
     "tape":      ["2e222f", "e83b3b", "ae2334", "ffffff", "c7dcd0", "f9c22b", "3e3546", "625565"],
 })
+
+
+# Без палитры: до 32 цветов на блок, без дизеринга, тени сплошные.
+STYLES["N"] = dict(STYLES["A"], name="Без дизеринга", dither=0.0, solid_ao=True, detail=0.8)
+
+
+
+# ---------- оттенки по областям (больше цветов без дизеринга) ----------
+def tint_hex(h, shift):
+    c = hexc(h).astype(int) + np.array(shift)
+    return "%02x%02x%02x" % tuple(np.clip(c, 0, 255))
+
+
+def apply_tints(img, rr, region, tints):
+    """region: карта 0..n; область k>0 перекрашивается рампой rr со сдвигом tints[k-1]."""
+    out = img.copy()
+    base = [hexc(c) for c in rr]
+    for k, shift in enumerate(tints, start=1):
+        sel = region == k
+        for c in base:
+            m = sel & (img == c).all(-1)
+            out[m] = hexc(tint_hex("%02x%02x%02x" % tuple(c), shift))
+    return out
+
+STYLES["N2"] = dict(STYLES["N"], name="Без дизеринга, больше оттенков", tints=[(10, -2, -10), (-8, -2, 8)])
