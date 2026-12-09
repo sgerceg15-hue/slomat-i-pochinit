@@ -127,7 +127,7 @@
         }
       },
       "rejected": "first attempts of windup, dizzy, hurt are kept in boss/_rejected/<anim>_try1/",
-      "generations": 24
+      "generations": 22
     },
     "auditor": {
       "object_id": "7fc68d3b-4e06-4df6-9e52-7784e890e803",
@@ -162,5 +162,9 @@
       "generations": 2
     }
   },
-  "generations_total": 32
+  "generations_total": 30,
+  "balance": {
+    "before": 1718,
+    "after": 1688
+  }
 }
