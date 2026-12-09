@@ -829,8 +829,10 @@ func _exclaim(h: Player) -> void:
 func _draw() -> void:
 	for c in conveyor:
 		_draw_belt(c)
-	for c in tapes:
-		_draw_tape(c)
+	# Ленту-ограждение рисует тайл «tape» (art/tiles, BlockArt); заглушка — если атласов нет.
+	if level.block_art == null:
+		for c in tapes:
+			_draw_tape(c)
 	for w in winches:
 		_draw_winch(w)
 	for l in lifts:
