@@ -1,0 +1,61 @@
+{
+  "asset": "enemies",
+  "date": "2026-12-09",
+  "chosen_by": "Spark (decision card): foreman B, auditor E, boss A",
+  "user_rule": "held items (forms, clipboard, abacus) must stay visible in every frame; calm style",
+  "frames_note": "frame_000 = start frame; 001-008 the animation. For loops play 001-008.",
+  "enemies": {
+    "foreman": {
+      "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623",
+      "approved_variant": "foreman_b",
+      "folder": "art/pixellab/enemies/foreman/",
+      "tool": "animate_character, mode v3, direction east, 8 frames + kept start frame (9 stored), canvas 60x60",
+      "cost_per_animation": 1,
+      "animations": {
+        "idle": {
+          "group": "4dc4ac35-7ac2-47d3-96b0-ac85679bcdd8",
+          "description": "standing, breathing calmly, looking around importantly; holds the paper forms in one hand the whole time; seamless loop",
+          "attempts": 1,
+          "kept_attempt": 1,
+          "generations": 1,
+          "check": "forms in all 9 frames"
+        },
+        "run": {
+          "group": "b58d7ccc-a08c-4339-bd3e-00b46288b761",
+          "description": "running forward fast with short legs, a seamless run cycle; holds the paper forms the whole time",
+          "attempts": 1,
+          "kept_attempt": 1,
+          "generations": 1,
+          "check": "forms in all frames; weak: legs barely move, reads more as a shuffle than a run"
+        },
+        "serve": {
+          "group": "334b4338-36d8-4ca9-98d4-888603e6749a",
+          "description": "thrusts the paper forms forward with an outstretched arm as if handing a fine to someone, holds them there, then pulls back",
+          "attempts": 1,
+          "kept_attempt": 1,
+          "generations": 1,
+          "check": "forms in all frames; weak: the thrust is small, the arm never fully stretches out"
+        },
+        "dazed": {
+          "group": "2fcc8a58-a042-401a-ab48-1c68a0be54e8",
+          "description": "dizzy and stunned, wobbling on the spot, eyes spinning; still holds the forms; seamless loop",
+          "attempts": 1,
+          "kept_attempt": 1,
+          "generations": 1,
+          "check": "forms in all frames; small sparkle over the hat"
+        },
+        "dig": {
+          "group": "1ac885b4-c94d-4632-bd64-1536412f3d85",
+          "description": "bends forward and dives down head first, digging into the ground with his free paw, sinking down; holds the paper forms clearly in the other hand the whole time",
+          "attempts": 2,
+          "kept_attempt": 2,
+          "generations": 2,
+          "why": "attempt 1 (group fb058cb5-b5e1-482d-aaf4-a03fdf26bc8d, 'dives down head first digging into the ground with his paws'): forms shrink to a few white pixels in frames 4-8; kept in _rejected/dig_try1. Attempt 2: forms visible in every frame",
+          "check": "weak: he only crouches forward, no real dive into the ground"
+        }
+      },
+      "generations": 6
+    }
+  },
+  "generations_total": 6
+}
