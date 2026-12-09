@@ -21,3 +21,15 @@ cp art/tiles/blocks.png levels/tilesets/blocks.png    # значки для Tile
 
 В игре склейкой занимается `scripts/world/BlockArt.gd`. Если атласов нет, игра рисует старые заглушки.
 Нужны Python 3, numpy, Pillow.
+
+## Итоговый набор (9 декабря 2026)
+
+Финальные клетки собраны из лучших вариантов: PixelLab v1/v2 (`art/pixellab/tiles/`, параметры в
+`art/pixellab/tiles.json`) и генератора. Выбор по каждому блоку — в `PICKS` в `assemble.py`:
+
+```
+python3 tools/art/tilegen/build.py N2 /tmp/mine          # мои клетки (лента, конвейер, перегородка)
+TILE_PERIOD=32 python3 tools/art/tilegen/assemble.py /tmp/mine/blocks.png art/pixellab/tiles art/tiles
+mv art/tiles/blocks.png levels/tilesets/blocks.png
+```
+Без палитры, без дизеринга, у каждого блока вместе с кромкой не больше 32 цветов (сейчас 6–12).
