@@ -3,7 +3,13 @@
   "tool": "pixellab create_character",
   "date": "2026-12-09",
   "purpose": "trial base images of enemies for user approval; no animations",
-  "common_params": { "mode": "v3", "view": "side", "detail": "medium detail", "directions": 8, "note": "v3 from text always makes 8 directions (no cheaper 2/4-direction option in v3); shading is ignored by v3, so a/b differ mainly by outline" },
+  "common_params": {
+    "mode": "v3",
+    "view": "side",
+    "detail": "medium detail",
+    "directions": 8,
+    "note": "v3 from text always makes 8 directions (no cheaper 2/4-direction option in v3); shading is ignored by v3, so a/b differ mainly by outline"
+  },
   "style_suffix": " Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Single object, centered, transparent background, no ground shadow, no text or letters. Side view, facing right, full body.",
   "descriptions": {
     "foreman": "Mole Foreman, a chubby cartoon brown mole bureaucrat foreman: small eyes, pink nose, white hard hat, red tie, holds a stack of paper forms in one hand. Comedic, a little pompous.",
@@ -11,18 +17,101 @@
     "boss": "Boss Mole Foreman, a huge stout cartoon brown mole boss: angry little eyes, big pink nose, orange hard hat, strong digging claws, holds a clipboard with a form. Menacing but comedic, big imposing silhouette."
   },
   "variants": [
-    { "name": "foreman_a", "character_id": "29d4d5e9-007c-4e80-8b19-b790aa892020", "size": 48, "outline": "selective outline", "shading": "basic shading", "generations_charged": 2, "folder": "art/pixellab/enemies_trial/foreman_a/" },
-    { "name": "foreman_b", "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623", "size": 48, "outline": "single color outline", "shading": "medium shading", "generations_charged": 2, "folder": "art/pixellab/enemies_trial/foreman_b/" },
-    { "name": "auditor_a", "character_id": "37cdca39-f53b-48c1-9ea7-4d4377135820", "size": 48, "outline": "selective outline", "shading": "basic shading", "generations_charged": 2, "folder": "art/pixellab/enemies_trial/auditor_a/" },
-    { "name": "auditor_b", "character_id": "2ba12ac1-9ab9-4731-bcca-0570e83b6689", "size": 48, "outline": "single color outline", "shading": "medium shading", "generations_charged": 2, "folder": "art/pixellab/enemies_trial/auditor_b/" },
-    { "name": "boss_a", "character_id": "a23e1ee3-b7dc-495f-ba0f-f139c10333d4", "size": 96, "outline": "selective outline", "shading": "basic shading", "generations_charged": 3, "folder": "art/pixellab/enemies_trial/boss_a/" },
-    { "name": "boss_b", "character_id": "d7ac8ec5-a4d8-464a-81ef-a46c5b0beff2", "size": 96, "outline": "single color outline", "shading": "medium shading", "generations_charged": 3, "folder": "art/pixellab/enemies_trial/boss_b/" }
+    {
+      "name": "foreman_a",
+      "character_id": "29d4d5e9-007c-4e80-8b19-b790aa892020",
+      "size": 48,
+      "outline": "selective outline",
+      "shading": "basic shading",
+      "generations_charged": 2,
+      "folder": "art/pixellab/enemies_trial/foreman_a/"
+    },
+    {
+      "name": "foreman_b",
+      "character_id": "45050aae-fd1e-438e-8cd7-1c485a532623",
+      "size": 48,
+      "outline": "single color outline",
+      "shading": "medium shading",
+      "generations_charged": 2,
+      "folder": "art/pixellab/enemies_trial/foreman_b/"
+    },
+    {
+      "name": "auditor_a",
+      "character_id": "37cdca39-f53b-48c1-9ea7-4d4377135820",
+      "size": 48,
+      "outline": "selective outline",
+      "shading": "basic shading",
+      "generations_charged": 2,
+      "folder": "art/pixellab/enemies_trial/auditor_a/"
+    },
+    {
+      "name": "auditor_b",
+      "character_id": "2ba12ac1-9ab9-4731-bcca-0570e83b6689",
+      "size": 48,
+      "outline": "single color outline",
+      "shading": "medium shading",
+      "generations_charged": 2,
+      "folder": "art/pixellab/enemies_trial/auditor_b/"
+    },
+    {
+      "name": "boss_a",
+      "character_id": "a23e1ee3-b7dc-495f-ba0f-f139c10333d4",
+      "size": 96,
+      "outline": "selective outline",
+      "shading": "basic shading",
+      "generations_charged": 3,
+      "folder": "art/pixellab/enemies_trial/boss_a/"
+    },
+    {
+      "name": "boss_b",
+      "character_id": "d7ac8ec5-a4d8-464a-81ef-a46c5b0beff2",
+      "size": 96,
+      "outline": "single color outline",
+      "shading": "medium shading",
+      "generations_charged": 3,
+      "folder": "art/pixellab/enemies_trial/boss_b/"
+    },
+    {
+      "name": "auditor_c",
+      "character_id": "19b61e25-7c18-49d9-8855-6c5cbc82acc0",
+      "seed": 1,
+      "folder": "art/pixellab/enemies_trial/auditor_c/",
+      "tool": "create_character_pro_flash",
+      "template_id": "custom",
+      "n_directions": 2,
+      "view": "side",
+      "width": 48,
+      "height": 48,
+      "style_image": "art/pixellab/enemies_trial/foreman_a/east.png (uploaded, usage: art style of the game)",
+      "generations_charged": 6,
+      "description": "Flying Auditor, a small dark purple cartoon bat accountant with round glasses, flying with wings spread wide, no legs visible, holding a small wooden abacus with colourful beads. + style suffix (soft, not saturated, not pinkish)"
+    },
+    {
+      "name": "auditor_d",
+      "character_id": "8c9f6638-ecbb-4d4a-b4f4-8a68cc13bf39",
+      "seed": 2,
+      "folder": "art/pixellab/enemies_trial/auditor_d/",
+      "tool": "create_character_pro_flash",
+      "template_id": "custom",
+      "n_directions": 2,
+      "view": "side",
+      "width": 48,
+      "height": 48,
+      "style_image": "art/pixellab/enemies_trial/foreman_a/east.png (uploaded, usage: art style of the game)",
+      "generations_charged": 6,
+      "description": "Flying Auditor, a small dark purple cartoon bat accountant with round glasses, flying with wings spread wide, no legs visible, holding a small wooden abacus with colourful beads. + style suffix (soft, not saturated, not pinkish)"
+    }
   ],
-  "generations_charged_total": 14,
-  "files": "each folder holds all 8 rotations (east.png is the one to judge); sheet_east.png = all six east images x3 on #2e2a33",
+  "generations_charged_total": 26,
+  "files": "each folder holds its rotations (a/b: 8, c/d: east+west); sheet_east.png = all eight east images x3 on #2e2a33",
   "notes": [
     "auditor: v3 draws every text character as a two-legged humanoid, so the bat stands on legs instead of flying; for a real flying bat use create_character_pro_flash(template_id='custom') or create_image_* + rotate",
-    "foreman: the red tie is barely visible in east view"
+    "foreman: the red tie is barely visible in east view",
+    "auditor_c/d (step 3): no legs any more and the style matches foreman_a, but the wings are folded against the body in the side view, not spread wide; the abacus is small. Files: east.png + west.png only (n_directions=2)"
   ],
-  "balance": { "before_step": 1923, "after_step": 1897, "spent_this_step": 26 }
+  "balance": {
+    "before_step": 1923,
+    "after_step": 1897,
+    "spent_this_step": 26
+  }
 }
