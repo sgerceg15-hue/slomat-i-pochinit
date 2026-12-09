@@ -396,6 +396,13 @@ func _draw_stream(s: Dictionary) -> void:
 func _draw_sprout(sp: Dictionary) -> void:
 	var base := Vector2((sp.cell.x + 0.5) * T, (sp.cell.y + 1) * T)
 	var wet: bool = sp.state != "dry"
+	if ObjectArt.draw(self, "sprout_wet" if wet else "sprout_dry", base, 0.0, int(sp.get("dir", 1)) < 0):
+		if wet:
+			draw_circle(base + Vector2(0, -14), 14.0, Color(Palette.BG_GLOW, 0.10))
+		for c in sp.caps:
+			var cx: float = (c.x + 0.5) * T
+			draw_line(Vector2(cx, c.y * T + 8), Vector2(cx - sp.dir * 3, c.y * T + 22), Palette.MUSHROOM_STEM, 3.0)
+		return
 	var lean := 0.0 if wet else 5.0
 	for k in [-8, 0, 7]:
 		var h := (10.0 if k == 0 else 7.0) + (6.0 if wet else 0.0) + sin(_time * 2.0 + k) * 0.8
@@ -419,6 +426,11 @@ func _draw_pod(p: Dictionary) -> void:
 	var s := breathe * (1.0 + 0.7 * k)
 	var col := Palette.SPORE.lerp(Palette.SPORE_HOT, k)
 	var shake := Vector2(sin(_time * 60.0), cos(_time * 50.0)) * 2.0 * k
+	if ObjectArt.has("spores"):
+		var hot := Color.WHITE.lerp(Color(1.5, 0.9, 0.7), k)
+		ObjectArt.draw(self, "spores", at + shake, 0.0, false, hot, s)
+		draw_circle(at + shake, 12.0 * s, Color(col, 0.10))
+		return
 	for o in [Vector2(-6, 2), Vector2(6, 3), Vector2(0, -5), Vector2(-3, 8), Vector2(5, -1)]:
 		draw_circle(at + o * s + shake, 5.0 * s, col.darkened(0.25))
 		draw_circle(at + o * s + shake + Vector2(-1, -1), 3.5 * s, col)
@@ -450,6 +462,8 @@ func _fuse_anchor(c: Vector2i) -> Vector2:
 
 func _draw_plunger(p: Dictionary) -> void:
 	var b := Vector2((p.cell.x + 0.5) * T, (p.cell.y + 1) * T)
+	if ObjectArt.draw(self, "plunger_down" if p.pressed else "plunger", b):
+		return
 	draw_rect(Rect2(b + Vector2(-11, -14), Vector2(22, 14)).grow(1), Palette.OUTLINE)
 	draw_rect(Rect2(b + Vector2(-11, -14), Vector2(22, 14)), Palette.PLUNGER)
 	draw_rect(Rect2(b + Vector2(-11, -14), Vector2(22, 3)), Palette.PLUNGER.lightened(0.25))

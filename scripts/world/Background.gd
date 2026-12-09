@@ -57,10 +57,12 @@ func _add_layer(ld: Dictionary) -> void:
 		spr.texture = tex
 		spr.centered = false
 		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		# Картинка по высоте — на всю комнату (с запасом сверху и снизу).
-		var k := (_level_size.y + 2.0 * T) / maxf(tex.get_height(), 1.0)
+		# Картинка по высоте — на всю комнату (с запасом сверху и снизу). Масштаб целый,
+		# чтобы пиксели арта были ровными квадратами; лишнее по высоте делим поровну.
+		var need := _level_size.y + 2.0 * T
+		var k := maxf(ceilf(need / maxf(tex.get_height(), 1.0)), 1.0)
 		spr.scale = Vector2(k, k)
-		spr.position = Vector2(0, -T)
+		spr.position = Vector2(0, -T - floorf((tex.get_height() * k - need) / 2.0))
 		px.add_child(spr)
 		px.repeat_size = Vector2(tex.get_width() * k, 0)
 		art_layers += 1
