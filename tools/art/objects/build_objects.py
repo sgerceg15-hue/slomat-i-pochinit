@@ -343,7 +343,9 @@ def icon(im, size=T):
 ENEMIES = {
     "foreman": {"anchor": "bottom", "loop": ["idle", "run", "dazed"], "once": ["serve", "dig"]},
     "boss": {"anchor": "bottom", "loop": ["idle", "walk", "charge", "windup", "dizzy"], "once": ["hurt", "stomp", "dig"]},
-    "auditor": {"anchor": "center", "loop": ["fly", "count"], "once": ["fall"]},
+    "auditor": {"anchor": "center", "loop": ["fly", "count"], "once": ["fall"],
+                # В кадрах 6–8 падения счёты выпадают из лап — их не берём (предмет в руках всегда).
+                "max": {"fall": 6}},
 }
 EN_SRC = os.path.join(ROOT, "art", "pixellab", "enemies")
 EN_OUT = os.path.join(ROOT, "art", "enemies")
@@ -361,6 +363,7 @@ def build_enemies(data):
             files = sorted(f for f in os.listdir(d) if f.startswith("frame_") and f.endswith(".png"))
             if a in cfg["loop"] and len(files) > 2:
                 files = files[1:]
+            files = files[:cfg.get("max", {}).get(a, len(files))]
             anims[a] = [clean(Image.open(os.path.join(d, f)).convert("RGBA")) for f in files]
         if not anims:
             continue

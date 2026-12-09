@@ -263,11 +263,81 @@
 		"fps": 12.5,
 		"loop": false
 	},
+	"boss_idle": {
+		"file": "res://art/enemies/boss/idle.png",
+		"anchor": "bottom",
+		"frames": 8,
+		"fps": 12.5,
+		"loop": true
+	},
+	"boss_walk": {
+		"file": "res://art/enemies/boss/walk.png",
+		"anchor": "bottom",
+		"frames": 8,
+		"fps": 12.5,
+		"loop": true
+	},
+	"boss_charge": {
+		"file": "res://art/enemies/boss/charge.png",
+		"anchor": "bottom",
+		"frames": 8,
+		"fps": 12.5,
+		"loop": true
+	},
+	"boss_windup": {
+		"file": "res://art/enemies/boss/windup.png",
+		"anchor": "bottom",
+		"frames": 8,
+		"fps": 12.5,
+		"loop": true
+	},
+	"boss_dizzy": {
+		"file": "res://art/enemies/boss/dizzy.png",
+		"anchor": "bottom",
+		"frames": 8,
+		"fps": 12.5,
+		"loop": true
+	},
+	"boss_hurt": {
+		"file": "res://art/enemies/boss/hurt.png",
+		"anchor": "bottom",
+		"frames": 9,
+		"fps": 12.5,
+		"loop": false
+	},
+	"boss_stomp": {
+		"file": "res://art/enemies/boss/stomp.png",
+		"anchor": "bottom",
+		"frames": 9,
+		"fps": 12.5,
+		"loop": false
+	},
+	"boss_dig": {
+		"file": "res://art/enemies/boss/dig.png",
+		"anchor": "bottom",
+		"frames": 9,
+		"fps": 12.5,
+		"loop": false
+	},
 	"auditor_fly": {
 		"file": "res://art/enemies/auditor/fly.png",
 		"anchor": "center",
 		"frames": 8,
 		"fps": 12.5,
 		"loop": true
+	},
+	"auditor_count": {
+		"file": "res://art/enemies/auditor/count.png",
+		"anchor": "center",
+		"frames": 8,
+		"fps": 12.5,
+		"loop": true
+	},
+	"auditor_fall": {
+		"file": "res://art/enemies/auditor/fall.png",
+		"anchor": "center",
+		"frames": 6,
+		"fps": 12.5,
+		"loop": false
 	}
 }
