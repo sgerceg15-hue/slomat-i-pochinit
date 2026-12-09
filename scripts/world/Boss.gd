@@ -303,6 +303,11 @@ func _draw_boulder(b: Dictionary) -> void:
 		_rock(Vector2(b.x, b.y - hw * 0.6), hw * 0.9, Palette.STONE.darkened(0.1))
 
 func _rock(c: Vector2, r: float, col: Color) -> void:
+	var sz := ObjectArt.size_of("boulder")
+	if sz != Vector2.ZERO:
+		var k := r * 2.0 / maxf(sz.x, 1.0)
+		ObjectArt.draw(self, "boulder", c, 0.0, false, Color.WHITE.lerp(col, 0.0), k)
+		return
 	var pts := PackedVector2Array()
 	for k in 8:
 		var a := TAU * k / 8.0

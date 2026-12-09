@@ -101,6 +101,23 @@ func _draw() -> void:
 	for c in crates:
 		_draw_crate(c)
 
+## Арт PixelLab: ящик без крышки + крышка отдельно (улетает, кувыркаясь).
+func _draw_crate_art(c: Dictionary, foot: Vector2, k: float, needs: bool) -> void:
+	ObjectArt.draw(self, "supply_crate", foot)
+	var top := foot + Vector2(0, -ObjectArt.size_of("supply_crate").y)
+	var lid_rot := 0.0
+	var lid := top
+	if k > 0.0:
+		var t := 1.0 - k
+		lid += Vector2(14.0 * t, -60.0 * sin(t * PI))
+		lid_rot = t * TAU
+	ObjectArt.draw(self, "supply_crate_lid", lid + Vector2(0, 2), lid_rot)
+	if not needs and k <= 0.0:
+		var zp := foot + Vector2(10, -32 - fmod(_time * 8.0, 10.0))
+		draw_string(ThemeDB.fallback_font, zp, "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(Palette.WHITE, 0.6))
+	for f in c.flying:
+		ResourceDrops.draw_icon(self, f.kind, f.p, 0.8)
+
 func _draw_crate(c: Dictionary) -> void:
 	var base: Vector2 = c.pos
 	var k: float = c.anim / COOLDOWN          # 1 → только что открыли, 0 → спокоен
@@ -112,6 +129,9 @@ func _draw_crate(c: Dictionary) -> void:
 	elif needs:
 		hop = -absf(sin(_time * 5.0)) * 3.0
 	var body := Rect2(base + Vector2(-13, -22 + hop), Vector2(26, 22))
+	if ObjectArt.has("supply_crate"):
+		_draw_crate_art(c, base + Vector2(0, hop), k, needs)
+		return
 	draw_rect(body.grow(1), Palette.OUTLINE)
 	draw_rect(body, Palette.CRATE)
 	draw_rect(Rect2(body.position + Vector2(0, 15), Vector2(26, 7)), Palette.CRATE_DARK)

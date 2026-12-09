@@ -181,12 +181,42 @@ func _draw() -> void:
 	if scared_left > 0.0 or lit:
 		var amp := 1.2 if not lit else 0.8 + 1.8 * k
 		shake = Vector2(randf_range(-amp, amp), randf_range(-amp * 0.4, amp * 0.4))
+	if _draw_art(shake, lit, k):
+		return
 	draw_set_transform(shake, 0.0)
 	if kind == "barrel":
 		_draw_barrel(lit, k)
 	else:
 		_draw_crate(lit, k)
 	draw_set_transform(Vector2.ZERO, 0.0)
+
+## Арт PixelLab (art/objects/barrel*.png, dynamite_crate.png); false — нет картинки.
+func _draw_art(shake: Vector2, lit: bool, k: float) -> bool:
+	var h := size / 2.0
+	var name := "barrel" if kind == "barrel" else "dynamite_crate"
+	var scared := scared_left > 0.0 or lit
+	if kind == "barrel" and scared and ObjectArt.has("barrel_scared"):
+		name = "barrel_scared"
+	if not ObjectArt.has(name):
+		return false
+	var mod := Color.WHITE
+	if lit and sin(_t * lerpf(8.0, 30.0, k)) > 0.3:
+		mod = Color(1.6, 1.6, 1.6)   # мигает белым перед взрывом
+	var foot := Vector2(0, h.y) + shake
+	if running:
+		# Ножки бегущей бочки.
+		var step := sin(_t * 22.0) * 4.0
+		for s in [-1.0, 1.0]:
+			var x: float = s * 5.0
+			draw_line(Vector2(x, h.y - 2) + shake, Vector2(x + step * s, h.y + 5) + shake, Palette.OUTLINE, 2.0)
+			draw_rect(Rect2(x + step * s - 2 + shake.x, h.y + 4 + shake.y, 5, 2), Palette.OUTLINE)
+	ObjectArt.draw(self, name, foot, 0.0, false, mod)
+	if kind == "barrel" and scared_left > 0.0 and not lit:
+		draw_circle(Vector2(h.x + 3, -h.y + 4 + fmod(_t * 20.0, 6.0)), 1.8, Color("7ec8f0"))
+	if lit:
+		var top := Vector2(0, -ObjectArt.size_of(name).y + h.y) + shake
+		_draw_fuse(top + Vector2(2, 1), k)
+	return true
 
 func _draw_barrel(lit: bool, k: float) -> void:
 	var h := size / 2.0

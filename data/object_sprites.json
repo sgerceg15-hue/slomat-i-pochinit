@@ -1,0 +1,222 @@
+{
+	"_comment": "Спрайты предметов (арт PixelLab, собирает tools/art/objects/build_objects.py). anchor: bottom — середина низа, top — середина верха, center — центр, [x, y] — свой пиксель.",
+	"_folder": "res://art/objects/",
+	"barrel": {
+		"file": "barrel.png",
+		"anchor": "bottom"
+	},
+	"dynamite_crate": {
+		"file": "dynamite_crate.png",
+		"anchor": "bottom"
+	},
+	"winch": {
+		"file": "winch.png",
+		"anchor": "bottom"
+	},
+	"lamp": {
+		"file": "lamp.png",
+		"anchor": "top"
+	},
+	"lamp_off": {
+		"file": "lamp_off.png",
+		"anchor": "top"
+	},
+	"lamp_broken": {
+		"file": "lamp_broken.png",
+		"anchor": "top"
+	},
+	"supply_crate": {
+		"file": "supply_crate.png",
+		"anchor": "bottom"
+	},
+	"supply_crate_lid": {
+		"file": "supply_crate_lid.png",
+		"anchor": "center"
+	},
+	"cactus": {
+		"file": "cactus.png",
+		"anchor": "bottom"
+	},
+	"sign_falling": {
+		"file": "sign_falling.png",
+		"anchor": "center"
+	},
+	"sign_no_blast": {
+		"file": "sign_no_blast.png",
+		"anchor": "center"
+	},
+	"sign_exit": {
+		"file": "sign_exit.png",
+		"anchor": "center"
+	},
+	"sign_smoke": {
+		"file": "sign_smoke.png",
+		"anchor": "center"
+	},
+	"sign_no_open": {
+		"file": "sign_no_open.png",
+		"anchor": "center"
+	},
+	"sign_post": {
+		"file": "sign_post.png",
+		"anchor": "bottom"
+	},
+	"poster": {
+		"file": "poster.png",
+		"anchor": "center"
+	},
+	"poster_crumbled": {
+		"file": "poster_crumbled.png",
+		"anchor": "center"
+	},
+	"poster_safety": {
+		"file": "poster_safety.png",
+		"anchor": "center"
+	},
+	"helmet": {
+		"file": "helmet.png",
+		"anchor": "bottom"
+	},
+	"helmet_yellow": {
+		"file": "helmet_yellow.png",
+		"anchor": "bottom"
+	},
+	"bat_sleep": {
+		"file": "bat_sleep.png",
+		"anchor": "top"
+	},
+	"bat_fly": {
+		"file": "bat_fly.png",
+		"anchor": "center"
+	},
+	"mole_peek": {
+		"file": "mole_peek.png",
+		"anchor": "bottom"
+	},
+	"mole_hole": {
+		"file": "mole_hole.png",
+		"anchor": "bottom"
+	},
+	"sleeping_mole": {
+		"file": "sleeping_mole.png",
+		"anchor": "bottom"
+	},
+	"gnome": {
+		"file": "gnome.png",
+		"anchor": "bottom"
+	},
+	"coffee_machine": {
+		"file": "coffee_machine.png",
+		"anchor": "bottom"
+	},
+	"checkpoint_pole": {
+		"file": "checkpoint_pole.png",
+		"anchor": "bottom"
+	},
+	"flag_up": {
+		"file": "flag_up.png",
+		"anchor": [
+			0,
+			0
+		]
+	},
+	"flag_down": {
+		"file": "flag_down.png",
+		"anchor": [
+			0,
+			0
+		]
+	},
+	"exit_door": {
+		"file": "exit_door.png",
+		"anchor": "bottom"
+	},
+	"coin": {
+		"file": "coin.png",
+		"anchor": "center"
+	},
+	"res_wood": {
+		"file": "res_wood.png",
+		"anchor": "center"
+	},
+	"res_stone": {
+		"file": "res_stone.png",
+		"anchor": "center"
+	},
+	"res_dynamite": {
+		"file": "res_dynamite.png",
+		"anchor": "center"
+	},
+	"dynamite": {
+		"file": "dynamite.png",
+		"anchor": "center"
+	},
+	"gear": {
+		"file": "gear.png",
+		"anchor": "center"
+	},
+	"form_desk": {
+		"file": "form_desk.png",
+		"anchor": "bottom"
+	},
+	"lift": {
+		"file": "lift.png",
+		"anchor": "bottom"
+	},
+	"plunger": {
+		"file": "plunger.png",
+		"anchor": "bottom"
+	},
+	"lever": {
+		"file": "lever.png",
+		"anchor": "bottom"
+	},
+	"lever_off": {
+		"file": "lever_off.png",
+		"anchor": "bottom"
+	},
+	"spores": {
+		"file": "spores.png",
+		"anchor": "center"
+	},
+	"sprout_dry": {
+		"file": "sprout_dry.png",
+		"anchor": "bottom"
+	},
+	"sprout_wet": {
+		"file": "sprout_wet.png",
+		"anchor": "bottom"
+	},
+	"trap": {
+		"file": "trap.png",
+		"anchor": "bottom"
+	},
+	"office_door": {
+		"file": "office_door.png",
+		"anchor": "bottom"
+	},
+	"throne": {
+		"file": "throne.png",
+		"anchor": "bottom"
+	},
+	"office_chair": {
+		"file": "office_chair.png",
+		"anchor": "bottom"
+	},
+	"boulder": {
+		"file": "boulder.png",
+		"anchor": "center"
+	},
+	"secret_chest": {
+		"file": "secret_chest.png",
+		"anchor": "bottom"
+	},
+	"secret_chest_dim": {
+		"file": "secret_chest_dim.png",
+		"anchor": "bottom"
+	},
+	"prop_foot": {
+		"file": "prop_foot.png",
+		"anchor": "bottom"
+	}
+}

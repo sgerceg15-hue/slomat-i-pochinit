@@ -313,6 +313,8 @@ static func _meta_from_props(props: Dictionary) -> Dictionary:
 func _draw() -> void:
 	var T := float(Palette.TILE)
 	for cell in markers.get("E", []):
+		if ObjectArt.draw(self, "exit_door", Vector2((cell.x + 0.5) * T, (cell.y + 1) * T)):
+			continue
 		var r := Rect2(Vector2(cell) * T + Vector2(4, -T + 4), Vector2(T - 8, T * 2 - 4))
 		draw_rect(r, Palette.EXIT.darkened(0.6))
 		draw_rect(r, Palette.EXIT, false, 3.0)

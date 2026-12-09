@@ -897,6 +897,10 @@ func _draw_tape(c: Vector2i) -> void:
 
 func _draw_desk(d: Dictionary) -> void:
 	var p: Vector2 = d.pos
+	if ObjectArt.has("form_desk"):
+		ObjectArt.draw(self, "form_desk_closed" if d.state == "closed" else "form_desk", p)
+		_draw_desk_extras(d, p)
+		return
 	# Будка-окошко.
 	var booth := Rect2(p + Vector2(-16, -52), Vector2(32, 52))
 	draw_rect(booth.grow(1), Palette.OUTLINE)
@@ -928,6 +932,10 @@ func _draw_desk(d: Dictionary) -> void:
 	draw_rect(sign.grow(1), Palette.OUTLINE)
 	draw_rect(sign, Palette.PAPER)
 	_draw_digits(sign.position + Vector2(5, 2), "27", Palette.OUTLINE)
+	_draw_desk_extras(d, p)
+
+## Подсказка над окошком и бланк (поверх и заглушки, и арта).
+func _draw_desk_extras(d: Dictionary, p: Vector2) -> void:
 	# Подсказка: открыто и рядом герой — мигает рука-«нажми».
 	if d.state == "open":
 		var near := false
@@ -1005,17 +1013,21 @@ func _draw_form_icon(at: Vector2, s: float) -> void:
 
 func _draw_winch(w: Dictionary) -> void:
 	var p: Vector2 = w.pos
-	var box := Rect2(p + Vector2(-14, -30), Vector2(28, 30))
-	draw_rect(box.grow(1), Palette.OUTLINE)
-	draw_rect(box, Palette.MECHANISM)
-	# Барабан с тросом.
-	draw_circle(p + Vector2(0, -38), 10, Palette.OUTLINE)
-	draw_circle(p + Vector2(0, -38), 9, Palette.MECHANISM_DARK)
 	var l: Dictionary = w.lift
+	var art := ObjectArt.has("winch")
+	if art:
+		ObjectArt.draw(self, "winch", p)
+	else:
+		var box := Rect2(p + Vector2(-14, -30), Vector2(28, 30))
+		draw_rect(box.grow(1), Palette.OUTLINE)
+		draw_rect(box, Palette.MECHANISM)
+		# Барабан с тросом.
+		draw_circle(p + Vector2(0, -38), 10, Palette.OUTLINE)
+		draw_circle(p + Vector2(0, -38), 9, Palette.MECHANISM_DARK)
 	if not l.is_empty() and not l.cable_cut:
 		draw_line(p + Vector2(0, -48), Vector2(l.x, l.top_y - T * 2), Palette.ROPE, 1.5)
-	# Тормоз — красная колодка (её можно взорвать).
-	if not l.is_empty() and not l.cable_cut:
+	# Тормоз — красная колодка (её можно взорвать; на арте она уже нарисована).
+	if not art and not l.is_empty() and not l.cable_cut:
 		draw_rect(Rect2(p + Vector2(10, -44), Vector2(6, 12)), Palette.NO_BLAST)
 	# Гнездо для шестерёнки.
 	if w.state == "broken":
@@ -1046,13 +1058,18 @@ func _draw_lift(l: Dictionary) -> void:
 		draw_line(Vector2(x, l.top_y - T * 2), Vector2(x + sin(_time * 3.0) * 6.0, l.top_y - T), Palette.ROPE, 2.0)
 	# Кабина-клеть: пол, стойки, крыша.
 	var w := T * 3 - 2
+	if ObjectArt.draw(self, "lift", Vector2(x, y + 10)):
+		_draw_lift_panel(l, Vector2(x + w * 0.5 - 2, y - 40))
+		return
 	draw_rect(Rect2(Vector2(x - w * 0.5, y), Vector2(w, 10)).grow(1), Palette.OUTLINE)
 	draw_rect(Rect2(Vector2(x - w * 0.5, y), Vector2(w, 10)), Palette.MECHANISM)
 	for sx in [-w * 0.5, w * 0.5 - 4]:
 		draw_rect(Rect2(Vector2(x + sx, y - T * 2 - 6), Vector2(4, T * 2 + 6)), Palette.MECHANISM_DARK)
 	draw_rect(Rect2(Vector2(x - w * 0.5, y - T * 2 - 8), Vector2(w, 5)), Palette.MECHANISM_DARK)
-	# Пульт на стойке: состояние пиктограммой.
-	var panel := Vector2(x + w * 0.5 - 2, y - 40)
+	_draw_lift_panel(l, Vector2(x + w * 0.5 - 2, y - 40))
+
+## Пульт на стойке лифта: состояние пиктограммой.
+func _draw_lift_panel(l: Dictionary, panel: Vector2) -> void:
 	draw_rect(Rect2(panel - Vector2(9, 9), Vector2(18, 18)).grow(1), Palette.OUTLINE)
 	draw_rect(Rect2(panel - Vector2(9, 9), Vector2(18, 18)), Palette.BG_FAR)
 	match String(l.state):
@@ -1076,6 +1093,8 @@ func _draw_lift(l: Dictionary) -> void:
 			draw_circle(panel, 5, Palette.MORALE_GOOD)
 
 func _draw_gear(at: Vector2, s: float, rot: float) -> void:
+	if ObjectArt.draw(self, "gear", at, rot, false, Color.WHITE, s):
+		return
 	var pts := PackedVector2Array()
 	for i in 16:
 		var a := TAU * i / 16.0 + rot
