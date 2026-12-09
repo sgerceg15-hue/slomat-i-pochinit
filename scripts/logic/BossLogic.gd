@@ -11,7 +11,9 @@
 ##     (pits_per_cycle штук), потом выныривает. Ямы обходят по мостам Гвоздева.
 ##   Фаза 3. Крот топает — над героем начинает трястись глыба в потолке и через
 ##     warn секунд падает (бьёт по морали). Под крепью глыба не падает — держится.
-##     Застрявшего в капкане крота бьёт только глыба: взрыв рядом с глыбой роняет её.
+##     Застрявшего в капкане крота бьёт только глыба: взрыв рядом с глыбой роняет её,
+##     а взрыв у самого застрявшего крота роняет глыбу прямо над ним.
+## Капкан можно ставить и на дне ямы — крот проваливается к нему (этап 13, исправление).
 ##     Упавшая глыба через regrow секунд «нарастает» снова — тупика нет.
 ## После третьего попадания — defeated (бланки сыплются, турникет открыт).
 ## Из кармана при каждом попадании сыплются бланки (событие spill).
@@ -154,7 +156,10 @@ func hit(by: int, at: Vector2, facing: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var c: Vector2 = boss.pos + Vector2(0, -float(cfg.height) * 0.5)
 	var d := c - at
-	if absf(d.x) > float(cfg.hit_reach) or absf(d.y) > float(cfg.tile) * 1.2:
+	# Сидит в яме — достаём и сверху, с края ямы (кирка тянется на клетку дальше).
+	var dip := maxf(float(boss.pos.y) - floor_y, 0.0)
+	var reach_x: float = float(cfg.hit_reach) + (float(cfg.tile) if dip > 0.0 else 0.0)
+	if absf(d.x) > reach_x or absf(d.y) > float(cfg.tile) * 1.2 + dip:
 		return out
 	if signf(d.x) != float(facing) and absf(d.x) > 8.0:
 		return out
@@ -187,8 +192,24 @@ func blast(at: Vector2, radius: float) -> Array[Dictionary]:
 	if boss.state == "trapped" and int(boss.phase) < 3:
 		out.append_array(_take_hit("blast", -1))
 	else:
+		if boss.state == "trapped":
+			# Фаза 3: взрыв у застрявшего крота трясёт потолок — глыба над ним падает,
+			# даже если шашка легла далеко от самой глыбы (потолок высоко).
+			var b := _boulder_near(float(boss.pos.x), float(cfg.half) + float(cfg.boulder_half) - 4.0)
+			if not b.is_empty():
+				_drop(b, out)
 		out.append({"type": "clang"})
 	return out
+
+## Целая (или трясущаяся/подпёртая) глыба ближе всех к x, не дальше reach по горизонтали.
+func _boulder_near(x: float, reach: float) -> Dictionary:
+	var best: Dictionary = {}
+	var bd := reach
+	for b in boulders:
+		if b.state in ["idle", "shake", "held"] and absf(b.x - x) <= bd:
+			bd = absf(b.x - x)
+			best = b
+	return best
 
 func _take_hit(how: String, by: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -327,6 +348,7 @@ func tick(delta: float, world, heroes: Array) -> Array[Dictionary]:
 	return out
 
 func _start_prowl() -> void:
+	boss.pos.y = floor_y   # вылез из ямы с капканом (если там сидел)
 	_set_state("prowl")
 	boss.prowl_for = _prowl_time()
 	boss.form_t = 0.0
@@ -350,13 +372,19 @@ func _try_catch(world, out: Array[Dictionary]) -> void:
 		return
 	var c := feet_cell()
 	# Проверяем клетку под серединой и под передним краем (на тарану крот быстрый).
+	# Капкан мог стоять на дне ямы (вторая фаза роет пол): смотрим и вниз, пока пусто —
+	# крот проваливается в яму к капкану. Иначе капкан в яме никогда бы не сработал.
 	for cx in [c.x, _cell(boss.pos + Vector2(float(boss.dir) * float(cfg.half) * 0.6, -4)).x]:
-		var cell := Vector2i(cx, c.y)
-		if world.catch_boss(cell):
-			boss.pos.x = (cell.x + 0.5) * float(cfg.tile)
-			_set_state("trapped")
-			out.append({"type": "caught", "cell": cell})
-			return
+		for dy in int(cfg.pit_depth) + 1:
+			var cell := Vector2i(cx, c.y + dy)
+			if dy > 0 and world.is_solid(cell):
+				break
+			if world.catch_boss(cell):
+				boss.pos.x = (cell.x + 0.5) * float(cfg.tile)
+				boss.pos.y = (cell.y + 1) * float(cfg.tile)
+				_set_state("trapped")
+				out.append({"type": "caught", "cell": cell})
+				return
 
 func _throw_form(tg: Dictionary) -> Dictionary:
 	var from: Vector2 = boss.pos + Vector2(float(boss.dir) * 14.0, -40.0)
