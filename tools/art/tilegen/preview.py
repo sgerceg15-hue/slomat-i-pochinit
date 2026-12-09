@@ -1,10 +1,11 @@
 import sys, json, numpy as np
 from PIL import Image, ImageDraw, ImageFont
-sys.path.insert(0, '/home/user/tilegen')
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen
 from gen import T, P
 
-REPO = '/home/user/slomat-i-pochinit'
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 SYM = {1: 'dirt', 2: 'stone', 3: 'wood', 4: 'bedrock'}
 
 
