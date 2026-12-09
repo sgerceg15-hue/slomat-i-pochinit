@@ -1,0 +1,54 @@
+{
+  "asset": "heroes_trial",
+  "tool": "pixellab create_character",
+  "date": "2026-12-09",
+  "purpose": "trial: calm, low-noise hero style to match flat block tiles (art/tiles/blocks_base.png); no animations",
+  "common_params": {
+    "mode": "v3",
+    "view": "side",
+    "size": 64,
+    "directions": 8,
+    "note": "v3 from text always makes 8 directions; the tool says 'shading' is ignored in v3, so a/b actually differ only by outline"
+  },
+  "style_suffix": " Clean simple pixel art, big simple shapes, limited calm palette, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles. Side view, facing right, full body, standing.",
+  "descriptions": {
+    "bahlan": "Bahlan the Demolitionist, a stocky cheerful young coal miner with a confident grin and messy brown hair. Red miner helmet with a round yellow headlamp, purple padded vest over a grey shirt with rolled sleeves, olive trousers, brown leather belt with a bundle of red dynamite sticks, brown gloves, dark boots. Holds an iron pickaxe in one hand. Clean simple pixel art, big simple shapes, limited calm palette, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles. Side view, facing right, full body, standing.",
+    "gvozdev": "Gvozdev the Builder, a tall skinny cautious carpenter miner with a worried careful face and a thin long nose. A huge yellow hard hat that is clearly too big for him and sits low over his eyebrows, blue work overalls over a white shirt, a tool belt with a measuring tape, brown boots. Holds a wooden hammer in one hand and a rolled blue blueprint under the other arm. Clean simple pixel art, big simple shapes, limited calm palette, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles. Side view, facing right, full body, standing."
+  },
+  "variants": [
+    {
+      "name": "bahlan_a",
+      "character_id": "6be166c3-7262-4e89-a370-93812656ccad",
+      "description_key": "bahlan",
+      "params": { "mode": "v3", "view": "side", "size": 64, "detail": "medium detail", "shading": "basic shading", "outline": "selective outline" },
+      "generations_charged": 2,
+      "folder": "art/pixellab/heroes_trial/bahlan_a/"
+    },
+    {
+      "name": "bahlan_b",
+      "character_id": "4bb7b93c-35d0-4e49-8808-050b240a359e",
+      "description_key": "bahlan",
+      "params": { "mode": "v3", "view": "side", "size": 64, "detail": "medium detail", "shading": "medium shading", "outline": "single color outline" },
+      "generations_charged": 2,
+      "folder": "art/pixellab/heroes_trial/bahlan_b/"
+    },
+    {
+      "name": "gvozdev_a",
+      "character_id": "2bd9737e-414c-49db-a88c-88c897157189",
+      "description_key": "gvozdev",
+      "params": { "mode": "v3", "view": "side", "size": 64, "detail": "medium detail", "shading": "basic shading", "outline": "selective outline" },
+      "generations_charged": 2,
+      "folder": "art/pixellab/heroes_trial/gvozdev_a/"
+    },
+    {
+      "name": "gvozdev_b",
+      "character_id": "24d83704-0a21-49f6-8fd5-960a4ac57b95",
+      "description_key": "gvozdev",
+      "params": { "mode": "v3", "view": "side", "size": 64, "detail": "medium detail", "shading": "medium shading", "outline": "single color outline" },
+      "generations_charged": 2,
+      "folder": "art/pixellab/heroes_trial/gvozdev_b/"
+    }
+  ],
+  "generations_total_spent": 8,
+  "generations_remaining_after": 1955
+}

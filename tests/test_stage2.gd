@@ -123,7 +123,7 @@ func _test_setup() -> void:
 	check(gvozdev.control == Player.Ctrl.COMPANION, "Гвоздев — напарник-«хвост»")
 	var vb: HeroVisual = bahlan.get_node("Visual")
 	var vg: HeroVisual = gvozdev.get_node("Visual")
-	check(not vg.using_art, "Гвоздев нарисован заглушкой (его арта ещё нет)")
+	check(vg.using_art and vb.using_art, "оба героя нарисованы артом из art/pixellab")
 	check(vg.placeholder_body != vb.placeholder_body and vg.placeholder_helmet_overhang > vb.placeholder_helmet_overhang,
 		"силуэты различаются (цвет, огромная каска)")
 
