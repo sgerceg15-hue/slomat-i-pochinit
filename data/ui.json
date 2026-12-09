@@ -4,10 +4,12 @@
 		"rest": 1.6,
 		"margin": 10,
 		"barrier_time": 0.7,
+		"sign": [212, 64],
+		"heroes": [[420, 340, 1], [470, 340, -1]],
 		"buttons": [
-			{"id": "start", "label": "menu_start", "icon": "helmet", "style": "barrier", "pos": [320, 178], "size": [200, 34], "flee": 0},
-			{"id": "settings", "label": "menu_settings", "icon": "gear", "pos": [320, 226], "size": [150, 28], "flee": 50, "speed": 150, "stamina": 1.2},
-			{"id": "quit", "label": "menu_quit", "icon": "door", "pos": [320, 268], "size": [250, 28], "flee": 110, "speed": 270, "stamina": 3.0}
+			{"id": "start", "label": "menu_start", "icon": "helmet", "style": "barrier", "pos": [212, 180], "size": [200, 34], "flee": 0},
+			{"id": "settings", "label": "menu_settings", "icon": "gear", "pos": [212, 228], "size": [150, 26], "flee": 50, "speed": 150, "stamina": 1.2},
+			{"id": "quit", "label": "menu_quit", "icon": "door", "pos": [212, 270], "size": [250, 26], "flee": 110, "speed": 270, "stamina": 3.0}
 		]
 	},
 	"pause": {
@@ -35,9 +37,14 @@
 		"skip_after": 0.8,
 		"plan_default": 25
 	},
+	"fade": {
+		"in": 0.35,
+		"out": 0.3
+	},
 	"loading": {
 		"min_time": 1.4,
 		"room_min_time": 0.6,
+		"zone_min_time": 1.6,
 		"belt_speed": 46,
 		"mole_speed": 7
 	},

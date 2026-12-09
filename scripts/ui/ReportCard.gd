@@ -18,8 +18,10 @@ static func draw(ci: CanvasItem, size: Vector2, rep: ReportLogic, t: float, time
 	if pop < 1.0:
 		ci.draw_rect(doc, Palette.PAPER)
 		return
-	ci.draw_rect(doc.grow(2), Palette.OUTLINE)
-	ci.draw_rect(doc, Palette.PAPER)
+	# Лист на планшете (PixelLab, art/screens/report_board.png); без картинки — простой лист.
+	if not ScreenArt.stretch(ci, "report_board", doc.grow_individual(14, 30, 14, 14)):
+		ci.draw_rect(doc.grow(2), Palette.OUTLINE)
+		ci.draw_rect(doc, Palette.PAPER)
 	for i in 3:
 		ci.draw_line(doc.position + Vector2(160, 30 + i * 8), doc.position + Vector2(286, 30 + i * 8), Palette.PAPER.darkened(0.15), 1.0)
 	# --- Столбик «обрушено» против линии «план».
@@ -74,15 +76,24 @@ static func draw(ci: CanvasItem, size: Vector2, rep: ReportLogic, t: float, time
 			ci.draw_circle(d, 4.0, Palette.SECRET_GLINT if i < int(stats.get("secrets_found", 0)) else Color(0.6, 0.6, 0.65))
 	# --- Герои в углу документа.
 	var corner := doc.position + Vector2(doc.size.x + 28, doc.size.y)
+	var g := corner + Vector2(-4, 46)
+	# С артом герои стоят рядом справа от листа: Бахлан раздувается, Гвоздев хватается за голову.
+	var feet := doc.end + Vector2(44, 6)
+	if ScreenArt.hero(ci, "bahlan", "idle", int(time * 12.5), feet, -1, 1.0 + s.puff * 0.3):
+		ScreenArt.hero(ci, "gvozdev", "hurt" if s.facepalm else "idle", 3 if s.facepalm else int(time * 12.5), feet + Vector2(52, 0), -1)
+		_stamp(ci, doc, s, t, rep)
+		return
 	ci.draw_set_transform(corner + Vector2(0, 0), 0.0, Vector2.ONE * (1.0 + s.puff * 0.45))
 	UiDraw.hero(ci, Vector2.ZERO, Palette.DEMOLISHER_BODY, Palette.DEMOLISHER_HELMET, 1.0)
 	ci.draw_set_transform(Vector2.ZERO)
-	var g := corner + Vector2(-4, 46)
 	UiDraw.hero(ci, g, Palette.BUILDER_BODY, Palette.BUILDER_HELMET, 1.0)
 	if s.facepalm:
 		ci.draw_circle(g + Vector2(-3, -28), 3.0, Palette.SKIN)
 		ci.draw_circle(g + Vector2(3, -28), 3.0, Palette.SKIN)
-	# --- Печать «палец вверх».
+	_stamp(ci, doc, s, t, rep)
+
+## Печать «палец вверх».
+static func _stamp(ci: CanvasItem, doc: Rect2, s: Dictionary, t: float, rep: ReportLogic) -> void:
 	if s.stamp > 0.0:
 		var land := doc.position + Vector2(232, 150)
 		var p: Vector2 = land + Vector2(0, -(1.0 - s.stamp) * 160.0)

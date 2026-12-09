@@ -1,0 +1,131 @@
+{
+ "date": "2026-12-09",
+ "balance_before": 1648,
+ "total_generations": 34,
+ "calls": [
+  {
+   "tool": "create_image_pro",
+   "params": {
+    "width": 344,
+    "height": 192,
+    "max_colors": 32,
+    "no_background": false,
+    "style_image": "art/backgrounds/upper_adits/layer_far.png (328x176, converted to RGB, uploaded as upload:3989f0b3-6a58-46b6-bba6-4151134dfa24)",
+    "style_copy": "default (all four)"
+   },
+   "description": "the wooden entrance portal of an old cozy mine dug into a grassy hillside at dusk, seen straight from the side; soft gradient evening sky from warm amber near the horizon to calm dusty blue at the top; a few distant hills; rail tracks lead from the bottom into the dark tunnel mouth on the right third; a small warm lamp hangs above the portal; the middle of the picture is calm open sky with few details (menu buttons will go there). Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 10,
+   "job_id": "80ff7f78-14ee-4bfa-83b8-2ab1140a25b0",
+   "asset_id": "a9c0862a-5ea3-5daf-b5d1-c6d71690235a",
+   "outputs": [
+    "bg_title_entrance_1.png"
+   ]
+  },
+  {
+   "tool": "create_image_pro",
+   "params": {
+    "width": 344,
+    "height": 192,
+    "max_colors": 32,
+    "no_background": false,
+    "style_image": "art/backgrounds/upper_adits/layer_far.png (328x176, converted to RGB, uploaded as upload:3989f0b3-6a58-46b6-bba6-4151134dfa24)",
+    "style_copy": "default (all four)"
+   },
+   "description": "a big calm underground mine cavern seen from the side: warm lamplight glows softly in the middle and fades gradually into dark brown-grey rock at the edges; old timber support frames on the left and right edges; a rail track along the bottom; hanging cables with two small warm lamps at the top; the centre is an empty soft glow with few details (menu buttons will go there). Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 10,
+   "job_id": "e5e62038-e12c-43d9-9096-07fd00ee454c",
+   "asset_id": "cf355ea3-1a15-59a4-befa-ff7b088f87f2",
+   "outputs": [
+    "bg_title_cavern_1.png"
+   ],
+   "note": "came back with an 8px white frame on every side (inner 328x176 = style image size)"
+  },
+  {
+   "tool": "create_image_pro",
+   "params": {
+    "width": 344,
+    "height": 192,
+    "max_colors": 32,
+    "no_background": false,
+    "style_image": "art/backgrounds/upper_adits/layer_far.png (328x176, converted to RGB, uploaded as upload:3989f0b3-6a58-46b6-bba6-4151134dfa24)",
+    "style_copy": "default (all four)"
+   },
+   "description": "full-bleed scene filling the whole canvas edge to edge, no border, no frame, no white margin: a big calm underground mine cavern seen from the side: warm lamplight glows softly in the middle and fades gradually into dark brown-grey rock at the edges; old timber support frames on the left and right edges; a rail track along the bottom; hanging cables with two small warm lamps at the top; the centre is an empty soft glow with few details (menu buttons will go there). Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 10,
+   "job_id": "1c01f309-322a-438a-be1b-7b038a554af3",
+   "asset_id": "d23990e6-8e8f-59a6-9f42-3a9e8cd58075",
+   "outputs": [
+    "bg_title_cavern_2.png"
+   ],
+   "note": "extra retry over the brief because of the frame; frame still there"
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 192,
+    "height": 64
+   },
+   "description": "a wide blank wooden signboard made of two horizontal planks with darker wooden edges, hanging on two short ropes, a small yellow miner hard hat resting on the top left corner, a pickaxe and a hammer crossed behind the right end; the middle of the board is clean and empty. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "02a6fb32-104b-4d86-b157-f4d3b007dff5",
+   "outputs": [
+    "sign_1.png"
+   ]
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 192,
+    "height": 64
+   },
+   "description": "a wide blank wooden signboard made of two horizontal planks with darker wooden edges, hanging on two short ropes, a small yellow miner hard hat resting on the top left corner, a pickaxe and a hammer crossed behind the right end; the middle of the board is clean and empty. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "ace17695-6cfd-47a9-9a11-38f43f5d2e8b",
+   "outputs": [
+    "sign_2.png"
+   ]
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 128,
+    "height": 32
+   },
+   "description": "one plain horizontal wooden plank sign with slightly darker edges and two small nail heads at the ends, flat and empty, nothing written. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "4c605be8-765f-4c9d-86c3-51d8999ce86a",
+   "outputs": [
+    "plank.png"
+   ]
+  },
+  {
+   "tool": "create_map_object",
+   "params": {
+    "view": "side",
+    "outline": "selective outline",
+    "shading": "basic shading",
+    "detail": "medium detail",
+    "width": 224,
+    "height": 48
+   },
+   "description": "a horizontal mine boom barrier arm with red and white diagonal stripes, its left end mounted on a short dark steel post with a round pivot; side view. Clean simple pixel art for a cozy 2D side-view platformer about two miners, calm muted colours, soft smooth gentle shading with gradual colour transitions between hues, no dithering, no noise, no tiny speckles, not busy, not saturated, not pinkish, no text or letters.",
+   "cost_generations": 1,
+   "object_id": "f617d47f-158c-4aba-a07f-5e2a6e2a0c56",
+   "outputs": [
+    "barrier.png"
+   ]
+  }
+ ]
+}
