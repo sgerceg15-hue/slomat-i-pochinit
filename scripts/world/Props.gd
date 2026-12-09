@@ -688,7 +688,7 @@ func _draw_bat(it: Dictionary) -> void:
 		var z0 := fmod(_time * 0.6, 1.0)
 		draw_string(ThemeDB.fallback_font, p + Vector2(8 + z0 * 6, -2 - z0 * 8), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(Palette.WHITE, 1.0 - z0))
 		return
-	if it.state != "sleep" and ObjectArt.draw_frame(self, "bat_fly", int(_time * 12.0), 2, p, 0.0, it.v.x < 0.0):
+	if it.state != "sleep" and ObjectArt.draw_frame(self, "bat_fly", int(_time * 12.0), 4, p, 0.0, it.v.x < 0.0):
 		return
 	if it.state == "sleep":
 		# Висит вниз головой, сложив крылья; рядом «z».
@@ -1003,14 +1003,9 @@ func _draw_lever(it: Dictionary) -> void:
 		_no_circle(c, 8.0)
 	# Сам рычаг: основание на полу и ручка (оторвалась — торчит обломок).
 	var pivot := base + Vector2(4, -4)
-	if ObjectArt.has("lever_handle"):
-		# Ручка из картинки (низ ручки — на оси), поверх — основание.
-		var a0: float = -0.5 + it.ang
-		if it.state != "off":
-			ObjectArt.draw(self, "lever_handle", pivot, a0)
-		else:
-			ObjectArt.draw(self, "lever_stub", pivot, a0)
-		ObjectArt.draw(self, "lever_base", base + Vector2(4, 0))
+	if ObjectArt.has("lever"):
+		# Рычаг из картинки: дёргают — покачивается на основании; оторвали — опущен.
+		ObjectArt.draw(self, "lever_off" if it.state == "off" else "lever", base + Vector2(4, 0), it.ang * 0.25)
 		return
 	draw_rect(Rect2(base + Vector2(-2, -6), Vector2(12, 6)).grow(1), Palette.OUTLINE)
 	draw_rect(Rect2(base + Vector2(-2, -6), Vector2(12, 6)), Palette.MECHANISM)
