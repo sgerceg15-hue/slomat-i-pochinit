@@ -87,7 +87,8 @@
 	},
 	"bat_fly": {
 		"file": "bat_fly.png",
-		"anchor": "center"
+		"anchor": "center",
+		"frames": 4
 	},
 	"mole_peek": {
 		"file": "mole_peek.png",
@@ -226,5 +227,47 @@
 	"prop_foot": {
 		"file": "prop_foot.png",
 		"anchor": "bottom"
+	},
+	"foreman_idle": {
+		"file": "res://art/enemies/foreman/idle.png",
+		"anchor": "bottom",
+		"frames": 8,
+		"fps": 12.5,
+		"loop": true
+	},
+	"foreman_run": {
+		"file": "res://art/enemies/foreman/run.png",
+		"anchor": "bottom",
+		"frames": 8,
+		"fps": 12.5,
+		"loop": true
+	},
+	"foreman_dazed": {
+		"file": "res://art/enemies/foreman/dazed.png",
+		"anchor": "bottom",
+		"frames": 8,
+		"fps": 12.5,
+		"loop": true
+	},
+	"foreman_serve": {
+		"file": "res://art/enemies/foreman/serve.png",
+		"anchor": "bottom",
+		"frames": 9,
+		"fps": 12.5,
+		"loop": false
+	},
+	"foreman_dig": {
+		"file": "res://art/enemies/foreman/dig.png",
+		"anchor": "bottom",
+		"frames": 9,
+		"fps": 12.5,
+		"loop": false
+	},
+	"auditor_fly": {
+		"file": "res://art/enemies/auditor/fly.png",
+		"anchor": "center",
+		"frames": 8,
+		"fps": 12.5,
+		"loop": true
 	}
 }
