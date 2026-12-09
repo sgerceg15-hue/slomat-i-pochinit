@@ -8,6 +8,9 @@
 ##   фаза 2 — крот роет ямы, снова капкан, взрыв по застрявшему;
 ##   фаза 3 — глыба над героем трясётся и падает; капкан под глыбой, шашка — глыба на крота;
 ##   победа — лента у выхода исчезает, выход ведёт к финальной карточке.
+## Исправление «босса нельзя убить»: капкан на дне ямы (пол вырыт во второй фазе) тоже
+## ловит крота, его достают киркой с края ямы; в третьей фазе шашка у застрявшего
+## крота роняет глыбу прямо над ним.
 extends "res://tests/TestBase.gd"
 
 const R10 := "res://levels/z3_r10.tmj"
@@ -18,8 +21,10 @@ func _ready() -> void:
 	_test_logic_charge_and_trap()
 	_test_logic_phase2_pits()
 	_test_logic_phase3_boulders()
+	_test_logic_trap_in_pit()
 	await _test_room_and_order()
 	await _test_fight()
+	await _test_trap_in_pit_ingame()
 	await _test_exhaustion()
 	finish("13")
 
@@ -229,6 +234,58 @@ func _test_logic_phase3_boulders() -> void:
 	ev = _run(b3, w, [_hero(0, 4.5 * 32.0)], 1.0)
 	check(b3.state() == "defeated" and not _types(ev).has("charge"), "побеждённый больше не дерётся")
 
+func _test_logic_trap_in_pit() -> void:
+	print("Логика босса: капкан на дне ямы (пол вырыт):")
+	var w := _world()
+	# Яма 3×2 под клетками 15..17 (пол — ряды 10–11), капкан на дне — ряд 11.
+	for x in range(15, 18):
+		w.dirt.erase(Vector2i(x, 10))
+		w.dirt.erase(Vector2i(x, 11))
+	w.traps[Vector2i(16, 11)] = true
+	var b := _boss()
+	b.boss.phase = 2
+	b.boss.hp = 2
+	b.boss.state = "charge"
+	b.boss.dir = -1
+	var hero := [_hero(0, 5.5 * 32.0)]
+	var ev := _run(b, w, hero, 3.0, "caught")
+	check(_types(ev).has("caught") and b.state() == "trapped", "таран над ямой — крот провалился в капкан на дне")
+	check(is_equal_approx(b.boss.pos.x, 16.5 * 32.0) and is_equal_approx(b.boss.pos.y, 12.0 * 32.0), "сидит в яме, на капкане")
+	var c: Vector2 = b.boss.pos + Vector2(0, -25)
+	# Бахлан стоит на краю ямы (на полу) и бьёт вниз-вбок.
+	ev = b.hit(1, Vector2(14.5 * 32.0, 320.0 - 27.0), 1)
+	check(_types(ev) == ["hit", "spill"] and b.boss.hp == 1, "с края ямы киркой достать можно")
+	_run(b, w, hero, 2.0, "phase")
+	check(b.state() == "prowl" and is_equal_approx(b.boss.pos.y, 320.0), "после удара вылез из ямы на пол")
+	# Глубже ямы не проваливается: капкан под землёй (за твёрдой клеткой) не ловит.
+	var w2 := _world()
+	w2.traps[Vector2i(16, 11)] = true
+	var b2 := _boss()
+	b2.boss.state = "charge"
+	b2.boss.dir = -1
+	ev = _run(b2, w2, hero, 3.0, "caught")
+	check(not _types(ev).has("caught"), "капкан под целым полом не ловит")
+	# Фаза 3: шашка у застрявшего крота роняет глыбу над ним, даже если потолок высоко.
+	var b3 := _boss()
+	b3.add_boulder(Vector2i(18, 0))   # потолок далеко: до глыбы ~300 px
+	b3.boss.phase = 3
+	b3.boss.hp = 1
+	b3.boss.state = "trapped"
+	b3.boss.pos.x = 18.5 * 32.0
+	ev = b3.blast(b3.boss.pos + Vector2(10, -10), 80.0)
+	check(_types(ev) == ["fall", "clang"], "фаза 3: шашка у застрявшего — глыба над ним падает")
+	var w3 := _world()
+	w3.solid.erase(Vector2i(18, 4))
+	ev = _run(b3, w3, [_hero(0, 4.5 * 32.0)], 2.0, "landed")
+	check(_types(ev).has("hit") and b3.boss.hp == 0, "глыба на крота — попадание")
+	# Шашка далеко от крота глыбу над ним не роняет.
+	var b4 := _boss()
+	b4.add_boulder(Vector2i(18, 0))
+	b4.boss.phase = 3
+	b4.boss.state = "trapped"
+	b4.boss.pos.x = 18.5 * 32.0
+	check(not _types(b4.blast(b4.boss.pos + Vector2(200, -10), 80.0)).has("fall"), "шашка в стороне — глыба висит")
+
 # --- В игре -------------------------------------------------------------------------------
 
 func _test_room_and_order() -> void:
@@ -349,6 +406,42 @@ func _test_fight() -> void:
 	var out := await wait_for(func(): return flow.state != "play", 3.0)
 	check(out and flow.final_card, "выход — финальная карточка игры")
 	print("    (клетка капкана фазы 3: %s)" % tcell)
+	await close_room()
+
+## Как играют на самом деле: во второй фазе крот вырыл яму под Гвоздевым, капкан ставится
+## на дне ямы — крот всё равно попадается, Бахлан бьёт с края. Раньше тут был тупик.
+func _test_trap_in_pit_ingame() -> void:
+	print("Бой: капкан в яме (раньше босса было не убить):")
+	await open_room(RB)
+	var L: BossLogic = boss.logic
+	await make_active(gvozdev)
+	bahlan.teleport(feet(2.0, 11))
+	await _take_kit()
+	gvozdev.teleport(feet(20.0, 11))
+	var awake := await wait_for(func(): return L.state() != "wait", 3.0)
+	L.boss.phase = 2
+	L.boss.hp = 2
+	var dug := await wait_for(func(): return not level.is_solid(Vector2i(20, 11)), 15.0)
+	await secs(0.5)
+	check(awake and dug and floori(gvozdev.global_position.y / T) == 12, "крот вырыл яму под Гвоздевым")
+	gvozdev.facing = -1
+	check(offices.try_interact(gvozdev) and offices.traps.armed_count() == 1, "капкан на дне ямы")
+	var cell := Vector2i(-1, -1)
+	for t in offices.traps.traps:
+		if t.state == "armed":
+			cell = t.cell
+	var caught := await wait_for(func(): return L.state() == "trapped", 20.0)
+	check(caught and cell.y == 12 and offices.traps.holding("boss"), "крот провалился в яму и попался")
+	await make_active(bahlan)
+	var side := -1 if level.is_solid(Vector2i(cell.x - 2, 11)) else 1
+	var edge := cell.x - 2 if side == -1 else cell.x + 2
+	bahlan.teleport(feet(edge + 0.5, 11))
+	bahlan.facing = -side
+	await frames(3)
+	var hp0: int = L.boss.hp
+	await strike(bahlan)
+	await frames(3)
+	check(L.boss.hp == hp0 - 1, "Бахлан ударил с края ямы — попадание")
 	await close_room()
 
 func _dirt_count() -> int:
