@@ -1,9 +1,10 @@
 ## Рисунок блоков (тайлсет «Блоки», art/tiles/). Только картинка, без физики:
 ## столкновения по-прежнему даёт слой LevelLoader.tile_layer.
 ##
-## Бесшовность: у каждого материала текстура 256×256 (8×8 клеток), зацикленная по краям.
-## Клетка (x, y) берёт из неё кусок (x mod 8, y mod 8), поэтому стыков нет, а повтор
-## заметен только через 8 клеток. Где сосед — пустота, поверх ложится кромка
+## Каждый тип блока — одна и та же клетка 32×32, бесшовная сама с собой: в игре блок
+## выглядит ровно как в Tiled (значки levels/tilesets/blocks.png — те же клетки).
+## (Атлас может быть и крупнее, N×N клеток: тогда клетка берёт кусок по x mod N, y mod N.)
+## Где сосед — пустота, поверх ложится кромка
 ## (16 масок: верх, право, низ, лево) со скруглёнными наружными углами.
 ##
 ## Атласы собирает tools/art/tilegen/build.py; здесь они склеиваются в готовые клетки
@@ -18,9 +19,8 @@ const ORDER := ["dirt", "stone", "wood", "bedrock", "mechanism", "hatch", "crack
 		"secret_door", "tape", "conveyor", "water_pocket", "partition", "table"]
 ## Прозрачные блоки: сами без кромок, а соседи считают их пустотой.
 const SEE_THROUGH := ["tape"]
-const VARIANTS := 8   # период текстуры в клетках
-const MAT_PX := 256   # ширина материала в blocks_base.png
 
+static var VARIANTS := 1  # период текстуры в клетках (высота blocks_base.png / 32)
 static var _base: Image
 static var _edges: Image
 static var _textures := {}  # материал -> Texture2D (32×32 клеток: 8×8 вариантов × 16 масок)
@@ -102,6 +102,7 @@ static func _load_images() -> bool:
 	_base.decompress()
 	_edges.decompress()
 	_base.convert(Image.FORMAT_RGBA8)
+	VARIANTS = maxi(1, _base.get_height() / Palette.TILE)
 	_edges.convert(Image.FORMAT_RGBA8)
 	return true
 
@@ -121,7 +122,7 @@ static func material_texture(t: String) -> Texture2D:
 		for vy in VARIANTS:
 			for vx in VARIANTS:
 				var dst := Vector2i((vx + VARIANTS * (mask % 4)) * T, (vy + VARIANTS * (mask / 4)) * T)
-				var tile := _base.get_region(Rect2i(i * MAT_PX + vx * T, vy * T, T, T))
+				var tile := _base.get_region(Rect2i((i * VARIANTS + vx) * T, vy * T, T, T))
 				if see_through or mask == 0:
 					img.blit_rect(tile, Rect2i(0, 0, T, T), dst)
 				else:

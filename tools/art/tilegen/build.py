@@ -35,12 +35,8 @@ def build(style_key, out):
                 edges[n * T:(n + 1) * T, mask * T:(mask + 1) * T, :3] = 255
                 edges[n * T:(n + 1) * T, mask * T:(mask + 1) * T, 3] = shape
         # значок: клетка (1,1) текстуры со всеми кромками
-        t = tex[T:2 * T, T:2 * T].copy()
-        if m not in gen.NO_EDGES:
-            ov, shape = gen.edge_overlay(style, m, 15)
-            a = ov[..., 3:4] / 255.0
-            t[..., :3] = (t[..., :3] * (1 - a) + ov[..., :3] * a).astype(np.uint8)
-            t[..., 3] = np.minimum(t[..., 3], shape)
+        t = tex[:T, :T].copy()
+        # значок для Tiled = ровно та клетка, что в игре внутри массива (без кромок)
         icons[:, i * T:(i + 1) * T] = t
     Image.fromarray(base).save(f"{out}/blocks_base.png", optimize=True)
     Image.fromarray(edges).save(f"{out}/blocks_edges.png", optimize=True)

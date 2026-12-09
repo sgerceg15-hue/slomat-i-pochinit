@@ -8,7 +8,15 @@ import numpy as np
 from PIL import Image
 
 T = 32
-P = 256  # период текстуры (8x8 клеток)
+import os
+# Период текстуры: 32 = каждый тип блока — одна одинаковая клетка, бесшовная сама с собой
+# (как в Tiled). 256 = текстура на 8×8 клеток (вариант по положению клетки).
+P = int(os.environ.get("TILE_PERIOD", "32"))
+A_ = (P * P) / 65536.0
+
+
+def cnt(n, lo=1):
+    return max(lo, int(round(n * A_)))
 
 BAYER4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0 - 0.5
 
@@ -186,21 +194,28 @@ def mat_dirt(style, seed=11):
     det = style["detail"]
     dr = style["ramps"]["dirt"]
     n1 = fbm(rng, 8, 3)
-    v = 0.33 + (n1 - 0.5) * 0.6
+    if P < 128:
+        n1 = fbm(rng, 16, 2)
+    v = 0.33 + (n1 - 0.5) * (0.6 if P >= 128 else 0.35)
     q = quantize(np.clip(v, 0, 0.999), style, 1, 6)
     q = np.clip(q, 2, 4)
-    q = lumps(rng, q, int(680), 2.5, 6.5, [3, 3, 4, 4, 5], hl=1, sh=2)
-    q = lumps(rng, q, int(280 * det), 1.2, 2.8, [4, 5, 5], hl=1, sh=2)
+    if P >= 128:
+        q = lumps(rng, q, cnt(680, 16), 2.5, 6.5, [3, 3, 4, 4, 5], hl=1, sh=2)
+        q = lumps(rng, q, cnt(280 * det, 8), 1.2, 2.8, [4, 5, 5], hl=1, sh=2)
+    else:
+        # одна клетка повторяется: мелкие ровные комочки без «приметных» пятен
+        q = lumps(rng, q, 26, 1.8, 3.6, [3, 3, 4, 4], hl=1, sh=2)
+        q = lumps(rng, q, 12, 1.0, 1.8, [4, 4, 5], hl=1, sh=2)
     if style["levels"]:
         lv = np.array([0, 1] + style["levels"] + [7])
         q = lv[np.abs(q[..., None] - lv[None, None, :]).argmin(-1)]
     img = ramp_img(q, dr)
-    if style.get("tints"):
+    if style.get("tints") and P >= 128:
         zone = fbm(rng, 4, 2)
         reg = np.where(zone > 0.58, 1, np.where(zone < 0.40, 2, 0))
         img = apply_tints(img, dr, reg, style["tints"])
     # корешки
-    for _ in range(int(12 * det)):
+    for _ in range(cnt(12 * det, 0)):
         x, y = rng.random() * P, rng.random() * P
         ang = rng.random() * np.pi
         for s in range(int(8 + rng.random() * 12)):
@@ -211,9 +226,9 @@ def mat_dirt(style, seed=11):
             img[(int(y) - 1) % P, int(x)] = hexc(dr[5]) if rng.random() < 0.25 else img[(int(y) - 1) % P, int(x)]
     # камушки
     pr = style["ramps"]["pebble"]
-    for _ in range(int(60 * det)):
+    for _ in range(cnt(60 * det, 0) if P >= 128 else 0):
         cx, cy = rng.random() * P, rng.random() * P
-        rx = 1.3 + rng.random() * 2.2
+        rx = (1.3 + rng.random() * 2.2) if P >= 128 else 1.2 + rng.random() * 0.6
         ry = rx * (0.6 + rng.random() * 0.35)
         ys, xs, dx, dy = _win(cx, cy, rx)
         sub = img[np.ix_(ys, xs)]
@@ -227,7 +242,7 @@ def mat_dirt(style, seed=11):
         sub[inner & ((dx + dy) < -rx * 0.6)] = hexc(pr[3])
         img[np.ix_(ys, xs)] = sub
     # крупинки
-    for _ in range(int(200 * det)):
+    for _ in range(cnt(200 * det, 5)):
         x, y = rng.integers(0, P, 2)
         img[y, x] = hexc(dr[6])
         img[(y + 1) % P, x] = hexc(dr[2])
@@ -258,7 +273,7 @@ def rock_like(style, rampname, seed, n, sx, sy, contrast, crack, base):
         img = apply_tints(img, style["ramps"][rampname], reg, style["tints"])
     # мелкие сколы-блики
     rr = style["ramps"][rampname]
-    for _ in range(int(160 * det)):
+    for _ in range(cnt(160 * det, 4)):
         x, y = rng.integers(0, P, 2)
         if edge[y, x] > 3:
             img[y, x] = hexc(rr[6])
@@ -267,16 +282,16 @@ def rock_like(style, rampname, seed, n, sx, sy, contrast, crack, base):
 
 
 def mat_stone(style):
-    return rock_like(style, "stone", 23, 80, 1.0, 1.0, 0.33, 1.0, 0.42)
+    return rock_like(style, "stone", 23, cnt(80, 5), 1.0, 1.0, 0.33, 1.0, 0.42)
 
 
 def mat_bedrock(style):
-    img = rock_like(style, "bedrock", 37, 48, 0.55, 1.15, 0.22, 1.0, 0.40)
+    img = rock_like(style, "bedrock", 37, cnt(48, 5), 0.75, 1.1, 0.22, 1.0, 0.40)
     # горизонтальные пласты
     rng = np.random.default_rng(5)
     rr = style["ramps"]["bedrock"]
     off = (value_noise(rng, 4, P)[0] * 6).astype(int)
-    for band in (20, 61, 101, 150, 197, 236):
+    for band in ((20, 61, 101, 150, 197, 236) if P >= 128 else ()):
         for x in range(P):
             y = (band + off[x]) % P
             if rng.random() < 0.85:
@@ -559,11 +574,11 @@ def mat_cracked(style):
     s2 = dict(style)
     s2["ramps"] = dict(style["ramps"])
     s2["ramps"]["cracked"] = ramp(style, "cracked")
-    img = rock_like(s2, "cracked", 83, 140, 1.0, 1.0, 0.3, 1.0, 0.45)
+    img = rock_like(s2, "cracked", 83, cnt(140, 6), 1.0, 1.0, 0.3, 1.0, 0.45)
     # сеть трещин поверх
     rng = np.random.default_rng(84)
     rr = s2["ramps"]["cracked"]
-    for _ in range(90):
+    for _ in range(cnt(90, 2)):
         x, y = rng.random() * P, rng.random() * P
         ang = rng.random() * 2 * np.pi
         for s in range(int(8 + rng.random() * 14)):
@@ -580,7 +595,7 @@ def mat_secret_door(style):
     s2 = dict(style)
     s2["ramps"] = dict(style["ramps"])
     s2["ramps"]["secret_door"] = ramp(style, "secret_door")
-    return rock_like(s2, "secret_door", 37, 48, 0.55, 1.15, 0.22, 1.0, 0.42)
+    return rock_like(s2, "secret_door", 37, cnt(48, 5), 0.75, 1.1, 0.22, 1.0, 0.42)
 
 
 def mat_water_pocket(style):
@@ -588,14 +603,14 @@ def mat_water_pocket(style):
     s2["ramps"] = dict(style["ramps"])
     rr = ramp(style, "water_pocket")
     s2["ramps"]["water_pocket"] = rr
-    img = rock_like(s2, "water_pocket", 91, 110, 1.0, 1.0, 0.3, 1.0, 0.40)
+    img = rock_like(s2, "water_pocket", 91, cnt(110, 5), 1.0, 1.0, 0.3, 1.0, 0.40)
     rng = np.random.default_rng(92)
     # мокрые блики и капли
-    for _ in range(140):
+    for _ in range(cnt(140, 4)):
         x, y = rng.integers(0, P, 2)
         img[y, x] = hexc(rr[7])
         img[(y + 1) % P, x] = hexc(rr[5])
-    for _ in range(40):
+    for _ in range(cnt(40, 1)):
         x, y = rng.integers(0, P, 2)
         for k in range(rng.integers(2, 6)):
             img[(y + k) % P, x] = hexc(rr[6] if k == 0 else rr[4])

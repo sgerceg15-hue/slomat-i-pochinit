@@ -19,11 +19,11 @@ def compose(grid, style, cache, snap_to=None):
                 continue
             if m not in cache:
                 if m == 'tape':
-                    cache[m] = np.tile(gen.tape_tile(style), (8, 8, 1))
+                    cache[m] = np.tile(gen.tape_tile(style), (P // T, P // T, 1))
                 else:
                     cache[m] = np.dstack([gen.MATS[m](style), np.full((P, P), 255, np.uint8)])
             tex = cache[m]
-            vx, vy = (x % 8) * T, (y % 8) * T
+            vx, vy = (x % (P // T)) * T, (y % (P // T)) * T
             base = tex[vy:vy + T, vx:vx + T]
             mask = 0
             def air(yy, xx):
