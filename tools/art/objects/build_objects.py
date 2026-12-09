@@ -338,6 +338,58 @@ def icon(im, size=T):
     return cell
 
 
+# Враги: art/pixellab/enemies/<враг>/<анимация>/frame_*.png → полосы кадров art/enemies/<враг>/<анимация>.png.
+# Зацикленные анимации играют кадры 1–8 (кадр 0 — стартовая поза PixelLab), разовые — все.
+ENEMIES = {
+    "foreman": {"anchor": "bottom", "loop": ["idle", "run", "dazed"], "once": ["serve", "dig"]},
+    "boss": {"anchor": "bottom", "loop": ["idle", "walk", "charge", "windup", "dizzy"], "once": ["hurt", "stomp", "dig"]},
+    "auditor": {"anchor": "center", "loop": ["fly", "count"], "once": ["fall"]},
+}
+EN_SRC = os.path.join(ROOT, "art", "pixellab", "enemies")
+EN_OUT = os.path.join(ROOT, "art", "enemies")
+
+
+def build_enemies(data):
+    for en, cfg in ENEMIES.items():
+        anims = {}
+        for a in cfg["loop"] + cfg["once"]:
+            d = os.path.join(EN_SRC, en, a)
+            if a == "fly" and not os.path.isdir(d):
+                d = os.path.join(ROOT, "art", "pixellab", "enemies_trial", "auditor_fly_anim")
+            if not os.path.isdir(d):
+                continue
+            files = sorted(f for f in os.listdir(d) if f.startswith("frame_") and f.endswith(".png"))
+            if a in cfg["loop"] and len(files) > 2:
+                files = files[1:]
+            anims[a] = [clean(Image.open(os.path.join(d, f)).convert("RGBA")) for f in files]
+        if not anims:
+            continue
+        bb = None
+        for fr in anims.values():
+            for im in fr:
+                b = im.getbbox()
+                if b:
+                    bb = b if bb is None else (min(bb[0], b[0]), min(bb[1], b[1]), max(bb[2], b[2]), max(bb[3], b[3]))
+        # Ноги — середина холста по x (как у героев), низ — самый низкий пиксель.
+        w0 = anims[next(iter(anims))][0].size[0]
+        half = max(w0 // 2 - bb[0], bb[2] - w0 // 2)
+        box = (w0 // 2 - half, bb[1], w0 // 2 + half, bb[3])
+        os.makedirs(os.path.join(EN_OUT, en), exist_ok=True)
+        for a, fr in anims.items():
+            fr = [f.crop(box) for f in fr]
+            fw, fh = fr[0].size
+            strip = Image.new("RGBA", (fw * len(fr), fh))
+            for i, f in enumerate(fr):
+                strip.paste(f, (i * fw, 0))
+            strip = limit_colors(strip)
+            strip.save(os.path.join(EN_OUT, en, a + ".png"))
+            data[en + "_" + a] = {"file": "res://art/enemies/%s/%s.png" % (en, a), "anchor": cfg["anchor"],
+                                  "frames": len(fr), "fps": 12.5, "loop": a in cfg["loop"]}
+            print("%-16s %d кадров %dx%d %d цв." % (en + "_" + a, len(fr), fw, fh, colors(strip)))
+        first = anims.get("idle", anims.get("fly"))[0].crop(box)
+        first.save(os.path.join(EN_OUT, en, "icon.png"))
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     data = {"_comment": "Спрайты предметов (арт PixelLab, собирает tools/art/objects/build_objects.py). "
@@ -353,6 +405,8 @@ def main():
         made[name] = im
         data[name] = {"file": name + ".png", "anchor": anchor}
         print("%-18s %3dx%-3d %2d цв." % (name, im.size[0], im.size[1], colors(im)))
+    build_enemies(data)
+    data["bat_fly"]["frames"] = 4
     tiles, n = build_tiles()
     if n:
         tiles.save(os.path.join(OUT, "build_tiles.png"))

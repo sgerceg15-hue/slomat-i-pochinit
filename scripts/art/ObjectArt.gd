@@ -32,7 +32,8 @@ static func _load() -> void:
 		var path := String(e.get("file", k + ".png"))
 		if not path.begins_with("res://"):
 			path = folder + path
-		_defs[k] = {"path": path, "anchor": e.get("anchor", "bottom"), "offset": e.get("offset", [0, 0])}
+		_defs[k] = {"path": path, "anchor": e.get("anchor", "bottom"), "offset": e.get("offset", [0, 0]),
+				"frames": int(e.get("frames", 1)), "fps": float(e.get("fps", 12.5)), "loop": bool(e.get("loop", true))}
 
 static func _def(name: String) -> Variant:
 	if disabled:
@@ -52,6 +53,7 @@ static func _def(name: String) -> Variant:
 		var tex: Texture2D = load(d.path)
 		d.tex = tex
 		var sz := Vector2(tex.get_size())
+		sz.x = floorf(sz.x / maxi(int(d.frames), 1))   # у полосы кадров — размер одного кадра
 		var a = d.anchor
 		var p := Vector2.ZERO
 		if a is Array:
@@ -116,5 +118,28 @@ static func draw_scaled(ci: CanvasItem, name: String, at: Vector2, scale: Vector
 		return false
 	ci.draw_set_transform(at, rot, scale)
 	ci.draw_texture(d.tex, -d.pivot, mod)
+	ci.draw_set_transform(Vector2.ZERO)
+	return true
+
+## Анимация-полоса: сколько в ней кадров (1 — обычная картинка).
+static func frame_count(name: String) -> int:
+	var d = _def(name)
+	return int(d.frames) if d != null else 0
+
+## Нарисовать кадр анимации по времени t (секунды от начала): зациклена или стоит на последнем.
+static func draw_anim(ci: CanvasItem, name: String, t: float, at: Vector2, rot: float = 0.0, flip: bool = false,
+		mod: Color = Color.WHITE) -> bool:
+	var d = _def(name)
+	if d == null:
+		return false
+	var n := maxi(int(d.frames), 1)
+	var i := int(t * float(d.fps))
+	i = posmod(i, n) if d.loop else mini(i, n - 1)
+	var sz := Vector2(d.tex.get_size())
+	var fw := floorf(sz.x / n)
+	if rot == 0.0:
+		at = at.round()
+	ci.draw_set_transform(at, rot, Vector2(-1 if flip else 1, 1))
+	ci.draw_texture_rect_region(d.tex, Rect2(-d.pivot, Vector2(fw, sz.y)), Rect2(Vector2(fw * i, 0), Vector2(fw, sz.y)), mod)
 	ci.draw_set_transform(Vector2.ZERO)
 	return true
