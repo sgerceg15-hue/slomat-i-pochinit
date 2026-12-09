@@ -55,7 +55,112 @@
         }
       },
       "generations": 6
+    },
+    "boss": {
+      "character_id": "a23e1ee3-b7dc-495f-ba0f-f139c10333d4",
+      "approved_variant": "boss_a",
+      "folder": "art/pixellab/enemies/boss/",
+      "tool": "animate_character, mode v3, direction east, 8 frames + kept start frame (9 stored); canvas 120x120, retries 120x124",
+      "cost_per_animation": 2,
+      "animations": {
+        "idle": {
+          "group": "d2259350-736f-449c-9ecd-1f975fc80f38",
+          "description": "standing menacingly, breathing, holding the clipboard the whole time; seamless loop",
+          "attempts": 1,
+          "generations": 2,
+          "check": "clipboard in all frames, small (it is small in the base sprite)"
+        },
+        "walk": {
+          "group": "f4560184-9354-4699-975d-0c927672f00b",
+          "description": "stomping walk forward, heavy, seamless walk cycle; holds the clipboard the whole time",
+          "attempts": 1,
+          "generations": 2,
+          "check": "clipboard in all frames, clear from frame 3"
+        },
+        "charge": {
+          "group": "f797fd62-a4de-474b-96bf-fbc006145830",
+          "description": "charging forward fast head down like a bull, a seamless run cycle; holds the clipboard the whole time",
+          "attempts": 1,
+          "generations": 2,
+          "check": "clipboard in all frames; weak: head barely lowers, reads as a fast walk"
+        },
+        "windup": {
+          "group": "72dea402-d4f6-4c9e-9193-9a290c97e7a7",
+          "description": "scrapes the ground with a foot getting ready to charge, angry; holds the clipboard up in front of him in one hand the whole time, the clipboard always visible",
+          "attempts": 2,
+          "kept_attempt": 2,
+          "generations": 4,
+          "why": "attempt 1 (group 3e967236-ad16-4d78-9278-2f96f26323d6): clipboard gone in frames 1-4; attempt 2 from a custom start frame (walk frame_004, clipboard clearly in hand): clipboard in every frame",
+          "check": "body turns toward the viewer (3/4) in frames 3-8"
+        },
+        "dizzy": {
+          "group": "fb857612-1276-4b20-bda9-82d3f994d45d",
+          "description": "dizzy and stunned after hitting a wall, wobbling, eyes spinning; holds the clipboard in one hand the whole time, the clipboard always visible; seamless loop",
+          "attempts": 2,
+          "kept_attempt": 2,
+          "generations": 4,
+          "why": "attempt 1 (group 05a10025-c106-4b9d-9d8b-d6497e7f3265): clipboard hidden in frames 1-2; attempt 2 (custom start = walk frame_004): clipboard in every frame",
+          "check": "turns to 3/4 front in frames 3-7; no spinning eyes"
+        },
+        "hurt": {
+          "group": "e55be106-ac50-44f7-b3fa-c45aa1a64a62",
+          "description": "gets hit, jolts back in pain, then recovers; holds the clipboard in one hand the whole time, the clipboard always visible",
+          "attempts": 2,
+          "kept_attempt": 2,
+          "generations": 4,
+          "why": "attempt 1 (group ccfbe482-fae0-48b5-bddf-02e74fddb3fe): clipboard gone in frames 1-2; attempt 2 (custom start = walk frame_004): clipboard in every frame",
+          "check": "turns to 3/4 front in frames 3-8"
+        },
+        "stomp": {
+          "group": "38ca27d9-aa78-41f6-83ef-7527117ddeb4",
+          "description": "jumps a little and stomps the ground hard with both feet; holds the clipboard",
+          "attempts": 1,
+          "generations": 2,
+          "check": "clipboard in all frames; weak: the jump is tiny"
+        },
+        "dig": {
+          "group": "53071e7f-a429-4cf6-8189-ac4739f10a9c",
+          "description": "dives down digging into the ground with his big claws",
+          "attempts": 1,
+          "generations": 2,
+          "check": "clipboard stays in the hand, low and small in frames 3-8; he bends down to the ground but does not sink in"
+        }
+      },
+      "rejected": "first attempts of windup, dizzy, hurt are kept in boss/_rejected/<anim>_try1/",
+      "generations": 24
+    },
+    "auditor": {
+      "object_id": "7fc68d3b-4e06-4df6-9e52-7784e890e803",
+      "approved_variant": "auditor_e (create_map_object, front view)",
+      "folder": "art/pixellab/enemies/auditor/",
+      "tool": "animate_object, mode v3, 8 frames + kept start frame, canvas 48x48",
+      "cost_per_animation": 1,
+      "animations": {
+        "fly": {
+          "group": "4b0c799f-130c-464c-bf44-fb316bf302d4",
+          "description": "flapping wings, hovering in place, seamless loop",
+          "attempts": 1,
+          "generations": 0,
+          "note": "made in step 3 (1 generation there), copied from enemies_trial/auditor_fly_anim",
+          "check": "abacus in all frames; wing tips touch the canvas edge in frames 0,1,8"
+        },
+        "count": {
+          "group": "d66bcf08-027c-49b1-ac90-3aca82197b30",
+          "description": "hovering and flicking the abacus beads very fast, nervous, sweating; wings flapping; seamless loop",
+          "attempts": 1,
+          "generations": 1,
+          "check": "abacus in all frames, beads change colour; no visible sweat"
+        },
+        "fall": {
+          "group": "0a66142d-d319-4430-a320-7e053c3c236b",
+          "description": "faints: wings go limp and it tumbles down, glasses askew, still holding the abacus",
+          "attempts": 1,
+          "generations": 1,
+          "check": "abacus visible in all frames, but in frames 6-8 it lies on the ground beside the bat instead of in its hands"
+        }
+      },
+      "generations": 2
     }
   },
-  "generations_total": 6
+  "generations_total": 32
 }
