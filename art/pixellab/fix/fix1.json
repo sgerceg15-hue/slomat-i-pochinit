@@ -1,0 +1,205 @@
+{
+ "step": "fix1",
+ "date": "2026-12-09",
+ "budget_generations": 45,
+ "balance_before": {
+  "generations_remaining": 1688,
+  "credits_usd": 0.27
+ },
+ "style_suffix": "Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+ "parts": {
+  "A_objects": {
+   "calls": [
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 80,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/lift_layout.png",
+      "init_image_strength": 80,
+      "text_guidance_scale": 8
+     },
+     "description": "a steel mine lift cage seen exactly from the side, flat 2D, no perspective: blue-grey riveted steel floor slab at the bottom, two thin steel posts at the left and right edges, a riveted steel top beam, thin dark cross braces at the back, empty see-through middle. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "89d4da0a-afae-4530-a200-839f7b173401",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/lift/pixflux_1.png",
+     "verdict": "shape kept; cross braces too bright/prominent blue, floor slab gets a stray round bolt and blotches - usable but busier than wanted"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 80,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/lift_layout.png",
+      "init_image_strength": 200,
+      "text_guidance_scale": 8
+     },
+     "description": "a steel mine lift cage seen exactly from the side, flat 2D, no perspective: blue-grey riveted steel floor slab at the bottom, two thin steel posts at the left and right edges, a riveted steel top beam, thin dark cross braces at the back, empty see-through middle. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "60d2e09b-1122-45b6-b032-9436d108ff4e",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/lift/pixflux_2.png",
+     "verdict": "shape kept, softer braces, but floor slab has scratch speckles and small notch artefacts on top beam/floor"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 80,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/lift_layout.png",
+      "init_image_strength": 400,
+      "text_guidance_scale": 8
+     },
+     "description": "a steel mine lift cage seen exactly from the side, flat 2D, no perspective: blue-grey riveted steel floor slab at the bottom, two thin steel posts at the left and right edges, a riveted steel top beam, thin dark cross braces at the back, empty see-through middle. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "0247495f-ce9f-4d5e-b71f-3226d69bd8be",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/lift/pixflux_3.png",
+     "verdict": "BEST lift: almost the layout itself, clean, no noise; adds little detail beyond the layout"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 32,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/mushroom_layout.png",
+      "init_image_strength": 80,
+      "text_guidance_scale": 8
+     },
+     "description": "a long flat horizontal teal mushroom cap shelf seen from the side, thin band at the top of the image: light teal top with a few soft cream spots, cream gills underneath, no stem, same thickness along the whole width. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "6c7e9625-b824-4398-b778-b647e9f3844b",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/mushroom/pixflux_1.png",
+     "verdict": "looks like a real mushroom cap but bumpy and uneven, not the same thickness along the width; cream edge crumbly"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 32,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/mushroom_layout.png",
+      "init_image_strength": 200,
+      "text_guidance_scale": 8
+     },
+     "description": "a long flat horizontal teal mushroom cap shelf seen from the side, thin band at the top of the image: light teal top with a few soft cream spots, cream gills underneath, no stem, same thickness along the whole width. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "533a11f4-7417-43a8-b4f1-929ff9a815fc",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/mushroom/pixflux_2.png",
+     "verdict": "BEST mushroom: flat even band, teal top + cream underside, clean; but reads as flat stripes, gills/spots barely there"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 32,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/mushroom_layout.png",
+      "init_image_strength": 400,
+      "text_guidance_scale": 8
+     },
+     "description": "a long flat horizontal teal mushroom cap shelf seen from the side, thin band at the top of the image: light teal top with a few soft cream spots, cream gills underneath, no stem, same thickness along the whole width. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "1027e33a-bf37-47b5-ac78-19433a79b6a7",
+     "cost_generations": 0,
+     "output": null,
+     "verdict": "failed: blank image (all transparent), not charged"
+    },
+    {
+     "tool": "create_image_pixflux",
+     "params": {
+      "width": 96,
+      "height": 32,
+      "view": "side",
+      "no_background": true,
+      "init_image": "art/pixellab/fix/layouts/mushroom_layout.png",
+      "init_image_strength": 400,
+      "text_guidance_scale": 8
+     },
+     "description": "a long flat horizontal teal mushroom cap shelf seen from the side, thin band at the top of the image: light teal top with a few soft cream spots, cream gills underneath, no stem, same thickness along the whole width. Clean simple pixel art for a 2D side-view platformer, big simple readable shapes, calm muted colours, soft smooth gentle shading with gradual colour transitions, no dithering, no noise, no tiny speckles, not busy. Transparent background, no ground shadow, no text. Matches a cozy cartoon mine; colours soft, not saturated, not pinkish.",
+     "job_id": "f0f312a2-50c1-493a-a965-3c6d13d297b8",
+     "cost_generations": 1,
+     "output": "art/pixellab/fix/mushroom/pixflux_3.png",
+     "verdict": "retry of strength 400: only a thin 3-4px teal/cream line, much thinner than the layout - unusable"
+    },
+    {
+     "tool": "animate_object",
+     "params": {
+      "object_id": "6b1ef89b-e905-44af-88ba-53a766f829d9",
+      "mode": "v3",
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "display_name": "plunger_press_try1"
+     },
+     "description": "the T-shaped handle is pushed all the way down onto the top of the box, the rod slides into the box, the box stays the same",
+     "animation_group_id": "3074ec76-0752-4b36-a297-b4b83f949b6c",
+     "cost_generations": 1,
+     "frames": 9,
+     "canvas": "32x32",
+     "output": "art/pixellab/fix/plunger_press/try1/",
+     "verdict": "FAIL: handle only wobbles/tilts, never pushed down into the box; box stable"
+    },
+    {
+     "tool": "animate_object",
+     "params": {
+      "object_id": "6b1ef89b-e905-44af-88ba-53a766f829d9",
+      "mode": "v3",
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "display_name": "plunger_press_try2"
+     },
+     "description": "the T-shaped handle is pushed all the way down onto the top of the box, the rod slides into the box, the box stays the same",
+     "animation_group_id": "df1721cd-6295-425b-9047-208e1ba89322",
+     "cost_generations": 1,
+     "frames": 9,
+     "canvas": "32x32",
+     "output": "art/pixellab/fix/plunger_press/try2/",
+     "verdict": "FAIL: same as try1, handle rocks side to side, rod does not slide in"
+    },
+    {
+     "tool": "animate_object",
+     "params": {
+      "object_id": "67e7bd4d-489c-4366-ba5f-96326ac74a68",
+      "mode": "v3",
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "display_name": "trap_snap_try1"
+     },
+     "description": "the two steel jaws snap shut: they swing up and meet in the middle, teeth interlocking, the trap stays on the floor in the same place",
+     "animation_group_id": "e51ec000-2214-4cc6-9c9c-b78b62eec383",
+     "cost_generations": 1,
+     "frames": 9,
+     "canvas": "32x32",
+     "output": "art/pixellab/fix/trap_snap/try1/",
+     "verdict": "jaws close in frames 4-6 then open again in 7-8 (loops back); trap stays in place"
+    },
+    {
+     "tool": "animate_object",
+     "params": {
+      "object_id": "67e7bd4d-489c-4366-ba5f-96326ac74a68",
+      "mode": "v3",
+      "frame_count": 8,
+      "keep_first_frame": true,
+      "display_name": "trap_snap_try2"
+     },
+     "description": "the two steel jaws snap shut: they swing up and meet in the middle, teeth interlocking, the trap stays on the floor in the same place",
+     "animation_group_id": "d502477e-d217-4ac5-80d1-bc982dc6e34f",
+     "cost_generations": 1,
+     "frames": 9,
+     "canvas": "32x32",
+     "output": "art/pixellab/fix/trap_snap/try2/",
+     "verdict": "BEST trap: jaws close by frame 4 and stay shut to frame 8, trap stays in place; teeth interlocking not really readable (closed shape is a round blob)"
+    }
+   ],
+   "generations": 10,
+   "sheet": "art/pixellab/fix/sheet_objects.png"
+  }
+ }
+}
